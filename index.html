@@ -230,7 +230,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
       <p class="status" id="status" aria-live="polite"></p>
       <div class="locrow" id="locrow" hidden>
         <span id="locInfo" aria-live="polite"></span>
-        <span class="locbtns"><button type="button" class="btn sm" id="locSel">Bu noktayı seç</button><button type="button" class="btn sm" id="locOff">Konumu kapat</button></span>
+        <span class="locbtns"><button type="button" class="btn sm" id="locSel">Bu noktayı seç</button><button type="button" class="btn sm" id="locMera">Meraya ekle</button><button type="button" class="btn sm" id="locAv">Av kaydet</button><button type="button" class="btn sm" id="locOff">Konumu kapat</button></span>
       </div>
       <div class="go"><input id="goto" type="text" inputmode="decimal" placeholder="Koordinat: 40.4518, 29.0479" aria-label="Koordinata git"><button type="button" class="btn" id="gotoBtn">Git</button></div>
       <p class="fine">Derinlik ve kıyı çizgisi EMODnet Bathymetry verisinden gelir (yaklaşık 115 m hücre; doğu-batı yönünde yaklaşık 250 m aralıklı kesitler arası enterpolasyon). Yer isimleri, liman ve iskeleler © OpenStreetMap katkıcıları (ODbL). Uydu görüntüsü: Esri World Imagery (Esri, Maxar, Earthstar Geographics ve katkıcılar). Demirleme sahalarının köşe koordinatlarını kullanıcı girdi, resmî duyuruyla karşılaştır. Dip yapısı ölçüm değil, derinlik ve eğimden türetilen tahmindir. Tekneyle çıkmadan önce deniz haritası veya iskandille doğrula. Hava, rüzgâr, dalga ve canlı gemiler için bağlantılar kartını kullan. Bu sayfa tekne güvenliği için kullanılmaz; çıkmadan önce hava durumuna ve resmi uyarılara bak.</p>
@@ -1561,6 +1561,23 @@ try{const v=localStorage.getItem("dipdefteri:hiz");if(v)$("#rspd").value=v}catch
 $("#rspd").addEventListener("change",()=>{try{localStorage.setItem("dipdefteri:hiz",$("#rspd").value)}catch(e){}updateRoute()});
 $("#rend").addEventListener("click",()=>{S.route=null;updateRoute();drawOv()});
 $("#locSel").addEventListener("click",()=>goMe(true));
+function meSelect(){
+  if(!S.me){setStatus("Önce konumu aç.");return false}
+  if(!(S.me.lon>=LON0&&S.me.lon<LON1&&S.me.lat>=LAT0&&S.me.lat<LAT1)){setStatus("Konumun bu haritanın dışında.");return false}
+  const i=infoAt(S.me.lon,S.me.lat);if(!i){setStatus("Konumun karada veya kıyıda görünüyor. Denizde bir noktada tekrar dene.");return false}
+  S.nameDirty=false;return select(S.me.lon,S.me.lat,{center:true,name:"Konumum · "+Math.round(i.depth)+" m"});
+}
+$("#locMera").addEventListener("click",()=>{
+  if(!meSelect())return;
+  $("#form").requestSubmit();
+  if(S.me.acc>50)setStatus("Mera kaydedildi. Konum doğruluğu ±"+Math.round(S.me.acc)+" m, noktayı kontrol et.");
+});
+$("#locAv").addEventListener("click",()=>{
+  if(!meSelect())return;
+  const sh=$("#sheet");if(!sh.classList.contains("open"))$("#peek").click();
+  setTimeout(()=>{$("#logCard").scrollIntoView({block:"start",behavior:"smooth"});$("#lf").focus({preventScroll:true})},350);
+  setStatus("Konumun seçildi. Av bilgisini doldurup kaydet.");
+});
 $("#locOff").addEventListener("click",()=>{locStop();setStatus("Konum kapatıldı.")});
 
 $("#form").addEventListener("submit",e=>{
