@@ -134,7 +134,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
 .empty{color:var(--muted);font-size:.9rem}
 .go{display:flex;gap:6px}
 .go input{flex:1}
-.mtools{position:absolute;left:8px;right:60px;top:56px;z-index:2;display:flex;gap:6px;align-items:center}
+.mtools{position:absolute;left:8px;right:60px;top:56px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .mtools .btn,.fishsel{background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);text-decoration:none;white-space:nowrap}
 .fishsel{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:.86rem;min-height:32px;max-width:52vw}
 .fishsel[hidden]{display:none}
@@ -153,6 +153,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
 .pane .phead{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}.pane .grow{flex:1}
 .pane iframe{flex:1;width:100%;border:0;background:var(--panel-2)}
 .pane .pnote{margin:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));font-size:.78rem;color:var(--muted)}
+.satop{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px}.satop input{width:90px}
 .rbar{position:absolute;left:8px;right:60px;top:96px;z-index:3;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .rbar .rtxt{font:600 .95rem var(--f-b);overflow-wrap:anywhere}.rbar .rtxt small{display:block;font-weight:400;color:var(--muted)}
 .rbar .rrow{display:flex;gap:8px;align-items:center}.rbar select{font:inherit;font-size:.85rem;background:var(--panel-2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 4px}
@@ -191,7 +192,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <button type="button" data-v="fish" aria-pressed="false">Balık</button>
           <button type="button" data-v="migr" aria-pressed="false">Göç</button>
         </div>
-        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select></div>
+        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select></div>
         <div class="readout" id="readout" hidden></div>
         <div class="pane" id="pane" hidden role="dialog" aria-label="Harita penceresi"><div class="phead"><strong id="pTitle"></strong><span class="grow"></span><a class="btn sm" id="pExt" target="_blank" rel="noopener noreferrer">Dışarıda aç ↗</a><button type="button" class="btn sm" id="pClose">Kapat</button></div><iframe id="pFrame" title="Harita" referrerpolicy="no-referrer"></iframe><p class="pnote" id="pNote"></p></div>
         <div class="rbar" id="rbar" hidden><div class="rtxt" id="rtxt" aria-live="off"></div><div class="rrow"><label for="rspd">Hız</label><select id="rspd" aria-label="Tekne hızı"><option value="5">5 km/s</option><option value="10">10 km/s</option><option value="15" selected>15 km/s</option><option value="20">20 km/s</option><option value="30">30 km/s</option></select><button type="button" class="btn sm" id="rend">Rotayı bitir</button></div></div>
@@ -232,7 +233,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
         <span class="locbtns"><button type="button" class="btn sm" id="locSel">Bu noktayı seç</button><button type="button" class="btn sm" id="locOff">Konumu kapat</button></span>
       </div>
       <div class="go"><input id="goto" type="text" inputmode="decimal" placeholder="Koordinat: 40.4518, 29.0479" aria-label="Koordinata git"><button type="button" class="btn" id="gotoBtn">Git</button></div>
-      <p class="fine">Derinlik ve kıyı çizgisi EMODnet Bathymetry verisinden gelir (yaklaşık 115 m hücre; doğu-batı yönünde yaklaşık 250 m aralıklı kesitler arası enterpolasyon). Yer isimleri, liman ve iskeleler © OpenStreetMap katkıcıları (ODbL). Demirleme sahalarının köşe koordinatlarını kullanıcı girdi, resmî duyuruyla karşılaştır. Dip yapısı ölçüm değil, derinlik ve eğimden türetilen tahmindir. Tekneyle çıkmadan önce deniz haritası veya iskandille doğrula. Hava, rüzgâr, dalga ve canlı gemiler için bağlantılar kartını kullan. Bu sayfa tekne güvenliği için kullanılmaz; çıkmadan önce hava durumuna ve resmi uyarılara bak.</p>
+      <p class="fine">Derinlik ve kıyı çizgisi EMODnet Bathymetry verisinden gelir (yaklaşık 115 m hücre; doğu-batı yönünde yaklaşık 250 m aralıklı kesitler arası enterpolasyon). Yer isimleri, liman ve iskeleler © OpenStreetMap katkıcıları (ODbL). Uydu görüntüsü: Esri World Imagery (Esri, Maxar, Earthstar Geographics ve katkıcılar). Demirleme sahalarının köşe koordinatlarını kullanıcı girdi, resmî duyuruyla karşılaştır. Dip yapısı ölçüm değil, derinlik ve eğimden türetilen tahmindir. Tekneyle çıkmadan önce deniz haritası veya iskandille doğrula. Hava, rüzgâr, dalga ve canlı gemiler için bağlantılar kartını kullan. Bu sayfa tekne güvenliği için kullanılmaz; çıkmadan önce hava durumuna ve resmi uyarılara bak.</p>
 </section>
     <aside class="side">
       <section class="card" id="topCard" hidden><h2>Bu balığın en iyi noktaları</h2><p class="fine" id="topNote"></p><ol class="tops" id="topList"></ol></section>
@@ -750,18 +751,54 @@ function drawMigr(ink,bg){
     for(const [c,w] of [[bg,5],["#6d3fc0",2.6]]){ovc.strokeStyle=c;ovc.lineWidth=w;ovc.lineCap="round";ovc.lineJoin="round";ovc.beginPath();ovc.moveTo(tx0,ty0);ovc.lineTo(hx,hy);ovc.moveTo(hx-dx*6+nx*5,hy-dy*6+ny*5);ovc.lineTo(hx,hy);ovc.lineTo(hx-dx*6-nx*5,hy-dy*6-ny*5);ovc.stroke()}
   });
 }
+/* ---------- Uydu zemini (Esri World Imagery) ---------- */
+const TILES=new Map();let satOn=false,satOp=.45;
+const T2LON=(x,z)=>x/2**z*360-180,T2LAT=(y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*y/2**z)))*180/Math.PI;
+function tileImg(z,x,y){
+  const k=z+"/"+x+"/"+y;let t=TILES.get(k);
+  if(!t){const im=new Image();t={im,ok:false,bad:false};im.onload=()=>{t.ok=true;redraw()};im.onerror=()=>{t.bad=true};
+    im.src="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/"+k.replace(/(\d+)\/(\d+)\/(\d+)/,"$1/$3/$2");
+    if(TILES.size>400){const f=TILES.keys().next().value;TILES.delete(f)}TILES.set(k,t)}
+  return t;
+}
+function drawSat(g,dpr){
+  const [lo0,la0]=unproj(0,0),[lo1,la1]=unproj(cw,ch),mpp=PXKM*1000/sc(),la=(la0+la1)/2;
+  const z=clamp(Math.round(Math.log2(156543*Math.cos(la*Math.PI/180)/mpp)+.3),8,18),n=2**z;
+  const xa=Math.floor((Math.min(lo0,lo1)+180)/360*n),xb=Math.floor((Math.max(lo0,lo1)+180)/360*n);
+  const mer=l=>(1-Math.log(Math.tan(l*Math.PI/180)+1/Math.cos(l*Math.PI/180))/Math.PI)/2*n;
+  const ya=Math.floor(mer(Math.max(la0,la1))),yb=Math.floor(mer(Math.min(la0,la1)));
+  for(let x=xa;x<=xb;x++)for(let y=ya;y<=yb;y++){
+    if(x<0||y<0||x>=n||y>=n)continue;
+    const t=tileImg(z,x,y);if(!t.ok)continue;
+    const X0=px(T2LON(x,z)),X1=px(T2LON(x+1,z)),Y0=py(T2LAT(y,z)),Y1=py(T2LAT(y+1,z));
+    g.drawImage(t.im,X0*dpr,Y0*dpr,(X1-X0)*dpr+1,(Y1-Y0)*dpr+1);
+  }
+}
+function initSat(){
+  const b=$("#satbtn");if(!b)return;
+  if(window.top!==window.self){b.hidden=true;return} // Claude içindeki sayfada dış görüntü yüklenmez
+  try{satOn=localStorage.getItem("dipdefteri:uydu")==="1";const o=+localStorage.getItem("dipdefteri:uyduop");if(o>=10&&o<=100)satOp=o/100}catch(e){}
+  $("#satop").value=Math.round(satOp*100);
+  const ui=()=>{b.setAttribute("aria-pressed",satOn);$("#satopw").hidden=!satOn};
+  b.addEventListener("click",()=>{satOn=!satOn;try{localStorage.setItem("dipdefteri:uydu",satOn?"1":"0")}catch(e){}ui();redraw()});
+  $("#satop").addEventListener("input",e=>{satOp=e.target.value/100;try{localStorage.setItem("dipdefteri:uyduop",e.target.value)}catch(e2){}redraw()});
+  ui();
+}
 function paintBase(){
   const cv=$("#base"),dpr=window.devicePixelRatio||1;measure();
   const w=Math.max(1,Math.round(cw*dpr)),h=Math.max(1,Math.round(ch*dpr));
   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   const g=cv.getContext("2d"),src=OFF[S.layer];
   g.setTransform(1,0,0,1,0,0);g.fillStyle=cssv("--bg");g.fillRect(0,0,w,h);
+  if(satOn)drawSat(g,dpr);
   if(!src)return;
   const k=sc(),dx=cw/2-V.cx*W*k,dy=ch/2-V.cy*H*k;
   const sx=Math.max(0,-dx/k),sy=Math.max(0,-dy/k),sw=Math.min(W,(cw-dx)/k)-sx,sh=Math.min(H,(ch-dy)/k)-sy;
   if(sw<=0||sh<=0)return;
   g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";
+  g.globalAlpha=satOn?satOp:1;
   g.drawImage(src,sx,sy,sw,sh,(dx+sx*k)*dpr,(dy+sy*k)*dpr,sw*k*dpr,sh*k*dpr);
+  g.globalAlpha=1;
 }
 
 /* ---------- Üst katman ---------- */
@@ -893,6 +930,7 @@ function drawOv(){
   // kuzey oku
   const nx=cw-24,ny=34;ovc.fillStyle=ink;ovc.beginPath();ovc.moveTo(nx,ny-12);ovc.lineTo(nx-5,ny+4);ovc.lineTo(nx,ny+1);ovc.lineTo(nx+5,ny+4);ovc.closePath();ovc.fill();
   ovc.textAlign="center";halo("K",nx,ny+17,ink,bg,fs-1,600);
+  if(satOn){ovc.textAlign="right";halo("Uydu: Esri, Maxar, Earthstar Geographics",cw-64,ch-PADB-8,ink,bg,10,500);ovc.textAlign="left"}
   if(S.layer==="migr")drawMigr(ink,bg);
   if(S.layer==="fish"&&TOP.length){TOP.forEach((t,k)=>{const x=px(t.lon),y=py(t.lat);if(x<-20||y<-20||x>cw+20||y>ch+20)return;
     ovc.fillStyle="#111";ovc.strokeStyle="#fff";ovc.lineWidth=2.5;ovc.beginPath();ovc.arc(x,y,11,0,6.3);ovc.stroke();ovc.fill();
@@ -1581,7 +1619,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 (async function init(){
   const n=new Date();dateEl.value=ymd(n);
   S.hour=Math.round((n.getHours()+n.getMinutes()/60)*2)/2%24;$("#hour").value=S.hour;$("#hourOut").textContent=fmtH(S.hour);
-  initPane();initScore();initLog();renderLegend();renderAll();renderProf();$("#peek").addEventListener("click",()=>setTimeout(renderProf,350));
+  initSat();initPane();initScore();initLog();renderLegend();renderAll();renderProf();$("#peek").addEventListener("click",()=>setTimeout(renderProf,350));
   initStore();
   setStatus("Derinlik verisi yükleniyor…");
   try{
