@@ -243,6 +243,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
       </section>
       <section class="card" id="aisCard" hidden>
         <h2>Gemiler (AIS)</h2>
+        <label class="scl" for="aisAge">Son duyulma<select id="aisAge"><option value="30m">30 dakika</option><option value="2h">2 saat</option><option value="6h">6 saat</option><option value="24h">24 saat</option></select></label>
         <p class="fine" id="aisStat" aria-live="polite"></p>
         <ul class="spots" id="aisList"></ul>
         <p class="fine" id="aisCred"></p>
@@ -758,11 +759,11 @@ function drawMigr(ink,bg){
   });
 }
 /* ---------- AIS gemi katmanı (Open Waters, anonim) ---------- */
-const AIS={on:false,list:[],t:0,msg:"",order:0,timer:0,cred:""};
+const AIS={age:"30m",on:false,list:[],t:0,msg:"",order:0,timer:0,cred:""};
 function aisUrl(order){
   const u=new URL("https://ais.openwaters.io/v1/vessels");
   u.searchParams.set("bbox",order===0?[LAT0,LON0,LAT1,LON1].join(","):[LON0,LAT0,LON1,LAT1].join(","));
-  u.searchParams.set("kind","vessel");u.searchParams.set("max_age","30m");return u;
+  u.searchParams.set("kind","vessel");u.searchParams.set("max_age",AIS.age);return u;
 }
 async function aisFetch(){
   if(!AIS.on)return;
@@ -783,7 +784,7 @@ async function aisFetch(){
       return {lon:+c[0],lat:+c[1],name:p.name||"",mmsi:p.mmsi??f.id??"",sog:p.sog==null?null:+p.sog,cog:p.cog??p.course??p.heading??null,seen:p.seen||"",type:p.shiptype||p.type||p.ship_type||""};
     }).filter(v=>isFinite(v.lon)&&isFinite(v.lat));
     AIS.t=Date.now();AIS.cred=Object.values(data.attribution||{}).join(" · ")||"Open Waters AIS";
-    AIS.msg=AIS.list.length?"":"Bu alanda son 30 dakikada gemi sinyali yok. Alıcı istasyon kapsaması sınırlı olabilir.";
+    AIS.msg=AIS.list.length?"":"Bu alanda seçili sürede gemi sinyali yok. Alıcı istasyon kapsaması sınırlı olabilir.";
   }catch(e){
     AIS.msg=(e instanceof TypeError)?"Veri alınamadı. Tarayıcı isteği engelledi (CORS) veya bağlantı yok.":e.message;
   }
@@ -827,6 +828,9 @@ function initAis(){
     AIS.on=!AIS.on;b.setAttribute("aria-pressed",AIS.on);clearTimeout(AIS.timer);
     if(AIS.on){AIS.msg="";AIS.t=0;AIS.list=[];renderAis();aisFetch();setStatus("Gemiler aranıyor.")}else{renderAis();drawOv()}
   });
+  try{const a=localStorage.getItem("dipdefteri:aisage");if(a&&["30m","2h","6h","24h"].includes(a))AIS.age=a}catch(e){}
+  $("#aisAge").value=AIS.age;
+  $("#aisAge").addEventListener("change",e=>{AIS.age=e.target.value;try{localStorage.setItem("dipdefteri:aisage",AIS.age)}catch(e2){}if(AIS.on){clearTimeout(AIS.timer);aisFetch()}});
   document.addEventListener("visibilitychange",()=>{if(!AIS.on)return;clearTimeout(AIS.timer);if(!document.hidden)aisFetch()});
 }
 /* ---------- Uydu zemini (Esri World Imagery) ---------- */
