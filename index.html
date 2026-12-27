@@ -234,6 +234,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
       </div>
       <div class="go"><input id="goto" type="text" inputmode="decimal" placeholder="Koordinat: 40.4518, 29.0479" aria-label="Koordinata git"><button type="button" class="btn" id="gotoBtn">Git</button></div>
       <p class="fine">Derinlik ve kıyı çizgisi EMODnet Bathymetry verisinden gelir (yaklaşık 115 m hücre; doğu-batı yönünde yaklaşık 250 m aralıklı kesitler arası enterpolasyon). Yer isimleri, liman ve iskeleler © OpenStreetMap katkıcıları (ODbL). Uydu görüntüsü: Esri World Imagery (Esri, Maxar, Earthstar Geographics ve katkıcılar). Demirleme sahalarının köşe koordinatlarını kullanıcı girdi, resmî duyuruyla karşılaştır. Dip yapısı ölçüm değil, derinlik ve eğimden türetilen tahmindir. Tekneyle çıkmadan önce deniz haritası veya iskandille doğrula. Hava, rüzgâr, dalga ve canlı gemiler için bağlantılar kartını kullan. Bu sayfa tekne güvenliği için kullanılmaz; çıkmadan önce hava durumuna ve resmi uyarılara bak.</p>
+      <p class="fine" id="verRow">Sürüm <span id="ver"></span> <button type="button" class="btn sm" id="upd">Güncellemeyi zorla</button></p>
 </section>
     <aside class="side">
       <section class="card" id="topCard" hidden><h2>Bu balığın en iyi noktaları</h2><p class="fine" id="topNote"></p><ol class="tops" id="topList"></ol></section>
@@ -580,6 +581,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
+const APP_VER="27 Ara 10:30 (AIS süre seçimi)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1718,6 +1720,12 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 (async function init(){
   const n=new Date();dateEl.value=ymd(n);
   S.hour=Math.round((n.getHours()+n.getMinutes()/60)*2)/2%24;$("#hour").value=S.hour;$("#hourOut").textContent=fmtH(S.hour);
+  $("#ver").textContent=APP_VER;
+  if(window.top!==window.self||!("serviceWorker" in navigator))$("#upd").hidden=true;
+  $("#upd").addEventListener("click",async()=>{
+    try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k)}catch(e){}
+    location.reload();
+  });
   initAis();initSat();initPane();initScore();initLog();renderLegend();renderAll();renderProf();$("#peek").addEventListener("click",()=>setTimeout(renderProf,350));
   initStore();
   setStatus("Derinlik verisi yükleniyor…");
