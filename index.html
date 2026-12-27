@@ -192,7 +192,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <button type="button" data-v="fish" aria-pressed="false">Balık</button>
           <button type="button" data-v="migr" aria-pressed="false">Göç</button>
         </div>
-        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select></div>
+        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><button type="button" class="btn sm" id="aisbtn" aria-pressed="false">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select></div>
         <div class="readout" id="readout" hidden></div>
         <div class="pane" id="pane" hidden role="dialog" aria-label="Harita penceresi"><div class="phead"><strong id="pTitle"></strong><span class="grow"></span><a class="btn sm" id="pExt" target="_blank" rel="noopener noreferrer">Dışarıda aç ↗</a><button type="button" class="btn sm" id="pClose">Kapat</button></div><iframe id="pFrame" title="Harita" referrerpolicy="no-referrer"></iframe><p class="pnote" id="pNote"></p></div>
         <div class="rbar" id="rbar" hidden><div class="rtxt" id="rtxt" aria-live="off"></div><div class="rrow"><label for="rspd">Hız</label><select id="rspd" aria-label="Tekne hızı"><option value="5">5 km/s</option><option value="10">10 km/s</option><option value="15" selected>15 km/s</option><option value="20">20 km/s</option><option value="30">30 km/s</option></select><button type="button" class="btn sm" id="rend">Rotayı bitir</button></div></div>
@@ -240,6 +240,12 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
       <section class="card" aria-live="polite">
         <h2>Seçili nokta</h2>
         <div id="info"></div>
+      </section>
+      <section class="card" id="aisCard" hidden>
+        <h2>Gemiler (AIS)</h2>
+        <p class="fine" id="aisStat" aria-live="polite"></p>
+        <ul class="spots" id="aisList"></ul>
+        <p class="fine" id="aisCred"></p>
       </section>
       <section class="card" id="scoreCard">
         <h2>Av puanı</h2>
@@ -751,6 +757,78 @@ function drawMigr(ink,bg){
     for(const [c,w] of [[bg,5],["#6d3fc0",2.6]]){ovc.strokeStyle=c;ovc.lineWidth=w;ovc.lineCap="round";ovc.lineJoin="round";ovc.beginPath();ovc.moveTo(tx0,ty0);ovc.lineTo(hx,hy);ovc.moveTo(hx-dx*6+nx*5,hy-dy*6+ny*5);ovc.lineTo(hx,hy);ovc.lineTo(hx-dx*6-nx*5,hy-dy*6-ny*5);ovc.stroke()}
   });
 }
+/* ---------- AIS gemi katmanı (Open Waters, anonim) ---------- */
+const AIS={on:false,list:[],t:0,msg:"",order:0,timer:0,cred:""};
+function aisUrl(order){
+  const u=new URL("https://ais.openwaters.io/v1/vessels");
+  u.searchParams.set("bbox",order===0?[LAT0,LON0,LAT1,LON1].join(","):[LON0,LAT0,LON1,LAT1].join(","));
+  u.searchParams.set("kind","vessel");u.searchParams.set("max_age","30m");return u;
+}
+async function aisFetch(){
+  if(!AIS.on)return;
+  let delay=30000;
+  try{
+    let r,data;
+    for(let tries=0;tries<2;tries++){
+      r=await fetch(aisUrl(AIS.order));
+      if(r.status===429){const ra=+r.headers.get("Retry-After");delay=Math.max(30000,(ra>0?ra:60)*1000);throw new Error("İstek sınırı, bir süre sonra yeniden denenecek.")}
+      if(r.status===400||r.status===422){AIS.order=1-AIS.order;continue} // bbox sırası farklı olabilir
+      break;
+    }
+    if(!r.ok)throw new Error("Sunucu yanıtı: "+r.status);
+    data=await r.json();
+    if(data.type!=="FeatureCollection")throw new Error("Beklenmeyen yanıt biçimi.");
+    AIS.list=(data.features||[]).filter(f=>f.geometry&&f.geometry.type==="Point").map(f=>{
+      const p=f.properties||{},c=f.geometry.coordinates;
+      return {lon:+c[0],lat:+c[1],name:p.name||"",mmsi:p.mmsi??f.id??"",sog:p.sog==null?null:+p.sog,cog:p.cog??p.course??p.heading??null,seen:p.seen||"",type:p.shiptype||p.type||p.ship_type||""};
+    }).filter(v=>isFinite(v.lon)&&isFinite(v.lat));
+    AIS.t=Date.now();AIS.cred=Object.values(data.attribution||{}).join(" · ")||"Open Waters AIS";
+    AIS.msg=AIS.list.length?"":"Bu alanda son 30 dakikada gemi sinyali yok. Alıcı istasyon kapsaması sınırlı olabilir.";
+  }catch(e){
+    AIS.msg=(e instanceof TypeError)?"Veri alınamadı. Tarayıcı isteği engelledi (CORS) veya bağlantı yok.":e.message;
+  }
+  renderAis();drawOv();
+  if(AIS.on)AIS.timer=setTimeout(aisFetch,delay);
+}
+function renderAis(){
+  const card=$("#aisCard");if(!card)return;card.hidden=!AIS.on;if(!AIS.on)return;
+  const st=$("#aisStat"),ul=$("#aisList");ul.textContent="";
+  const tm=AIS.t?new Date(AIS.t).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}):"";
+  st.textContent=(AIS.t?AIS.list.length+" gemi · son güncelleme "+tm+". ":"Gemiler aranıyor… ")+AIS.msg;
+  $("#aisCred").textContent=AIS.cred?"Kaynak: "+AIS.cred+". AIS konumu geminin şu an tam orada olduğunu kanıtlamaz.":"";
+  const ref=S.sel?{lon:S.sel.lon,lat:S.sel.lat}:{lon:LON0+V.cx*(LON1-LON0),lat:LAT1-V.cy*(LAT1-LAT0)};
+  const L=AIS.list.map(v=>({v,d:Math.hypot((v.lon-ref.lon)*KX,(v.lat-ref.lat)*KY)})).sort((a,b)=>a.d-b.d).slice(0,15);
+  L.forEach(({v,d})=>{
+    const li=document.createElement("li"),h=document.createElement("div");h.className="h";
+    const n=document.createElement("strong");n.textContent=v.name||("MMSI "+v.mmsi);const m=document.createElement("span");m.className="m";m.textContent=(d<1?Math.round(d*1000)+" m":fmt1(d)+" km");h.append(n,m);
+    const an=anchAt(v.lat,v.lon),l2=document.createElement("div");l2.className="m";
+    l2.textContent=[v.sog==null?null:fmt1(v.sog)+" knot"+(v.sog<.5?" (duruyor)":""),an?an.n+" içinde":null,v.seen?"görüldü: "+v.seen:null].filter(Boolean).join(" · ");
+    const a=document.createElement("div");a.className="a";const go=document.createElement("button");go.type="button";go.className="btn sm";go.textContent="Haritada";
+    go.addEventListener("click",()=>{if(!select(v.lon,v.lat,{center:true,name:v.name||"Gemi"}))return;$("#sheet").classList.remove("open");$("#peek").setAttribute("aria-expanded","false");resize()});
+    a.append(go);li.append(h,l2,a);ul.append(li);
+  });
+}
+function drawAis(ink,bg,fs){
+  if(!AIS.on)return;
+  AIS.list.forEach(v=>{
+    const x=px(v.lon),y=py(v.lat);if(x<-20||y<-20||x>cw+20||y>ch+20)return;
+    const mov=v.sog!=null&&v.sog>=.5,col=mov?"#0a8f9c":"#6b7a8c",r=7;
+    ovc.save();ovc.translate(x,y);
+    if(mov&&v.cog!=null&&isFinite(+v.cog)&&+v.cog<=360){ovc.rotate(+v.cog*Math.PI/180);ovc.beginPath();ovc.moveTo(0,-r*1.5);ovc.lineTo(r,r);ovc.lineTo(0,r*.4);ovc.lineTo(-r,r);ovc.closePath()}
+    else{ovc.beginPath();ovc.arc(0,0,r*.8,0,6.3)}
+    ovc.fillStyle=col;ovc.strokeStyle=bg;ovc.lineWidth=2;ovc.stroke();ovc.fill();ovc.restore();
+    if(V.z>=2.2&&v.name){ovc.textAlign="left";halo(v.name,x+r+3,y+4,ink,bg,Math.max(fs,11)-1,600)}
+  });
+}
+function initAis(){
+  const b=$("#aisbtn");if(!b)return;
+  if(window.top!==window.self){b.hidden=true;return}
+  b.addEventListener("click",()=>{
+    AIS.on=!AIS.on;b.setAttribute("aria-pressed",AIS.on);clearTimeout(AIS.timer);
+    if(AIS.on){AIS.msg="";AIS.t=0;AIS.list=[];renderAis();aisFetch();setStatus("Gemiler aranıyor.")}else{renderAis();drawOv()}
+  });
+  document.addEventListener("visibilitychange",()=>{if(!AIS.on)return;clearTimeout(AIS.timer);if(!document.hidden)aisFetch()});
+}
 /* ---------- Uydu zemini (Esri World Imagery) ---------- */
 const TILES=new Map();let satOn=false,satOp=.45;
 const T2LON=(x,z)=>x/2**z*360-180,T2LAT=(y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*y/2**z)))*180/Math.PI;
@@ -922,7 +1000,7 @@ function drawOv(){
   ovc.setTransform(dpr,0,0,dpr,0,0);ovc.clearRect(0,0,cw,ch);
   const ink=cssv("--ink"),bg=cssv("--panel"),accent=cssv("--accent"),spot=cssv("--spot"),muted=cssv("--muted");
   const fs=clamp(cw/62,10,14);
-  drawHarbor(ink,bg,fs);drawAnch(ink,bg,fs);drawPlaces(ink,bg,muted,fs);updSat();
+  drawHarbor(ink,bg,fs);drawAnch(ink,bg,fs);drawAis(ink,bg,fs);drawPlaces(ink,bg,muted,fs);updSat();
   // ölçek
   const kmPx=sc()*W/((LON1-LON0)*KX),sx=14,sy=ch-14-PADB;let km=.05;for(const n of [.05,.1,.2,.5,1,2,5,10])if(n*kmPx<=130)km=n;const L=km*kmPx;
   ovc.strokeStyle=ink;ovc.lineWidth=2;ovc.beginPath();ovc.moveTo(sx,sy-4);ovc.lineTo(sx,sy);ovc.lineTo(sx+L,sy);ovc.lineTo(sx+L,sy-4);ovc.stroke();
@@ -1636,7 +1714,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 (async function init(){
   const n=new Date();dateEl.value=ymd(n);
   S.hour=Math.round((n.getHours()+n.getMinutes()/60)*2)/2%24;$("#hour").value=S.hour;$("#hourOut").textContent=fmtH(S.hour);
-  initSat();initPane();initScore();initLog();renderLegend();renderAll();renderProf();$("#peek").addEventListener("click",()=>setTimeout(renderProf,350));
+  initAis();initSat();initPane();initScore();initLog();renderLegend();renderAll();renderProf();$("#peek").addEventListener("click",()=>setTimeout(renderProf,350));
   initStore();
   setStatus("Derinlik verisi yükleniyor…");
   try{
