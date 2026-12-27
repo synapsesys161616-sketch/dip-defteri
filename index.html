@@ -194,7 +194,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <button type="button" data-v="fish" aria-pressed="false">Balık</button>
           <button type="button" data-v="migr" aria-pressed="false">Göç</button>
         </div>
-        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><button type="button" class="btn sm" id="aisbtn" aria-pressed="false">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select></div>
+        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><button type="button" class="btn sm" id="aisbtn" aria-pressed="false">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false">Deniz işaretleri</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select></div>
         <div class="readout" id="readout" hidden></div>
         <div class="pane" id="pane" hidden role="dialog" aria-label="Harita penceresi"><div class="phead"><strong id="pTitle"></strong><span class="grow"></span><a class="btn sm" id="pExt" target="_blank" rel="noopener noreferrer">Dışarıda aç ↗</a><button type="button" class="btn sm" id="pClose">Kapat</button></div><iframe id="pFrame" title="Harita" referrerpolicy="no-referrer"></iframe><p class="pnote" id="pNote"></p></div>
         <div class="shippop" id="shipPop" hidden role="dialog" aria-label="Gemi bilgisi"><div class="sph"><strong id="spName"></strong><button type="button" class="btn sm" id="spClose" aria-label="Kapat">Kapat</button></div><dl class="spl" id="spBody"></dl><div class="mrow"><button type="button" class="btn sm" id="spSel">Buraya bak</button><button type="button" class="btn sm" id="spLog">Gemi yanında av kaydet</button></div></div>
@@ -663,7 +663,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="27 Ara 21:50 (yeni balıklar)";
+const APP_VER="27 Ara 22:30 (deniz işaretleri)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -986,6 +986,36 @@ function drawSat(g,dpr){
     g.drawImage(t.im,X0*dpr,Y0*dpr,(X1-X0)*dpr+1,(Y1-Y0)*dpr+1);
   }
 }
+/* ---------- Deniz işaretleri (OpenSeaMap, şeffaf PNG) ---------- */
+const STILES=new Map();let smOn=false;
+function seaTile(z,x,y){
+  const k=z+"/"+x+"/"+y;let t=STILES.get(k);
+  if(!t){const im=new Image();t={im,ok:false};im.onload=()=>{t.ok=true;redraw()};im.onerror=()=>{};
+    im.src="https://tiles.openseamap.org/seamark/"+k;
+    if(STILES.size>400){const f=STILES.keys().next().value;STILES.delete(f)}STILES.set(k,t)}
+  return t;
+}
+function drawSea(){
+  const [lo0,la0]=unproj(0,0),[lo1,la1]=unproj(cw,ch),mpp=PXKM*1000/sc(),la=(la0+la1)/2;
+  const z=clamp(Math.round(Math.log2(156543*Math.cos(la*Math.PI/180)/mpp)+.3),9,18),n=2**z;
+  const xa=Math.floor((Math.min(lo0,lo1)+180)/360*n),xb=Math.floor((Math.max(lo0,lo1)+180)/360*n);
+  const mer=l=>(1-Math.log(Math.tan(l*Math.PI/180)+1/Math.cos(l*Math.PI/180))/Math.PI)/2*n;
+  const ya=Math.floor(mer(Math.max(la0,la1))),yb=Math.floor(mer(Math.min(la0,la1)));
+  for(let x=xa;x<=xb;x++)for(let y=ya;y<=yb;y++){
+    if(x<0||y<0||x>=n||y>=n)continue;
+    const t=seaTile(z,x,y);if(!t.ok)continue;
+    const X0=px(T2LON(x,z)),X1=px(T2LON(x+1,z)),Y0=py(T2LAT(y,z)),Y1=py(T2LAT(y+1,z));
+    ovc.drawImage(t.im,X0,Y0,X1-X0+1,Y1-Y0+1);
+  }
+}
+function initSea(){
+  const b=$("#smbtn");if(!b)return;
+  if(window.top!==window.self){b.hidden=true;return}
+  try{smOn=localStorage.getItem("dipdefteri:isaret")==="1"}catch(e){}
+  const ui=()=>b.setAttribute("aria-pressed",smOn);
+  b.addEventListener("click",()=>{smOn=!smOn;try{localStorage.setItem("dipdefteri:isaret",smOn?"1":"0")}catch(e){}ui();redraw()});
+  ui();
+}
 function initSat(){
   const b=$("#satbtn");if(!b)return;
   if(window.top!==window.self){b.hidden=true;return} // Claude içindeki sayfada dış görüntü yüklenmez
@@ -1134,7 +1164,7 @@ function drawOv(){
   ovc.setTransform(dpr,0,0,dpr,0,0);ovc.clearRect(0,0,cw,ch);
   const ink=cssv("--ink"),bg=cssv("--panel"),accent=cssv("--accent"),spot=cssv("--spot"),muted=cssv("--muted");
   const fs=clamp(cw/62,10,14);
-  drawHarbor(ink,bg,fs);drawAnch(ink,bg,fs);drawAis(ink,bg,fs);drawPlaces(ink,bg,muted,fs);updSat();
+  if(smOn)drawSea();drawHarbor(ink,bg,fs);drawAnch(ink,bg,fs);drawAis(ink,bg,fs);drawPlaces(ink,bg,muted,fs);updSat();
   // ölçek
   const kmPx=sc()*W/((LON1-LON0)*KX),sx=14,sy=ch-14-PADB;let km=.05;for(const n of [.05,.1,.2,.5,1,2,5,10])if(n*kmPx<=130)km=n;const L=km*kmPx;
   ovc.strokeStyle=ink;ovc.lineWidth=2;ovc.beginPath();ovc.moveTo(sx,sy-4);ovc.lineTo(sx,sy);ovc.lineTo(sx+L,sy);ovc.lineTo(sx+L,sy-4);ovc.stroke();
@@ -1142,7 +1172,7 @@ function drawOv(){
   // kuzey oku
   const nx=cw-24,ny=34;ovc.fillStyle=ink;ovc.beginPath();ovc.moveTo(nx,ny-12);ovc.lineTo(nx-5,ny+4);ovc.lineTo(nx,ny+1);ovc.lineTo(nx+5,ny+4);ovc.closePath();ovc.fill();
   ovc.textAlign="center";halo("K",nx,ny+17,ink,bg,fs-1,600);
-  if(satOn){ovc.textAlign="right";halo("Uydu: Esri, Maxar, Earthstar Geographics",cw-64,ch-PADB-8,ink,bg,10,500);ovc.textAlign="left"}
+  if(satOn||smOn){ovc.textAlign="right";halo((satOn?"Uydu: Esri, Maxar, Earthstar Geographics":"")+(satOn&&smOn?" · ":"")+(smOn?"İşaretler: © OpenSeaMap":""),cw-64,ch-PADB-8,ink,bg,10,500);ovc.textAlign="left"}
   if(S.layer==="migr")drawMigr(ink,bg);
   if(S.layer==="fish"&&TOP.length){TOP.forEach((t,k)=>{const x=px(t.lon),y=py(t.lat);if(x<-20||y<-20||x>cw+20||y>ch+20)return;
     ovc.fillStyle="#111";ovc.strokeStyle="#fff";ovc.lineWidth=2.5;ovc.beginPath();ovc.arc(x,y,11,0,6.3);ovc.stroke();ovc.fill();
@@ -1854,7 +1884,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
     try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k)}catch(e){}
     location.reload();
   });
-  initShipPop();initAis();initSat();initPane();initScore();initLog();renderLegend();renderAll();renderProf();$("#peek").addEventListener("click",()=>setTimeout(renderProf,350));
+  initShipPop();initAis();initSat();initSea();initPane();initScore();initLog();renderLegend();renderAll();renderProf();$("#peek").addEventListener("click",()=>setTimeout(renderProf,350));
   initStore();
   setStatus("Derinlik verisi yükleniyor…");
   try{
