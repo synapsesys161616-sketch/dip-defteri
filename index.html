@@ -195,7 +195,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <button type="button" data-v="fish" aria-pressed="false">Balık</button>
           <button type="button" data-v="migr" aria-pressed="false">Göç</button>
         </div>
-        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><button type="button" class="btn sm" id="lyrbtn" aria-expanded="false" aria-controls="lyrPanel">Katmanlar ▾</button><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select><div class="lyrp" id="lyrPanel" hidden><button type="button" class="btn sm" id="aisbtn" aria-pressed="false">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false">Deniz işaretleri</button><button type="button" class="btn sm" id="krmbtn" aria-pressed="false">Kırma çizgileri</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><div class="ofs" id="ofsRow"><span>Kıyı ayarı</span><button type="button" class="btn sm" data-o="W" aria-label="Batıya 50 metre">◀</button><button type="button" class="btn sm" data-o="E" aria-label="Doğuya 50 metre">▶</button><button type="button" class="btn sm" data-o="N" aria-label="Kuzeye 50 metre">▲</button><button type="button" class="btn sm" data-o="S" aria-label="Güneye 50 metre">▼</button><button type="button" class="btn sm" data-o="0">Sıfırla</button><span id="ofsTxt" class="m"></span></div></div></div>
+        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><button type="button" class="btn sm" id="lyrbtn" aria-expanded="false" aria-controls="lyrPanel">Katmanlar ▾</button><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select><div class="lyrp" id="lyrPanel" hidden><button type="button" class="btn sm" id="aisbtn" aria-pressed="false">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false">Deniz işaretleri</button><button type="button" class="btn sm" id="krmbtn" aria-pressed="false">Kırma çizgileri</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><div class="ofs"><span class="m">Sürüm <span id="ver2"></span></span><button type="button" class="btn sm" id="upd2">Güncellemeyi zorla</button></div><div class="ofs" id="ofsRow"><span>Kıyı ayarı</span><button type="button" class="btn sm" data-o="W" aria-label="Batıya 50 metre">◀</button><button type="button" class="btn sm" data-o="E" aria-label="Doğuya 50 metre">▶</button><button type="button" class="btn sm" data-o="N" aria-label="Kuzeye 50 metre">▲</button><button type="button" class="btn sm" data-o="S" aria-label="Güneye 50 metre">▼</button><button type="button" class="btn sm" data-o="0">Sıfırla</button><span id="ofsTxt" class="m"></span></div></div></div>
         <div class="readout" id="readout" hidden></div>
         <div class="pane" id="pane" hidden role="dialog" aria-label="Harita penceresi"><div class="phead"><strong id="pTitle"></strong><span class="grow"></span><a class="btn sm" id="pExt" target="_blank" rel="noopener noreferrer">Dışarıda aç ↗</a><button type="button" class="btn sm" id="pClose">Kapat</button></div><iframe id="pFrame" title="Harita" referrerpolicy="no-referrer"></iframe><p class="pnote" id="pNote"></p></div>
         <div class="shippop" id="shipPop" hidden role="dialog" aria-label="Gemi bilgisi"><div class="sph"><strong id="spName"></strong><button type="button" class="btn sm" id="spClose" aria-label="Kapat">Kapat</button></div><dl class="spl" id="spBody"></dl><div class="mrow"><button type="button" class="btn sm" id="spSel">Buraya bak</button><button type="button" class="btn sm" id="spLog">Gemi yanında av kaydet</button></div></div>
@@ -666,7 +666,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="27 Ara 23:10 (kırma, katman menüsü, kıyı ayarı)";
+const APP_VER="27 Ara 23:40 (gemi durumu düzeltildi)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -868,7 +868,7 @@ async function aisFetch(){
     if(data.type!=="FeatureCollection")throw new Error("Beklenmeyen yanıt biçimi.");
     AIS.list=(data.features||[]).filter(f=>f.geometry&&f.geometry.type==="Point").map(f=>{
       const p=f.properties||{},c=f.geometry.coordinates;
-      return {lon:+c[0],lat:+c[1],name:p.name||"",mmsi:p.mmsi??f.id??"",sog:p.sog==null?null:+p.sog,cog:p.cog??p.course??p.heading??null,seen:p.seen||"",type:p.shiptype||p.type||p.ship_type||"",raw:p};
+      return {lon:+c[0],lat:+c[1],name:p.name||"",mmsi:p.mmsi??f.id??"",sog:p.sog==null?null:+p.sog,cog:p.cog??p.course??p.heading??null,seen:p.seen||"",age:p.age_s==null?null:+p.age_s,t0:Date.now(),type:p.shiptype||p.type||p.ship_type||"",raw:p};
     }).filter(v=>isFinite(v.lon)&&isFinite(v.lat));
     AIS.t=Date.now();AIS.cred=Object.values(data.attribution||{}).join(" · ")||"Open Waters AIS";
     AIS.msg=data.truncated?"Çok gemi var, sunucu listeyi 500 ile sınırladı. ":AIS.list.length?"":"Bu alanda seçili sürede gemi sinyali yok. Alıcı istasyon kapsaması sınırlı olabilir.";
@@ -890,7 +890,7 @@ function renderAis(){
     const li=document.createElement("li"),h=document.createElement("div");h.className="h";
     const n=document.createElement("strong");n.textContent=v.name||("MMSI "+v.mmsi);const m=document.createElement("span");m.className="m";m.textContent=(d<1?Math.round(d*1000)+" m":fmt1(d)+" km");h.append(n,m);
     const an=anchAt(v.lat,v.lon),l2=document.createElement("div");l2.className="m";
-    l2.textContent=[v.sog==null?null:fmt1(v.sog)+" knot"+(v.sog<.5?" (duruyor)":""),an?an.n+" içinde":null,v.seen?"görüldü: "+v.seen:null].filter(Boolean).join(" · ");
+    l2.textContent=[v.sog==null?null:fmt1(v.sog)+" knot"+(v.sog<.5?" (duruyor)":""),an?an.n+" içinde":null,agoTxt(v)?"son duyulma: "+agoTxt(v):null].filter(Boolean).join(" · ");
     const a=document.createElement("div");a.className="a";const go=document.createElement("button");go.type="button";go.className="btn sm";go.textContent="Haritada";
     go.addEventListener("click",()=>{if(!select(v.lon,v.lat,{center:true,name:v.name||"Gemi"}))return;$("#sheet").classList.remove("open");$("#peek").setAttribute("aria-expanded","false");resize()});
     a.append(go);li.append(h,l2,a);ul.append(li);
@@ -905,25 +905,50 @@ function shipHit(x,y){
   if(!best)return false;showShip(best);return true;
 }
 const NAV={0:"Seyir halinde (motor)",1:"Çapada",2:"Komuta dışı",3:"Manevra kabiliyeti kısıtlı",4:"Su çekimi nedeniyle kısıtlı",5:"Bağlı (iskelede)",6:"Karaya oturmuş",7:"Balık avlıyor",8:"Yelkenle seyir",15:"Tanımsız"};
+function agoTxt(v){
+  let sec=v.age!=null?v.age+(Date.now()-v.t0)/1000:(v.seen&&isFinite(Date.parse(v.seen))?(Date.now()-Date.parse(v.seen))/1000:null);
+  if(sec==null)return v.seen||null;sec=Math.max(0,Math.round(sec));
+  if(sec<90)return sec+" sn önce";const m=Math.round(sec/60);if(m<90)return m+" dk önce";
+  const h=Math.floor(m/60);if(h<48)return h+" sa "+(m%60)+" dk önce";return Math.round(h/24)+" gün önce";
+}
+function tipTr(v){
+  const c=+(v.raw&&v.raw.type);if(!isFinite(c)||v.raw.type==null)return v.type||null;
+  const d=Math.floor(c/10);
+  const m={30:"Balıkçı teknesi",31:"Römorkör",32:"Römorkör (büyük çekme)",33:"Taramacı",34:"Dalış gemisi",35:"Askerî",36:"Yelkenli",37:"Gezi teknesi",52:"Römorkör",53:"Liman hizmet teknesi",55:"Kanun uygulayıcı",58:"Sağlık gemisi"};
+  if(m[c])return m[c];
+  return {6:"Yolcu gemisi",7:"Yük gemisi",8:"Tanker",4:"Hızlı tekne",2:"Yer etkili taşıt",1:"Özel gemi",9:"Diğer"}[d]||(v.raw.type_name||String(c))+"";
+}
+function shipStatus(v,an){
+  const r=v.raw||{},n=r.nav_status??r.navstat??r.navigational_status??r.status;
+  const sog=v.sog,still=sog!=null&&sog<.5,mov=sog!=null&&sog>=.5;
+  const decl=(typeof n==="number"||/^\d+$/.test(String(n)))&&NAV[+n]?NAV[+n]:(typeof n==="string"?n:null);
+  let main;
+  if(n==1&&!mov)main="Çapada";else if(n==5&&!mov)main="Bağlı (iskelede)";
+  else if(n==6)main="Karaya oturmuş";else if(n==7&&mov)main="Balık avlıyor";
+  else if(still)main=an?"Duruyor, demirleme sahasında":"Duruyor (çapada ya da bağlı olabilir)";
+  else if(mov)main="Hareket halinde";else main=decl||"Bilinmiyor";
+  let note=decl;
+  if(decl&&((still&&(+n===0||+n===8))||(mov&&(+n===1||+n===5))))note=decl+" (hızla uyuşmuyor, mürettebat durumu güncellememiş olabilir)";
+  return {main,note};
+}
 function showShip(v){
   shipSel=v;
   const pop=$("#shipPop"),dl=$("#spBody");dl.textContent="";
   $("#spName").textContent=v.name||("MMSI "+v.mmsi);
   const row=(k,val)=>{if(val==null||val==="")return;const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=val;dl.append(dt,dd)};
   const an=anchAt(v.lat,v.lon),me=S.me?Math.hypot((v.lon-S.me.lon)*KX,(v.lat-S.me.lat)*KY):null;
-  const ns=v.raw&&(v.raw.navstat??v.raw.nav_status??v.raw.status??v.raw.navigational_status);
-  let dur=v.sog==null?null:(v.sog<.5?"Duruyor":"Hareket halinde");
-  row("Durum",ns!=null&&NAV[ns]?NAV[ns]:(typeof ns==="string"?ns:dur));
+  const st=shipStatus(v,an);
+  row("Durum",st.main);if(st.note)row("AIS bildirimi",st.note);
   row("Hız",v.sog==null?null:fmt1(v.sog)+" knot ("+fmt1(v.sog*1.852)+" km/sa)");
   row("Rota",v.cog!=null&&isFinite(+v.cog)&&+v.cog<=360?Math.round(+v.cog)+"°":null);
-  row("Tür",v.type);row("MMSI",v.mmsi);
+  row("Tür",tipTr(v));row("MMSI",v.mmsi);
   row("Konum",v.lat.toFixed(5)+", "+v.lon.toFixed(5));
   row("Demirleme sahası",an?an.n:"Dışında");
   if(me!=null)row("Sana uzaklık",me<1?Math.round(me*1000)+" m":fmt1(me)+" km");
-  row("Son duyulma",v.seen);
+  row("Son duyulma",agoTxt(v));
   // kaynağın verdiği diğer alanlar
   if(v.raw)Object.entries(v.raw).forEach(([k,val])=>{
-    if(["name","mmsi","sog","cog","seen","shiptype","type","ship_type","navstat","nav_status","status","navigational_status","course","heading"].includes(k))return;
+    if(["name","mmsi","sog","cog","seen","shiptype","type","ship_type","navstat","nav_status","status","navigational_status","course","heading","nav_status_name","type_name","kind","source","station","age_s","lat","lon"].includes(k))return;
     if(val==null||typeof val==="object")return;row(TR[k.toLowerCase()]||k,String(val).slice(0,80));
   });
   if(v.raw&&v.raw.heading!=null&&v.raw.heading!==511)row("Baş yönü",v.raw.heading+"°");
@@ -1919,11 +1944,12 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
   const n=new Date();dateEl.value=ymd(n);
   S.hour=Math.round((n.getHours()+n.getMinutes()/60)*2)/2%24;$("#hour").value=S.hour;$("#hourOut").textContent=fmtH(S.hour);
   $("#ver").textContent=APP_VER;
-  if(window.top!==window.self||!("serviceWorker" in navigator))$("#upd").hidden=true;
-  $("#upd").addEventListener("click",async()=>{
-    try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();const ks=await caches.keys();for(const k of ks)await caches.delete(k)}catch(e){}
+  if(window.top!==window.self){$("#upd").hidden=true;$("#upd2").hidden=true}$("#ver2").textContent=APP_VER;
+  const forceUpd=async()=>{
+    try{if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister()}if(window.caches){const ks=await caches.keys();for(const k of ks)await caches.delete(k)}}catch(e){}
     location.reload();
-  });
+  };
+  $("#upd").addEventListener("click",forceUpd);$("#upd2").addEventListener("click",forceUpd);
   initShipPop();initAis();initSat();initSea();initLayers();initPane();initScore();initLog();renderLegend();renderAll();renderProf();$("#peek").addEventListener("click",()=>setTimeout(renderProf,350));
   initStore();
   setStatus("Derinlik verisi yükleniyor…");
