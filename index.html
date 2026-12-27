@@ -584,7 +584,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="27 Ara 10:50 (gemi bilgisi)";
+const APP_VER="27 Ara 11:45 (seyirdeki gemiler)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -768,7 +768,7 @@ const AIS={age:"30m",on:false,list:[],t:0,msg:"",order:0,timer:0,cred:""};
 function aisUrl(order){
   const u=new URL("https://ais.openwaters.io/v1/vessels");
   u.searchParams.set("bbox",order===0?[LAT0,LON0,LAT1,LON1].join(","):[LON0,LAT0,LON1,LAT1].join(","));
-  u.searchParams.set("kind","vessel");u.searchParams.set("max_age",AIS.age);return u;
+  u.searchParams.set("kind","vessel");u.searchParams.set("max_age",AIS.age);u.searchParams.set("max_age_moving",AIS.age);return u;
 }
 async function aisFetch(){
   if(!AIS.on)return;
@@ -789,7 +789,7 @@ async function aisFetch(){
       return {lon:+c[0],lat:+c[1],name:p.name||"",mmsi:p.mmsi??f.id??"",sog:p.sog==null?null:+p.sog,cog:p.cog??p.course??p.heading??null,seen:p.seen||"",type:p.shiptype||p.type||p.ship_type||"",raw:p};
     }).filter(v=>isFinite(v.lon)&&isFinite(v.lat));
     AIS.t=Date.now();AIS.cred=Object.values(data.attribution||{}).join(" · ")||"Open Waters AIS";
-    AIS.msg=AIS.list.length?"":"Bu alanda seçili sürede gemi sinyali yok. Alıcı istasyon kapsaması sınırlı olabilir.";
+    AIS.msg=data.truncated?"Çok gemi var, sunucu listeyi 500 ile sınırladı. ":AIS.list.length?"":"Bu alanda seçili sürede gemi sinyali yok. Alıcı istasyon kapsaması sınırlı olabilir.";
   }catch(e){
     AIS.msg=(e instanceof TypeError)?"Veri alınamadı. Tarayıcı isteği engelledi (CORS) veya bağlantı yok.":e.message;
   }
