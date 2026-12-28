@@ -672,7 +672,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="28 Ara 09:20 (Pelyr akışı)";
+const APP_VER="28 Ara 09:30 (Pelyr tanı)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -872,13 +872,14 @@ function plEnsure(){
   PLY.ws=w;let opened=false;
   w.onmessage=ev=>{
     let m;try{m=JSON.parse(ev.data)}catch(e){return}
-    if(m.type==="welcome"){opened=true;PLY.att=(m.sources||[]).map(x=>x.attribution||x.name||"").filter(Boolean).join(" · ");
+    if(m.type==="welcome"){opened=true;PLY.lim=m.limits?JSON.stringify(m.limits).slice(0,260):"";PLY.scope=m.scope?JSON.stringify(m.scope).slice(0,200):"";PLY.att=(m.sources||[]).map(x=>x.attribution||x.name||"").filter(Boolean).join(" · ");
       w.send(JSON.stringify({type:"subscribe",id:"dip",bbox:[{west:LON0,south:LAT0,east:LON1,north:LAT1}],fields:"full"}))}
-    else if(m.type==="subscribed"){PLY.ok=true;PLY.tries=0;PLY.msg="Pelyr akışı bağlı. Gemiler geldikçe eklenir.";renderPl()}
+    else if(m.type==="subscribed"){PLY.ok=true;PLY.tries=0;PLY.eff=m.effective?JSON.stringify(m.effective).slice(0,300):"";PLY.msg="Pelyr akışı bağlı. Gemiler geldikçe eklenir; ilk dakikalarda az olur.";renderPl()}
     else if(m.type==="position"&&m.data){
       const d=m.data,k=String(d.mmsi);if(!isFinite(+d.lat)||!isFinite(+d.lon))return;
       const o=PLY.map.get(k)||{};
       Object.keys(d).forEach(f=>{if(d[f]!=null)o[f]=d[f]});o._at=Date.now();PLY.map.set(k,o);plThrottle()}
+    else if(m.type==="heartbeat"){PLY.hb=m.feed||"";PLY.sent=m.sent;renderPl()}
     else if(m.type==="error"){PLY.msg="Pelyr: "+(m.message||m.code||"hata");renderPl()}
   };
   w.onclose=ev=>{
@@ -940,7 +941,7 @@ async function aisFetch(){
   renderAis();renderPl();drawOv();
   if(AIS.on)AIS.timer=setTimeout(aisFetch,delay);
 }
-function renderPl(){const e=$("#plStat");if(!e)return;e.textContent=plKey()?((PLY.msg||"Anahtar kayıtlı. Gemiler açıkken bağlanır.")+(PLY.map.size?" Pelyr: "+PLY.map.size+" gemi alındı.":"")):"Anahtar girilmemiş."}
+function renderPl(){const e=$("#plStat");if(!e)return;e.textContent=plKey()?((PLY.msg||"Anahtar kayıtlı. Gemiler açıkken bağlanır.")+(PLY.map.size?" Pelyr: "+PLY.map.size+" gemi alındı.":"")+(PLY.hb==="stalled"?" Akış durmuş görünüyor.":"")+(PLY.eff?" Geçerli abonelik: "+PLY.eff:"")+(PLY.lim?" Limitler: "+PLY.lim:"")):"Anahtar girilmemiş."}
 function renderAis(){
   const card=$("#aisCard");if(!card)return;card.hidden=!AIS.on;if(!AIS.on)return;
   const st=$("#aisStat"),ul=$("#aisList");ul.textContent="";
