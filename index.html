@@ -676,7 +676,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="28 Ara 10:50 (MarineTraffic bindirme)";
+const APP_VER="28 Ara 21:10 (bindirme ölçeği düzeltildi)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1121,7 +1121,7 @@ function buildKrm(){
 }
 /* ---------- MarineTraffic bindirme (deneysel) ---------- */
 let mtOn=false,mtK=1,mtCur=null,mtLoading=null,mtPend=0;
-const MT_ZOFF=2,MT_FOOT=28;
+const MT_ZOFF=.5,MT_FOOT=28;
 const mtView=()=>{const [lo,la]=unproj(cw/2,ch/2),mpp=PXKM*1000/sc();return {lo,la,zf:Math.log2(156543*Math.cos(la*Math.PI/180)/mpp)}};
 function mtPlace(el,g){
   const v=mtView(),s=Math.pow(2,v.zf-(g.z+MT_ZOFF))*mtK;
@@ -1152,12 +1152,12 @@ function mtOff(){clearTimeout(mtPend);mtPend=0;mtLoading=null;mtCur=null;const w
 function initMt(){
   const b=$("#mtbtn");if(!b)return;
   if(window.top!==window.self){b.hidden=true;return}
-  try{const k=+localStorage.getItem("dipdefteri:mtk");if(k>=.4&&k<=2.5)mtK=k}catch(e){}
+  try{const k=+localStorage.getItem("dipdefteri:mtk2");if(k>=.3&&k<=3.5)mtK=k}catch(e){}
   const w=$("#mtwrap"),row=$("#mtrow"),txt=()=>$("#mtTxt").textContent="ölçek %"+Math.round(mtK*100);
   const ui=()=>{b.setAttribute("aria-pressed",mtOn);row.hidden=!mtOn;w.hidden=!mtOn};
   b.addEventListener("click",()=>{mtOn=!mtOn;ui();if(mtOn){setStatus("MarineTraffic bindirildi (deneysel). Haritayı kaydırınca görüntü yenilenir. Kıyıyla örtüşmüyorsa Ölçek düğmelerini kullan.");redraw()}else{mtOff()}});
   $("#mtop").addEventListener("input",e=>{w.style.opacity=e.target.value/100});
-  const bump=f=>{mtK=clamp(mtK*f,.4,2.5);try{localStorage.setItem("dipdefteri:mtk",String(mtK))}catch(e){}txt();if(mtCur)mtSync();if(mtLoading&&!mtCur)mtLoad();redraw()};
+  const bump=f=>{mtK=clamp(mtK*f,.3,3.5);try{localStorage.setItem("dipdefteri:mtk2",String(mtK))}catch(e){}txt();if(mtCur)mtSync();if(mtLoading&&!mtCur)mtLoad();redraw()};
   $("#mtMinus").addEventListener("click",()=>bump(1/1.04));$("#mtPlus").addEventListener("click",()=>bump(1.04));
   txt();ui();
 }
