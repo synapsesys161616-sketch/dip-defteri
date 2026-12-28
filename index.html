@@ -254,7 +254,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
         <ul class="spots" id="aisList"></ul>
         <p class="fine" id="aisCred"></p>
         <details class="plbox" id="plBox"><summary>Pelyr anahtarı (isteğe bağlı)</summary>
-          <p class="fine">Anahtar yalnızca bu telefonun tarayıcısında saklanır. İşin bitince “Sil” ile kaldır. Pelyr tarayıcıdan isteği engelleyebilir; sonuç aşağıda yazar.</p>
+          <p class="fine">Anahtar yalnızca bu telefonun tarayıcısında saklanır. İşin bitince “Sil” ile kaldır. Gemi verisi Pelyr canlı akışından (WebSocket) gelir; “stream” yetkili anahtar gerekir.</p>
           <div class="mrow"><input type="password" id="plKey" autocomplete="off" spellcheck="false" placeholder="Pelyr API anahtarı" aria-label="Pelyr API anahtarı"><button type="button" class="btn sm" id="plSave">Kaydet ve dene</button><button type="button" class="btn sm" id="plDel">Sil</button></div>
           <p class="fine" id="plStat" aria-live="polite"></p>
         </details>
@@ -672,7 +672,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="28 Ara (Pelyr denemesi)";
+const APP_VER="28 Ara 09:20 (Pelyr akışı)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -853,7 +853,7 @@ function drawMigr(ink,bg){
 }
 /* ---------- AIS gemi katmanı (Open Waters, anonim) ---------- */
 const AIS={age:"30m",on:false,list:[],t:0,msg:"",order:0,timer:0,cred:""};
-const PLY={key:"",list:[],t:0,until:0,msg:"",order:0,ok:false};
+const PLY={key:"",list:[],map:new Map(),ws:null,msg:"",ok:false,att:"",tries:0,rt:0,thr:0};
 function aisUrl(order){
   const u=new URL("https://ais.openwaters.io/v1/vessels");
   u.searchParams.set("bbox",order===0?[LAT0,LON0,LAT1,LON1].join(","):[LON0,LAT0,LON1,LAT1].join(","));
@@ -861,40 +861,57 @@ function aisUrl(order){
 }
 function plKey(){try{return localStorage.getItem("dipdefteri:pelyrkey")||""}catch(e){return ""}}
 function plTime(t){if(t==null)return NaN;if(typeof t==="number")return t<1e12?t*1000:t;const n=Date.parse(t);return n}
-async function plFetch(force){
-  const key=plKey();PLY.key=key;
-  if(!key){PLY.list=[];PLY.msg="";PLY.ok=false;return}
-  if(!force&&Date.now()<PLY.until)return;
-  const mk=o=>{const u=new URL("https://api.pelyr.com/v1/vessels");u.searchParams.set("bbox",o===0?[LON0,LAT0,LON1,LAT1].join(","):[LAT0,LON0,LAT1,LON1].join(","));return u};
-  try{
-    let r;
-    for(let k=0;k<2;k++){
-      r=await fetch(mk(PLY.order),{headers:{Authorization:"Bearer "+key}});
-      if(r.status===400||r.status===422){PLY.order=1-PLY.order;continue}
-      break;
-    }
-    if(r.status===401||r.status===403){PLY.msg="Pelyr anahtarı kabul edilmedi ("+r.status+"). Anahtarı kontrol et.";PLY.ok=false;PLY.until=Date.now()+60000;return}
-    if(r.status===429){const ra=+r.headers.get("Retry-After");PLY.until=Date.now()+Math.max(60,ra>0?ra:60)*1000;PLY.msg="Pelyr istek sınırına ulaşıldı, bekleniyor.";return}
-    if(!r.ok){let b="";try{b=(await r.text()).slice(0,120)}catch(e){}PLY.msg="Pelyr yanıtı: "+r.status+(b?" "+b:"");PLY.ok=false;PLY.until=Date.now()+60000;return}
-    const j=await r.json();const now=Date.now();
-    PLY.list=(j.vessels||[]).map(v=>{
-      const p=v.position||{},st=v.static||{},ts=plTime(p.ts);
-      return {lon:+p.lon,lat:+p.lat,name:st.name||"",mmsi:v.mmsi,sog:p.sog==null?null:+p.sog,cog:p.cog??null,seen:p.ts||"",age:isFinite(ts)?Math.max(0,(now-ts)/1000):null,t0:now,type:"",src:"Pelyr",
-        raw:{nav_status:p.nav_status,type:st.type,destination:st.dest,length:st.length,beam:st.beam,draught:st.draught,callsign:st.callsign,imo:st.imo,eta:st.eta,heading:p.heading}};
-    }).filter(v=>isFinite(v.lon)&&isFinite(v.lat));
-    PLY.t=now;PLY.ok=true;PLY.until=now+60000;
-    PLY.msg="Pelyr: "+PLY.list.length+" gemi"+(j.truncated?" (liste kısıtlı)":"")+".";
-  }catch(e){
-    PLY.ok=false;PLY.until=Date.now()+60000;
-    PLY.msg=(e instanceof TypeError)?"Pelyr isteği tarayıcıda engellendi (CORS) ya da bağlantı yok. Bu yöntemle kullanılamıyor.":"Pelyr hatası: "+e.message;
-  }
+const AGE_MS={"30m":18e5,"2h":72e5,"6h":216e5,"24h":864e5};
+function plClose(){clearTimeout(PLY.rt);if(PLY.ws){const w=PLY.ws;PLY.ws=null;w.onclose=w.onmessage=w.onerror=null;try{w.close()}catch(e){}}PLY.ok=false}
+function plEnsure(){
+  const key=plKey();
+  if(!key){plClose();PLY.map.clear();PLY.msg="";return}
+  if(PLY.ws||!("WebSocket" in window))return;
+  PLY.msg="Pelyr akışına bağlanılıyor…";renderPl();
+  let w;try{w=new WebSocket("wss://stream.pelyr.com/v1/stream",["pelyr.v1","pelyr-key."+key])}catch(e){PLY.msg="Pelyr bağlantısı açılamadı: "+e.message;renderPl();return}
+  PLY.ws=w;let opened=false;
+  w.onmessage=ev=>{
+    let m;try{m=JSON.parse(ev.data)}catch(e){return}
+    if(m.type==="welcome"){opened=true;PLY.att=(m.sources||[]).map(x=>x.attribution||x.name||"").filter(Boolean).join(" · ");
+      w.send(JSON.stringify({type:"subscribe",id:"dip",bbox:[{west:LON0,south:LAT0,east:LON1,north:LAT1}],fields:"full"}))}
+    else if(m.type==="subscribed"){PLY.ok=true;PLY.tries=0;PLY.msg="Pelyr akışı bağlı. Gemiler geldikçe eklenir.";renderPl()}
+    else if(m.type==="position"&&m.data){
+      const d=m.data,k=String(d.mmsi);if(!isFinite(+d.lat)||!isFinite(+d.lon))return;
+      const o=PLY.map.get(k)||{};
+      Object.keys(d).forEach(f=>{if(d[f]!=null)o[f]=d[f]});o._at=Date.now();PLY.map.set(k,o);plThrottle()}
+    else if(m.type==="error"){PLY.msg="Pelyr: "+(m.message||m.code||"hata");renderPl()}
+  };
+  w.onclose=ev=>{
+    PLY.ws=null;PLY.ok=false;
+    const c=ev.code;
+    if(c===4011){PLY.msg="Pelyr anahtarı iptal edilmiş ya da hesap askıda.";renderPl();return}
+    if(c===4004||c===4014||c===4000){PLY.msg="Pelyr aboneliği reddedildi (kod "+c+").";renderPl();return}
+    if(!opened){PLY.tries++;PLY.msg="Pelyr bağlantısı kurulamadı. Anahtarın geçerli olduğunu ve “stream” yetkisi taşıdığını kontrol et.";renderPl();
+      if(PLY.tries<3&&AIS.on)PLY.rt=setTimeout(plEnsure,15000);return}
+    PLY.msg="Pelyr bağlantısı koptu, yeniden bağlanılıyor.";renderPl();
+    if(AIS.on)PLY.rt=setTimeout(plEnsure,c===4012?5000+Math.random()*25000:8000);
+  };
+  w.onerror=()=>{};
+}
+function plList(){
+  const now=Date.now(),lim=AGE_MS[AIS.age]||18e5,out=[];
+  PLY.map.forEach(d=>{
+    const ts=plTime(d.rx_ts),t=isFinite(ts)?ts:d._at,age=Math.max(0,(now-t)/1000);
+    if(age*1000>lim)return;
+    out.push({lon:+d.lon,lat:+d.lat,name:d.shipname||"",mmsi:d.mmsi,sog:d.sog==null?null:+d.sog,cog:d.cog??null,seen:"",age,t0:now,type:"",src:"Pelyr",
+      raw:{nav_status:d.nav_status,type:d.shiptype,destination:d.destination,length:d.length,beam:d.beam,draught:d.draught,callsign:d.callsign,imo:d.imo,eta:d.eta,heading:d.heading}});
+  });
+  return out;
 }
 function plMerge(){
-  if(!PLY.list.length)return;
-  const m=new Map();AIS.list.forEach(v=>m.set(String(v.mmsi),v));
+  const base=AIS.ow||AIS.list,m=new Map();base.forEach(v=>m.set(String(v.mmsi),v));
   PLY.list.forEach(v=>{const k=String(v.mmsi),o=m.get(k);
     if(!o||(v.age!=null&&(o.age==null||v.age+(Date.now()-v.t0)/1000<o.age+(Date.now()-o.t0)/1000)))m.set(k,v)});
   AIS.list=[...m.values()];
+}
+function plThrottle(){
+  if(PLY.thr||!AIS.on)return;
+  PLY.thr=setTimeout(()=>{PLY.thr=0;if(!AIS.on||!AIS.ow)return;PLY.list=plList();plMerge();AIS.t=Date.now();renderAis();renderPl();drawOv()},3000);
 }
 async function aisFetch(){
   if(!AIS.on)return;
@@ -914,8 +931,8 @@ async function aisFetch(){
       const p=f.properties||{},c=f.geometry.coordinates;
       return {lon:+c[0],lat:+c[1],name:p.name||"",mmsi:p.mmsi??f.id??"",sog:p.sog==null?null:+p.sog,cog:p.cog??p.course??p.heading??null,seen:p.seen||"",age:p.age_s==null?null:+p.age_s,t0:Date.now(),type:p.shiptype||p.type||p.ship_type||"",raw:p};
     }).filter(v=>isFinite(v.lon)&&isFinite(v.lat));
-    await plFetch();const nOW=AIS.list.length;plMerge();
-    AIS.t=Date.now();AIS.cred=(Object.values(data.attribution||{}).join(" · ")||"Open Waters AIS")+(PLY.list.length?" · Pelyr (pelyr.com)":"");AIS.nOW=nOW;
+    AIS.ow=AIS.list.slice();plEnsure();PLY.list=plList();plMerge();
+    AIS.t=Date.now();AIS.cred=(Object.values(data.attribution||{}).join(" · ")||"Open Waters AIS")+(PLY.map.size?" · Pelyr (pelyr.com)"+(PLY.att?", "+PLY.att:""):"");
     AIS.msg=data.truncated?"Çok gemi var, sunucu listeyi 500 ile sınırladı. ":AIS.list.length?"":"Bu alanda seçili sürede gemi sinyali yok. Alıcı istasyon kapsaması sınırlı olabilir.";
   }catch(e){
     AIS.msg=(e instanceof TypeError)?"Veri alınamadı. Tarayıcı isteği engelledi (CORS) veya bağlantı yok.":e.message;
@@ -923,13 +940,13 @@ async function aisFetch(){
   renderAis();renderPl();drawOv();
   if(AIS.on)AIS.timer=setTimeout(aisFetch,delay);
 }
-function renderPl(){const e=$("#plStat");if(!e)return;e.textContent=plKey()?(PLY.msg||"Anahtar kayıtlı, sonraki yenilemede denenecek."):"Anahtar girilmemiş."}
+function renderPl(){const e=$("#plStat");if(!e)return;e.textContent=plKey()?((PLY.msg||"Anahtar kayıtlı. Gemiler açıkken bağlanır.")+(PLY.map.size?" Pelyr: "+PLY.map.size+" gemi alındı.":"")):"Anahtar girilmemiş."}
 function renderAis(){
   const card=$("#aisCard");if(!card)return;card.hidden=!AIS.on;if(!AIS.on)return;
   const st=$("#aisStat"),ul=$("#aisList");ul.textContent="";
   const tm=AIS.t?new Date(AIS.t).toLocaleTimeString("tr-TR",{hour:"2-digit",minute:"2-digit",second:"2-digit"}):"";
   st.textContent=(AIS.t?AIS.list.length+" gemi · son güncelleme "+tm+". ":"Gemiler aranıyor… ")+AIS.msg;
-  $("#aisCred").textContent=AIS.cred?"Kaynak: "+AIS.cred+". AIS konumu geminin şu an tam orada olduğunu kanıtlamaz.":"";
+  $("#aisCred").textContent=AIS.cred?"Kaynak: "+AIS.cred+(PLY.map.size&&!/Pelyr/.test(AIS.cred)?" · Pelyr (pelyr.com)"+(PLY.att?", "+PLY.att:""):"")+". AIS konumu geminin şu an tam orada olduğunu kanıtlamaz.":"";
   const ref=S.sel?{lon:S.sel.lon,lat:S.sel.lat}:{lon:LON0+V.cx*(LON1-LON0),lat:LAT1-V.cy*(LAT1-LAT0)};
   const L=AIS.list.map(v=>({v,d:Math.hypot((v.lon-ref.lon)*KX,(v.lat-ref.lat)*KY)})).sort((a,b)=>a.d-b.d).slice(0,15);
   L.forEach(({v,d})=>{
@@ -1030,7 +1047,7 @@ function initAis(){
   if(window.top!==window.self){b.hidden=true;return}
   b.addEventListener("click",()=>{
     AIS.on=!AIS.on;b.setAttribute("aria-pressed",AIS.on);clearTimeout(AIS.timer);
-    if(AIS.on){AIS.msg="";AIS.t=0;AIS.list=[];renderAis();aisFetch();setStatus("Gemiler aranıyor.")}else{renderAis();drawOv();$("#shipPop").hidden=true}
+    if(AIS.on){AIS.msg="";AIS.t=0;AIS.list=[];renderAis();aisFetch();setStatus("Gemiler aranıyor.")}else{plClose();renderAis();drawOv();$("#shipPop").hidden=true}
   });
   try{const a=localStorage.getItem("dipdefteri:aisage");if(a&&["30m","2h","6h","24h"].includes(a))AIS.age=a}catch(e){}
   $("#aisAge").value=AIS.age;
@@ -1040,11 +1057,11 @@ function initAis(){
     const v=$("#plKey").value.trim();
     if(v){try{localStorage.setItem("dipdefteri:pelyrkey",v)}catch(e){PLY.msg="Anahtar saklanamadı (tarayıcı depolaması kapalı)."}$("#plKey").value=""}
     if(!plKey()){renderPl();return}
-    $("#plStat").textContent="Deneniyor…";PLY.until=0;
+    $("#plStat").textContent="Deneniyor…";plClose();PLY.map.clear();PLY.tries=0;
     if(!AIS.on){AIS.on=true;$("#aisbtn").setAttribute("aria-pressed",true)}
     clearTimeout(AIS.timer);await aisFetch();
   });
-  $("#plDel").addEventListener("click",()=>{try{localStorage.removeItem("dipdefteri:pelyrkey")}catch(e){}PLY.list=[];PLY.msg="";PLY.until=0;$("#plKey").value="";renderPl();if(AIS.on){clearTimeout(AIS.timer);aisFetch()}});
+  $("#plDel").addEventListener("click",()=>{try{localStorage.removeItem("dipdefteri:pelyrkey")}catch(e){}plClose();PLY.map.clear();PLY.list=[];PLY.msg="";$("#plKey").value="";renderPl();if(AIS.on){clearTimeout(AIS.timer);aisFetch()}});
   renderPl();
 }
 /* ---------- Uydu zemini (Esri World Imagery) ---------- */
