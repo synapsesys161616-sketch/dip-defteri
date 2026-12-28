@@ -136,6 +136,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
 .go input{flex:1}
 .mtools{position:absolute;left:8px;right:60px;top:56px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .plbox{margin-top:8px}.plbox input{flex:1 1 140px;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.mtwrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.7}.mtwrap[hidden]{display:none}
 .lyrp{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px}.lyrp[hidden]{display:none}.ofs{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem;color:var(--ink)}.ofs .m{color:var(--muted)}
 .mtools .btn,.fishsel{background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);text-decoration:none;white-space:nowrap}
 .fishsel{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:.86rem;min-height:32px;max-width:52vw}
@@ -188,6 +189,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
 <div class="app">
       <div class="mapwrap" id="mapwrap">
         <canvas id="base" width="1280" height="905"></canvas>
+        <div class="mtwrap" id="mtwrap" aria-hidden="true"></div>
         <canvas id="ov" tabindex="0" role="img" aria-label="Gemlik Körfezi deniz haritası. Bir noktaya dokunarak seç. Yakınlaştırmak için sıkıştır, tekerleği çevir veya artı düğmesini kullan; sürükleyerek kaydır."></canvas>
         <div class="seg layers" id="seg-layer" role="group" aria-label="Harita katmanı">
           <button type="button" data-v="depth" aria-pressed="true">Derinlik</button>
@@ -196,7 +198,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <button type="button" data-v="fish" aria-pressed="false">Balık</button>
           <button type="button" data-v="migr" aria-pressed="false">Göç</button>
         </div>
-        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><button type="button" class="btn sm" id="lyrbtn" aria-expanded="false" aria-controls="lyrPanel">Katmanlar ▾</button><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select><div class="lyrp" id="lyrPanel" hidden><button type="button" class="btn sm" id="aisbtn" aria-pressed="false">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false">Deniz işaretleri</button><button type="button" class="btn sm" id="krmbtn" aria-pressed="false">Kırma çizgileri</button><button type="button" class="btn sm" id="ownbtn" aria-pressed="false">Avlarım</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><div class="ofs"><span class="m">Sürüm <span id="ver2"></span></span><button type="button" class="btn sm" id="upd2">Güncellemeyi zorla</button></div><div class="ofs" id="ofsRow"><span>Kıyı ayarı</span><button type="button" class="btn sm" data-o="W" aria-label="Batıya 50 metre">◀</button><button type="button" class="btn sm" data-o="E" aria-label="Doğuya 50 metre">▶</button><button type="button" class="btn sm" data-o="N" aria-label="Kuzeye 50 metre">▲</button><button type="button" class="btn sm" data-o="S" aria-label="Güneye 50 metre">▼</button><button type="button" class="btn sm" data-o="0">Sıfırla</button><span id="ofsTxt" class="m"></span></div></div></div>
+        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><button type="button" class="btn sm" id="lyrbtn" aria-expanded="false" aria-controls="lyrPanel">Katmanlar ▾</button><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select><div class="lyrp" id="lyrPanel" hidden><button type="button" class="btn sm" id="aisbtn" aria-pressed="false">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false">Deniz işaretleri</button><button type="button" class="btn sm" id="krmbtn" aria-pressed="false">Kırma çizgileri</button><button type="button" class="btn sm" id="ownbtn" aria-pressed="false">Avlarım</button><button type="button" class="btn sm" id="mtbtn" aria-pressed="false">MarineTraffic bindir (deneysel)</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><div class="ofs" id="mtrow" hidden><span>Bindirme</span><label class="satop">Görünürlük<input type="range" id="mtop" min="20" max="100" value="70" aria-label="MarineTraffic bindirme görünürlüğü"></label><button type="button" class="btn sm" id="mtMinus" aria-label="Ölçeği küçült">Ölçek −</button><button type="button" class="btn sm" id="mtPlus" aria-label="Ölçeği büyüt">Ölçek +</button><span id="mtTxt" class="m"></span></div><div class="ofs"><span class="m">Sürüm <span id="ver2"></span></span><button type="button" class="btn sm" id="upd2">Güncellemeyi zorla</button></div><div class="ofs" id="ofsRow"><span>Kıyı ayarı</span><button type="button" class="btn sm" data-o="W" aria-label="Batıya 50 metre">◀</button><button type="button" class="btn sm" data-o="E" aria-label="Doğuya 50 metre">▶</button><button type="button" class="btn sm" data-o="N" aria-label="Kuzeye 50 metre">▲</button><button type="button" class="btn sm" data-o="S" aria-label="Güneye 50 metre">▼</button><button type="button" class="btn sm" data-o="0">Sıfırla</button><span id="ofsTxt" class="m"></span></div></div></div>
         <div class="readout" id="readout" hidden></div>
         <div class="pane" id="pane" hidden role="dialog" aria-label="Harita penceresi"><div class="phead"><strong id="pTitle"></strong><span class="grow"></span><a class="btn sm" id="pExt" target="_blank" rel="noopener noreferrer">Dışarıda aç ↗</a><button type="button" class="btn sm" id="pClose">Kapat</button></div><iframe id="pFrame" title="Harita" referrerpolicy="no-referrer"></iframe><p class="pnote" id="pNote"></p></div>
         <div class="shippop" id="shipPop" hidden role="dialog" aria-label="Gemi bilgisi"><div class="sph"><strong id="spName"></strong><button type="button" class="btn sm" id="spClose" aria-label="Kapat">Kapat</button></div><dl class="spl" id="spBody"></dl><div class="mrow"><button type="button" class="btn sm" id="spSel">Buraya bak</button><button type="button" class="btn sm" id="spLog">Gemi yanında av kaydet</button></div></div>
@@ -674,7 +676,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="28 Ara 10:10 (rüzgâr, kırma, avlarım)";
+const APP_VER="28 Ara 10:50 (MarineTraffic bindirme)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1117,6 +1119,48 @@ function buildKrm(){
     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const j=((y+dy)*W+x+dx)*4;if(o[j+3]<a){o[j]=232;o[j+1]=72;o[j+2]=28;o[j+3]=a}}}
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;cv.getContext("2d").putImageData(img,0,0);OFF.krm=cv;
 }
+/* ---------- MarineTraffic bindirme (deneysel) ---------- */
+let mtOn=false,mtK=1,mtCur=null,mtLoading=null,mtPend=0;
+const MT_ZOFF=2,MT_FOOT=28;
+const mtView=()=>{const [lo,la]=unproj(cw/2,ch/2),mpp=PXKM*1000/sc();return {lo,la,zf:Math.log2(156543*Math.cos(la*Math.PI/180)/mpp)}};
+function mtPlace(el,g){
+  const v=mtView(),s=Math.pow(2,v.zf-(g.z+MT_ZOFF))*mtK;
+  el.style.transform="translate("+(px(g.clon)-g.wi*s/2)+"px,"+(py(g.clat)-(g.hi-MT_FOOT)*s/2)+"px) scale("+s+")";return s;
+}
+function mtLoad(){
+  mtPend=0;if(!mtOn)return;
+  const v=mtView(),z=clamp(Math.round(v.zf-MT_ZOFF),5,16),s0=Math.pow(2,v.zf-(z+MT_ZOFF))*mtK;
+  const wi=Math.round(clamp(2.2*cw/s0,300,2600)),hi=Math.round(clamp(2.2*ch/s0,300,2600)),g={clon:v.lo,clat:v.la,z,wi,hi};
+  if(mtLoading){mtLoading.remove();mtLoading=null}
+  const el=document.createElement("iframe");
+  el.src="https://www.marinetraffic.com/en/ais/embed/zoom:"+z+"/centery:"+v.la.toFixed(4)+"/centerx:"+v.lo.toFixed(4)+"/maptype:1/shownames:false/";
+  el.width=wi;el.height=hi;el.tabIndex=-1;el.title="MarineTraffic bindirme";el.setAttribute("aria-hidden","true");
+  el.style.cssText="position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;visibility:hidden";
+  mtPlace(el,g);mtLoading=el;
+  el.addEventListener("load",()=>{if(!mtOn||mtLoading!==el){el.remove();return}
+    const old=mtCur&&mtCur.el;mtCur={el,g};mtLoading=null;el.style.visibility="visible";if(old)old.remove();mtSync()});
+  $("#mtwrap").append(el);
+}
+function mtSync(){
+  if(!mtOn)return;
+  if(mtCur){
+    const s=mtPlace(mtCur.el,mtCur.g),v=mtView(),d=Math.hypot(px(mtCur.g.clon)-cw/2,py(mtCur.g.clat)-ch/2),ext=Math.min(mtCur.g.wi,mtCur.g.hi)*s/2;
+    if((d>ext*.4||Math.round(v.zf-MT_ZOFF)!==mtCur.g.z)&&!mtPend)mtPend=setTimeout(mtLoad,700);
+  }else if(!mtPend&&!mtLoading)mtPend=setTimeout(mtLoad,50);
+}
+function mtOff(){clearTimeout(mtPend);mtPend=0;mtLoading=null;mtCur=null;const w=$("#mtwrap");if(w)w.textContent=""}
+function initMt(){
+  const b=$("#mtbtn");if(!b)return;
+  if(window.top!==window.self){b.hidden=true;return}
+  try{const k=+localStorage.getItem("dipdefteri:mtk");if(k>=.4&&k<=2.5)mtK=k}catch(e){}
+  const w=$("#mtwrap"),row=$("#mtrow"),txt=()=>$("#mtTxt").textContent="ölçek %"+Math.round(mtK*100);
+  const ui=()=>{b.setAttribute("aria-pressed",mtOn);row.hidden=!mtOn;w.hidden=!mtOn};
+  b.addEventListener("click",()=>{mtOn=!mtOn;ui();if(mtOn){setStatus("MarineTraffic bindirildi (deneysel). Haritayı kaydırınca görüntü yenilenir. Kıyıyla örtüşmüyorsa Ölçek düğmelerini kullan.");redraw()}else{mtOff()}});
+  $("#mtop").addEventListener("input",e=>{w.style.opacity=e.target.value/100});
+  const bump=f=>{mtK=clamp(mtK*f,.4,2.5);try{localStorage.setItem("dipdefteri:mtk",String(mtK))}catch(e){}txt();if(mtCur)mtSync();if(mtLoading&&!mtCur)mtLoad();redraw()};
+  $("#mtMinus").addEventListener("click",()=>bump(1/1.04));$("#mtPlus").addEventListener("click",()=>bump(1.04));
+  txt();ui();
+}
 /* ---------- Puan ek etkenleri: rüzgâr/dalga, kırma, kendi avların ---------- */
 const WX={};let WXOK=false;
 const PELAGIC=new Set(["lufer","palamut","istavrit","kolyoz","akya","uskumru","hamsi"]);
@@ -1371,7 +1415,7 @@ function drawOv(){
   ovc.setTransform(dpr,0,0,dpr,0,0);ovc.clearRect(0,0,cw,ch);
   const ink=cssv("--ink"),bg=cssv("--panel"),accent=cssv("--accent"),spot=cssv("--spot"),muted=cssv("--muted");
   const fs=clamp(cw/62,10,14);
-  if(smOn)drawSea();drawOwn();drawHarbor(ink,bg,fs);drawAnch(ink,bg,fs);drawAis(ink,bg,fs);drawPlaces(ink,bg,muted,fs);updSat();
+  if(smOn)drawSea();drawOwn();drawHarbor(ink,bg,fs);drawAnch(ink,bg,fs);drawAis(ink,bg,fs);drawPlaces(ink,bg,muted,fs);updSat();mtSync();
   // ölçek
   const kmPx=sc()*W/((LON1-LON0)*KX),sx=14,sy=ch-14-PADB;let km=.05;for(const n of [.05,.1,.2,.5,1,2,5,10])if(n*kmPx<=130)km=n;const L=km*kmPx;
   ovc.strokeStyle=ink;ovc.lineWidth=2;ovc.beginPath();ovc.moveTo(sx,sy-4);ovc.lineTo(sx,sy);ovc.lineTo(sx+L,sy);ovc.lineTo(sx+L,sy-4);ovc.stroke();
@@ -1379,7 +1423,7 @@ function drawOv(){
   // kuzey oku
   const nx=cw-24,ny=34;ovc.fillStyle=ink;ovc.beginPath();ovc.moveTo(nx,ny-12);ovc.lineTo(nx-5,ny+4);ovc.lineTo(nx,ny+1);ovc.lineTo(nx+5,ny+4);ovc.closePath();ovc.fill();
   ovc.textAlign="center";halo("K",nx,ny+17,ink,bg,fs-1,600);
-  if(satOn||smOn){ovc.textAlign="right";halo((satOn?"Uydu: Esri, Maxar, Earthstar Geographics":"")+(satOn&&smOn?" · ":"")+(smOn?"İşaretler: © OpenSeaMap":""),cw-64,ch-PADB-8,ink,bg,10,500);ovc.textAlign="left"}
+  if(satOn||smOn||mtOn){ovc.textAlign="right";halo([satOn?"Uydu: Esri, Maxar, Earthstar Geographics":"",smOn?"İşaretler: © OpenSeaMap":"",mtOn?"Gemiler: MarineTraffic":""].filter(Boolean).join(" · "),cw-64,ch-PADB-8,ink,bg,10,500);ovc.textAlign="left"}
   if(S.layer==="migr")drawMigr(ink,bg);
   if(S.layer==="fish"&&TOP.length){TOP.forEach((t,k)=>{const x=px(t.lon),y=py(t.lat);if(x<-20||y<-20||x>cw+20||y>ch+20)return;
     ovc.fillStyle="#111";ovc.strokeStyle="#fff";ovc.lineWidth=2.5;ovc.beginPath();ovc.arc(x,y,11,0,6.3);ovc.stroke();ovc.fill();
@@ -2099,7 +2143,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
     location.reload();
   };
   $("#upd").addEventListener("click",forceUpd);$("#upd2").addEventListener("click",forceUpd);
-  initShipPop();initAis();initSat();initSea();initLayers();initLayers2();initPane();initScore();initLog();renderLegend();renderAll();renderProf();$("#peek").addEventListener("click",()=>setTimeout(renderProf,350));
+  initShipPop();initAis();initSat();initSea();initLayers();initLayers2();initMt();initPane();initScore();initLog();renderLegend();renderAll();renderProf();$("#peek").addEventListener("click",()=>setTimeout(renderProf,350));
   initStore();
   setStatus("Derinlik verisi yükleniyor…");
   try{
