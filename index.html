@@ -135,7 +135,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
 .go{display:flex;gap:6px}
 .go input{flex:1}
 .mtools{position:absolute;left:8px;right:60px;top:56px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.plbox{margin-top:8px}.plbox input{flex:1 1 140px;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.gen{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}.gen summary{cursor:pointer;font-weight:600;padding:4px 0}.gen ul{margin:8px 0 6px;padding-left:18px;display:grid;gap:6px}.gen h4{margin:10px 0 2px;font-size:.95rem}.gen a{color:var(--accent)}.plbox{margin-top:8px}.plbox input{flex:1 1 140px;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .mtwrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.7}.mtwrap[hidden]{display:none}.mtwrap.touch{pointer-events:auto;mix-blend-mode:normal;z-index:1}.mtwrap.touch iframe{pointer-events:auto!important}
 .lyrp{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px}.lyrp[hidden]{display:none}.ofs{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem;color:var(--ink)}.ofs .m{color:var(--muted)}
 .mtools .btn,.fishsel{background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -478,6 +478,7 @@ const SP=[
  when:"Yıl boyu tutulur, en verimli dönem sonbahar sonu ile kış. Soğuk havada kıyıya sokulur. Gün doğumu ve gün batımı çevresinde, gece de iyi verir. Hafif dalgalı, biraz bulanık su ve bulutlu hava işini kolaylaştırır.",
  where:"Mendirek ve liman ağızları, dere ve kanal ağızları, iskele ve köprü dipleri, kayalık ile kumluk arasındaki geçiş çizgileri. Çoğunlukla kıyıya yakın, 2–15 m. Işık alan iskelelerin altında geceleyin yem balığını kovalar.",
  how:["Spin takımla minnow, silikon veya kaşığı kıyıya paralel, yavaş ve düzenli çek.","Canlı yemle (karides, kaya yengeci, istavrit) şamandıralı ya da serbest takımda bekle.","Dokunuşta hemen vurma. Levrek yemi önce çevirir; misina gerilince vur.","Karaya alırken kepçe kullan. Sırt yüzgeci ve solungaç kapağı dikenlidir."],
+ find:["Akıntı çizgisinde, köpük veya çöp şeridinin kenarında ve burun başlarında dene. Yem orada toplanır, levrek pusu kurar.","Su rengi ya da sıcaklık kırılmasının hemen dış kenarında bekler.","Kaynaklara göre hareketli ve dalgalı suda avlanır. Rüzgârın vurduğu kıyıya git, çok sert dalgada ise sunum zorlaşır.","Akıntının üst yönüne at, dibe değdirerek çek. Akıntı yoksa dibe at-çek yap, atış bir noktada beklemekten daha çok alan tarar."],
  bait:"Canlı karides, kaya yengeci, kalamar şeridi, istavrit. Yapay yemde ince gövdeli minnow, silikon, kaşık.",
  rig:"Spin takımı (2,4–2,7 m, 10–40 g) ya da ince şamandıralı canlı yem takımı. 0,30–0,40 florokarbon lider.",
  tips:["Sessiz yaklaş, gölgeni suya düşürme.","Dere ağzı ve köpüklü kırılma çizgisini mutlaka dene.","Aynı noktada 20–30 dakika cevap yoksa yer değiştir."],
@@ -494,6 +495,7 @@ const SP=[
  when:"Sonbahar göç döneminde (Ekim–Aralık) en verimli. Gün doğumu ve gün batımı, hafif akıntılı ve hafif dalgalı hava. Yem balığı sürüsü ve martılar belirleyici.",
  where:"Burun başları ve açıklar, akıntı kırılma hatları, mendirek uçları, derin yamaç kenarları. 8–35 m. Tekneyle yem sürüsünün altı; kıyıda akıntı gören uç noktalar.",
  how:["Kamçı (çok iğneli zoka) ile yem balığı sürüsünü bul, canlı istavrit veya hamsiyle yemle.","Spinle kaşık, jig veya ince minnow'u hızlı ve düzensiz çek.","Martıların daldığı yere git. Lüfer yem balığını yüzeye sürer.","Isırık sert gelir. Vurup sürüden hemen uzaklaştırarak çek."],
+ find:["Martılar dalıyorsa balık yüzeye yakın yemleniyordur. Kafasını suya sokup havalanan kuş yem balığının yüzeye itildiğini gösterir.","Suda duran kuşlar geç kaldığını gösterebilir ama yem kuşların yetişemediği derinde olabilir. Yakında kal, derin çek.","Taze, yuvarlak yağlı leke avın az önce olduğunu gösterir. Avın olduğu yer lekenin rüzgâr yönündedir. Uzun sabit çizgiler çoğunlukla rüzgâr izidir.","Yem balığı çok ama saldırı yoksa lüfer başka yerdedir, yer değiştir."],
  bait:"Canlı istavrit, hamsi veya sardalya. Zoka (kamçı), kaşık, jig.",
  rig:"Kamçı takımı ya da spin-jig (15–40 g). Kalın florokarbon veya ince çelik lider.",
  tips:["Yem balığı toplayıp canlı tutmak başarıyı artırır.","Sürü gelince sık ve hızlı atış yap.","Liderini sık kontrol et, dişler keser."],
@@ -502,6 +504,7 @@ const SP=[
  when:"Sonbahar göçünde (Ekim–Kasım, Eylülde de görülebilir). Aralıkta da tutulur (bu yıl Aralık başında Marmara'da bol çıktı), sürüler Ocak'a doğru azalır. Gün doğumu ve sabah saatleri, yem balığı sürüsüyle gelir.",
  where:"Göç yolu üstündeki açıklar, burun başları, yem balığı sürüsünün olduğu yerler. Çoğunlukla tekneyle, 8–50 m.",
  how:["Tekneden jig, kaşık veya çok iğneli sahte zokayı hızlı çek.","Yem balığı sürüsünü ve martıları takip et.","Sürü gelince seri atış yap. Sürü bir yerden geçip gider."],
+ find:["Yüzeyde sıçrayan sürü ve aynı noktaya dalan kuşlar en net işarettir.","Kaynaklara göre kıyıdan sabah erken ve hafif dalgalı günde, yüzeye yakın çekimde tutulur. Akdeniz'de en verimli dönem Temmuz–Kasım olarak geçer.","Kuşlar ve yunus sürüleri yem balığının yerini gösterir. Yunuslar uzaklaşırsa balık da gidiyor olabilir.","Sürüyü kaçırmamak için yüzeyde hızlı ve düzensiz çek. Sürünün içinden troll yapmak ya da demirleyip jig atmak da işe yarar."],
  bait:"Sardalya, hamsi parçası, çok iğneli sahte zoka.",
  rig:"Zoka ya da kaşık; tekneden jig veya trol.",
  tips:["Hız önemli, yavaş çekim işe yaramaz.","Sürüye sessiz yaklaş.","Yedek zoka ve lider getir."],
@@ -526,6 +529,7 @@ const SP=[
  when:"Sonbahar sonu ile ilkbahar başı arası. Gece, özellikle ay ışığının az olduğu gecelerde. Hava soğudukça kıyıya yaklaşır.",
  where:"Işıklı iskele ve limanlar, yosun kenarları, kayalık kovukları. 1–25 m.",
  how:["Egi (kalamar zokası) kullan: 2,5–3,0 numara, ince örgü misina.","At, dibe kadar batmasını bekle, sonra 2–3 sert yukarı sıçrat ve bırak.","Kalamar zokayı batarken yakalar, bıraktığın anda misinayı kontrol et.","Karaya alırken ters çevir, mürekkep sıçrar."],
+ find:["Kaynaklara göre gün boyu yem balığının yanında, dibi yaklaşık 40 m olan yerlerde durur. Şafak ve akşamüstü yaklaşık 20 m'ye çıkar.","En iyi zaman gün batımı ve şafak. Sonbahar en verimli dönem olarak geçer.","Demirli teknede ışık yakmak yem zincirini çeker, kalamar da onu izler.","Isırık yoksa derinliği ve renk değiştir. Kalamarı iki su katmanı arasında, sübyeyi dibe yakın çalıştır."],
  bait:"Kalamar zokası (egi), 2,5–3,0 numara.",
  rig:"Egi çubuğu 2,4–2,7 m, ince örgü misina.",
  tips:["Renk değiştir: doğal, pembe, turuncu.","Akıntıda daha ağır egi kullan.","Işıklı, durgun suda en iyisi."],
@@ -676,7 +680,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="29 Ara 11:40 (gemiye dokun kaldırıldı)";
+const APP_VER="29 Ara 22:10 (balığı bulma ipuçları)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1612,6 +1616,35 @@ function monthText(m){
   if(!runs.length)return "belirgin bir dönem yok";
   return runs.map(([a,b])=>a===b?MONN[a]:MONN[a]+"–"+MONN[b]).join(", ");
 }
+const GEN_FIND=[
+ "Kuşlar: dalan ya da alçakta dönen kuş, altında balık yemlendiğini gösterir. Başını suya sokup havalanan kuş yem balığının yüzeye itildiğini gösterir. Farklı kuş türleri birlikte çalışıyorsa en iyi işarettir. Küçük kuşlar ve martılar küçük yem balığına işaret eder.",
+ "Oturan kuş: geç kalmış olabilirsin. Ama yem kuşların dalamayacağı derinde duruyor olabilir, bu yüzden yakınında kal.",
+ "Yağlı leke (slick): taze ve yuvarlak ise az önce av olmuştur. Avın yeri lekenin rüzgâr yönündedir. Uzun, hareketsiz çizgiler çoğunlukla rüzgâr izidir.",
+ "Akıntı çizgisi: köpük, çöp ya da yosun şeridi akıntının birleştiği yeri gösterir. Yem orada toplanır, avcı pusu kurar.",
+ "Renk ve sıcaklık kırılması: balık çoğu zaman kırılmanın hemen dış kenarında durur. Su rengi değişince ısırık açılıp kapanabilir.",
+ "Yem balığı çok ama saldırı belirtisi yoksa avcılar başka yerdedir. Yer değiştir.",
+ "Rüzgâr: rüzgârın vurduğu burun ve kıyılar yemi toplar. Orta şiddette rüzgâr iyi, sert dalga sunumu zorlaştırır.",
+ "Takip eden balık: zoka peşinden gelip almayan balık yakında olduğunu söyler. Takılan balığın peşinden gelen balık da bölgenin aktif olduğunu gösterir.",
+ "Eko: yem sürüsü yapıya ve kenara yakın durur. Akşama doğru yükseliyorsa yemlenme başlıyordur.",
+ "Yunuslar: büyük avcılar yunus sürüleriyle gezebilir. Yunus gittiyse balık da gitmiş olabilir (kaynak ton için söylüyor, palamut için de dene).",
+ "Kendi notun: gördüğün kuş türünü, davranışını, derinliği ve ne tuttuğunu günlüğe yaz. Birkaç hafta sonra kendi deseni çıkar."];
+const GEN_TECH=[
+ ["Zoka / jig (kıyıdan)","Derin suya yakın kayalık, iskele, mendirek ve yamaç kenarlarında dene. Jigi derinliğin yaklaşık üçte ikisine kaldırıp dibe bırak, ısırık çoğu zaman düşerken gelir. Çekişi karıştır: hızlı çekiş, yavaş çekiş, tek çekiş. Kaynaklarda 20–40 g sığ suda, 30–80 g kaya yamacında önerilir. Örgü misina (PE 2–5) ve yaklaşık 1 m florokarbon lider kullan, kayada misina sürtünür. Kenara çok yaklaşma, balığı çekerken alan lazım."],
+ ["Hafif jig (levrek ve benzerleri)","14–42 g jigler çoğu duruma yeter. Akıntının üst yönüne at, dibe değsin, sadece gevşekliği alacak hızda çek. Dibe kısa ve düzenli temas et. Çekişi karıştır, o gün hangisi işliyorsa onu sürdür. Kaynaklara göre sert çekiş uzun vadede daha çok balık verir ama yorar."],
+ ["Ultra hafif (küçük balıklar)","İnce örgü (0,10 mm altı), 1000–2000 makine, küçük yumuşak yemler. İskorpit, küçük çipura ve levrek için uygun. İnce uçlu kamış ısırığı hissettirir."],
+ ["Egi (kalamar)","Şafak ve gün batımında sığa (yaklaşık 20 m), gündüz yem balığı yanında derine (yaklaşık 40 m) bak. Gündüz ve gece doğal renk, şafak ve gün batımında farklı tonlar (mor, sarı, turuncu) dene. Bulanık suda parlak ve floresan renkler iyi. Numara büyüdükçe egi uzar ve daha hızlı batar. Çeşit çeşit renkte egi bağlamak işe yarar."],
+ ["Lüfer ve palamut için dayanıklı yem","Kaynaklara göre metal jig, kaşık ve sert poppers dişlere dayanır, yumuşak yemler parçalanır. Düşündüğünden hızlı çek. Lider konusunda kaynaklar ayrışıyor: biri çelik lider yerine 40–50 lb monofilamenti öneriyor, diğeri 2 kg üstü balık için çelik lider diyor. İkisini de dene. Üçlü iğne yerine tek iğne takarsan balığı bırakmak kolaylaşır."]];
+const GEN_SRC=[["Saltwater Sportsman: Fishing Signposts at Sea","https://www.saltwatersportsman.com/?p=55403"],["Marlin: Seabird activity","https://www.marlinmag.com/howto/sea-bird-activity-offshore-fishing-tips"],["Lurenet: Inshore spots","https://www.lurenet.com/blog/find-the-best-inshore-saltwater-fishing-spots-like-a-pro/"],["FishingBooker: Shore jigging","https://fishingbooker.com/blog/shore-jigging-what-is-it-and-how-to-catch-fish-with-this-technique/"],["FishingBooker: Bonito","https://fishingbooker.com/blog/?p=69876"],["The Fisherman: Sea Bass Lite","https://www.thefisherman.com/article/sea-bass-lite-a-better-approach/"],["The Fisherman: Tricks for Blues","https://www.thefisherman.com/article/tricks-for-blues/"],["Outdoor Life: Bluefish","https://outdoorlife.com/gear/bluefish"],["Leurre de la pêche: Cephalopod jigs","https://www.leurredelapeche.fr/gb/articles/144-how-do-you-jig-cephalopods-what-type-of-jig-should-i-choose.html"],["Yachting News: Squid fishing","https://www.yachtingnews.com/squid-fishing/"],["Decathlon: Sea fishing techniques","https://blog.decathlon.in/articles/sea-fishing-techniques-for-every-situation"]];
+function genBlocks(box){
+  const d1=mk("details","gen");d1.append(mk("summary",null,"Balığı bulma işaretleri (her tür için)"));
+  const u=mk("ul");GEN_FIND.forEach(t=>u.append(mk("li",null,t)));d1.append(u);
+  const d2=mk("details","gen");d2.append(mk("summary",null,"Teknikler: zoka, jig, egi"));
+  GEN_TECH.forEach(([a,b])=>{d2.append(mk("h4",null,a),mk("p",null,b))});
+  const d3=mk("details","gen");d3.append(mk("summary",null,"Kaynaklar (yabancı)"));
+  d3.append(mk("p","fine","Bu bilgiler yabancı sitelerden Türkçeye özetlendi. Çoğu Atlantik ve Pasifik koşulları için yazılmış. Gemlik Körfezi'nde kendi deneyinle doğrula."));
+  const ul=mk("ul");GEN_SRC.forEach(([t,h])=>{const li=mk("li"),a=mk("a",null,t);a.href=h;a.target="_blank";a.rel="noopener noreferrer";li.append(a);ul.append(li)});d3.append(ul);
+  box.append(d1,d2,d3);
+}
 function renderDetail(){
   const box=$("#detail");box.innerHTML="";box.hidden=false;
   const sp=SP.find(x=>x.id===S.sp)||SP[0];
@@ -1642,6 +1675,7 @@ function renderDetail(){
   const sec=(t,n)=>{box.append(mk("h3",null,t),n)};
   sec("Ne zaman",mk("p",null,sp.when));
   sec("Nerede",mk("p",null,sp.where));
+  if(sp.find){const fl=mk("ul","tipl");sp.find.forEach(t=>fl.append(mk("li",null,t)));sec("Balığı nasıl bulursun",fl)}
   const ol=mk("ol","steps");sp.how.forEach(t=>ol.append(mk("li",null,t)));sec("Nasıl tutulur",ol);
   const dl=mk("dl","kv");
   [["Yem",sp.bait],["Takım",sp.rig],["Derinlik",Math.round(sp.d[1])+"–"+Math.round(sp.d[2])+" m arası en verimli, "+Math.round(sp.d[0])+"–"+Math.round(sp.d[3])+" m arası görülebilir"],
@@ -1649,6 +1683,7 @@ function renderDetail(){
   sec("Yem ve takım",dl);
   const ul=mk("ul","tipl");sp.tips.forEach(t=>ul.append(mk("li",null,t)));sec("İpuçları",ul);
   if(sp.warn){const w=mk("p","gwarn");w.append(mk("b",null,"Dikkat: "),sp.warn);box.append(w)}
+  genBlocks(box);
   if(r){
     box.append(mk("h3",null,"Seçili noktada gün içinde ihtimal"),chartCv);
     const wp=mk("p");wp.id="win";box.append(wp);
