@@ -198,7 +198,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <button type="button" data-v="fish" aria-pressed="false">Balık</button>
           <button type="button" data-v="migr" aria-pressed="false">Göç</button>
         </div>
-        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><button type="button" class="btn sm" id="lyrbtn" aria-expanded="false" aria-controls="lyrPanel">Katmanlar ▾</button><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select><div class="lyrp" id="lyrPanel" hidden><button type="button" class="btn sm" id="aisbtn" aria-pressed="false" style="display:none!important">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false" style="display:none!important">Deniz işaretleri</button><button type="button" class="btn sm" id="krmbtn" aria-pressed="false">Kırma çizgileri</button><button type="button" class="btn sm" id="ownbtn" aria-pressed="false">Avlarım</button><button type="button" class="btn sm" id="wxbtn" aria-pressed="false">Hava animasyonu</button><button type="button" class="btn sm" id="mtbtn" aria-pressed="false">MarineTraffic bindir (deneysel)</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><div class="ofs" id="mtrow" hidden><span>Bindirme</span><label class="satop">Görünürlük<input type="range" id="mtop" min="20" max="100" value="70" aria-label="MarineTraffic bindirme görünürlüğü"></label><button type="button" class="btn sm" id="mtMinus" aria-label="Ölçeği küçült">Ölçek −</button><button type="button" class="btn sm" id="mtPlus" aria-label="Ölçeği büyüt">Ölçek +</button><button type="button" class="btn sm" id="mtTouch" aria-pressed="false" style="display:none!important">Gemiye dokun</button><span id="mtTxt" class="m"></span></div><div class="ofs"><span class="m">Sürüm <span id="ver2"></span></span><button type="button" class="btn sm" id="upd2">Güncellemeyi zorla</button></div><div class="ofs" id="ofsRow"><span>Kıyı ayarı</span><button type="button" class="btn sm" data-o="W" aria-label="Batıya 50 metre">◀</button><button type="button" class="btn sm" data-o="E" aria-label="Doğuya 50 metre">▶</button><button type="button" class="btn sm" data-o="N" aria-label="Kuzeye 50 metre">▲</button><button type="button" class="btn sm" data-o="S" aria-label="Güneye 50 metre">▼</button><button type="button" class="btn sm" data-o="0">Sıfırla</button><span id="ofsTxt" class="m"></span></div></div></div>
+        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><button type="button" class="btn sm" id="lyrbtn" aria-expanded="false" aria-controls="lyrPanel">Katmanlar ▾</button><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select><div class="lyrp" id="lyrPanel" hidden><button type="button" class="btn sm" id="aisbtn" aria-pressed="false" style="display:none!important">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false" style="display:none!important">Deniz işaretleri</button><button type="button" class="btn sm" id="krmbtn" aria-pressed="false">Kırma çizgileri</button><button type="button" class="btn sm" id="ownbtn" aria-pressed="false">Avlarım</button><button type="button" class="btn sm" id="wxbtn" aria-pressed="false">Hava animasyonu</button><label class="satop" id="wxmw">Hava modeli<select id="wxmodel" aria-label="Hava modeli"><option value="">Otomatik</option><option value="ecmwf_ifs025">ECMWF</option><option value="icon_seamless">ICON</option><option value="gfs_seamless">GFS</option></select></label><button type="button" class="btn sm" id="mtbtn" aria-pressed="false">MarineTraffic bindir (deneysel)</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><div class="ofs" id="mtrow" hidden><span>Bindirme</span><label class="satop">Görünürlük<input type="range" id="mtop" min="20" max="100" value="70" aria-label="MarineTraffic bindirme görünürlüğü"></label><button type="button" class="btn sm" id="mtMinus" aria-label="Ölçeği küçült">Ölçek −</button><button type="button" class="btn sm" id="mtPlus" aria-label="Ölçeği büyüt">Ölçek +</button><button type="button" class="btn sm" id="mtTouch" aria-pressed="false" style="display:none!important">Gemiye dokun</button><span id="mtTxt" class="m"></span></div><div class="ofs"><span class="m">Sürüm <span id="ver2"></span></span><button type="button" class="btn sm" id="upd2">Güncellemeyi zorla</button></div><div class="ofs" id="ofsRow"><span>Kıyı ayarı</span><button type="button" class="btn sm" data-o="W" aria-label="Batıya 50 metre">◀</button><button type="button" class="btn sm" data-o="E" aria-label="Doğuya 50 metre">▶</button><button type="button" class="btn sm" data-o="N" aria-label="Kuzeye 50 metre">▲</button><button type="button" class="btn sm" data-o="S" aria-label="Güneye 50 metre">▼</button><button type="button" class="btn sm" data-o="0">Sıfırla</button><span id="ofsTxt" class="m"></span></div></div></div>
         <div class="readout" id="readout" hidden></div>
         <div class="pane" id="pane" hidden role="dialog" aria-label="Harita penceresi"><div class="phead"><strong id="pTitle"></strong><span class="grow"></span><a class="btn sm" id="pExt" target="_blank" rel="noopener noreferrer">Dışarıda aç ↗</a><button type="button" class="btn sm" id="pClose">Kapat</button></div><iframe id="pFrame" title="Harita" referrerpolicy="no-referrer"></iframe><p class="pnote" id="pNote"></p></div>
         <div class="shippop" id="shipPop" hidden role="dialog" aria-label="Gemi bilgisi"><div class="sph"><strong id="spName"></strong><button type="button" class="btn sm" id="spClose" aria-label="Kapat">Kapat</button></div><dl class="spl" id="spBody"></dl><div class="mrow"><button type="button" class="btn sm" id="spSel">Buraya bak</button><button type="button" class="btn sm" id="spLog">Gemi yanında av kaydet</button></div></div>
@@ -488,6 +488,7 @@ const SP=[
  when:"Yaz sonundan sonbahar sonuna en verimli. İlkbaharda da gelir, kışın derine çekilir. Sabah erken ve akşam, sakin ve durgun suda daha cömert. Gece de verir.",
  where:"Kumlu-çamurlu dip ile yosun-kaya geçişleri, mendirek içleri, midye yataklarının çevresi, iskele diplerinde yemlenmiş noktalar. 3–25 m.",
  how:["Dip takımı kur: 0,25–0,30 florokarbon ayak, 1/0–2/0 iğne.","Yemi (midye, deniz kurdu, karides) dibe bırak, misinayı hafif gergin tut.","Çipura yemi önce yoklar. Ağır ısırığı hissedince bir an salıp sonra vur.","Yemleme yap: ezilmiş midye ve kırık kabuğu 1–2 saat önce atmak balığı toplar."],
+ find:["Geçişleri ara: kum ile kayanın birleştiği yer, deniz çayırı kenarındaki temiz kum lekeleri (çayırın kendisi değil sınırı), kabuklu zemin, liman ve mendirek kenarları, dere ağzı kanalları.","Kabuk kırıkları, midye kümeleri, yengeç yaşamı ve solucanlı kum işarettir. Fırtınadan sonra kabuğun ve yemin açığa çıktığı yerler verimli olur.","Bir mesafede bulamazsan diğerine geç. Yakın kıyıda dolaşır, ilk yamacın ötesinde de durabilir.","Akdeniz'de gelgit küçük. Kaynağa göre orada rüzgâr, akıntı, dalga ve basınç değişimi daha çok önem taşıyabilir.","Şafak, akşam ve gece baskı altındaki sığ yerlerde verimli, gündüz de yer. Bahardan sonbahara en güvenilir dönem. Sonbaharda büyükler kıyıya yakın olur."],
  bait:"Midye, deniz kurdu, karides, kalamar parçası.",
  rig:"Sert uçlu dip takımı, 1/0–2/0 iğne, 0,28–0,35 ayak misinası.",
  tips:["Yem tam dibe otursun.","Sakin ve berrak suda ayağı ince tut.","Dişleri güçlüdür, ayak çok ince olursa kopar."],
@@ -547,6 +548,7 @@ const SP=[
  when:"Nisan–Ekim arası, en iyisi yaz. Gün doğumu ve gün içi. Yaz aylarında sığa gelir.",
  where:"Kumlu-çamurlu yumuşak dip. 6–45 m. Kıyıdan da tekneden de.",
  how:["Hafif dip takımı kur: 6–8 numara iğne, 0,20–0,25 ayak.","Yemi dibe bırak ve çok yavaş sürükle. Barbun bıyıklarıyla dipte yem arar.","Küçük ısırığı hissedince vur."],
+ find:["Tekir için yazılmış kaynaktan uyarlandı. Yumuşak zemin: kum, kum-çamur ya da çamur, özellikle deniz çayırı ve sığ yosun kenarlarında.","Kum üzerinde iskele, mendirek ve kayanın kuma açıldığı yerlerin dibi. Dik inen ve yaklaşık 4 m'den derin plajlar, sığ plajlardan iyi.","Küçük gruplar halinde gezer. Biri çıkarsa yakında daha var. Kurşun kumda yuvarlanırken birden durursa çukur olabilir, balık orada durur.","Yükselen gelgit ve gündüz, şafak ile akşam iyi. Sakin ve ılık deniz, hafif rüzgâr. Fırtınadan sonra birkaç gün bekle."],
  bait:"Karides parçası, solucan, kum kurdu.",
  rig:"Dip takımı, küçük iğne (6–8 numara).",
  tips:["Küçük iğne ve küçük yem kullan.","Kayalıktan uzak düz dibi seç."],
@@ -555,6 +557,7 @@ const SP=[
  when:"Haziran–Ekim arası, en iyisi yaz sonu. Sabah, akşam ve gece.",
  where:"Kaya dibi ve mendirek içleri, iskele diplerindeki taşlık. 1–15 m.",
  how:["Sert çubuk ve kısa ayak (0,30) kullan. Yemi taşların hemen yanına bırak.","Yem: deniz kurdu, yengeç, midye, karides.","Isırığı hissedince hemen vur, balık kayaya sığınır."],
+ find:["Çipura gibi sparid balıkları için yazılmış kaynaklardan uyarlandı: kum ile kaya geçişleri, deniz çayırı kenarı, kabuklu zemin, liman ve mendirek kenarları.","Yapının dibinden başla, sonra biraz açığa geç. Şafak, akşam ve gece sığ yerlerde iyi."],
  bait:"Deniz kurdu, midye, kaya yengeci, karides.",
  rig:"Sert çubuk, kısa ayak, 0,30 misina; kaya dibine hazırlıklı ol.",
  tips:["Takılmaya karşı yedek takım getir.","Ayağı fazla kalın yapma, balık görür."],
@@ -563,6 +566,7 @@ const SP=[
  when:"Nisan–Ekim arası, en iyisi yaz. Sabah ve gün içi.",
  where:"Liman içi, dere ağzı, sığ ve korunaklı koy. 0–4 m, yüzeye yakın.",
  how:["İnce şamandıralı takım kur: 0,18–0,22 misina, küçük iğne.","Yem: ekmek hamuru, mısır, pirinç. Çevreye ekmek kırıntısı atarak yemleme yap.","Çok ürkektir. İnce ve hafif takım kullan."],
+ find:["Dere ağızları, limanlar, marinalar ve dere kanalları. Bir noktada bir kere balık çıkıyorsa çoğu zaman her gelgitte orada olur, alışkanlıklıdır.","Yükselen gelgit sürüyü yem aramak için içeri iter. Akdeniz'de gelgit küçük, bu yüzden akıntının başladığı saatleri dene.","İlk ve son ışıkta yüzeyden ekmek alırlar. Yüzeyde ekmeği kapanları, su altında torpido gölgesini dürbün ve polarize gözlükle görebilirsin.","Bulanık su balık yok demek değil. Şiddetli yağmur sürüyü tatlı sudan denize doğru geri itebilir.","Kaynak İngiltere kıyısındaki kefaller için. Hafif ekmek kırıntısıyla yemle, fazla yemleme."],
  bait:"Ekmek hamuru, mısır, pirinç.",
  rig:"İnce şamandıralı takım, 0,18–0,22 misina, küçük iğne.",
  tips:["Yemlemeyle balığı topla.","Hamuru küçük yap, ağzı küçüktür."],
@@ -571,6 +575,7 @@ const SP=[
  when:"Yıl boyu bulunur, kış ve sonbaharda daha bol. Gece ve alacakaranlık.",
  where:"Kayalık dip ve resif kenarı. 5–50 m. Kaya kovuklarında pusuya yatar.",
  how:["Dip takımı kur. Kalamar, karides veya küçük balık parçası tak.","Yemi kayanın hemen yanına bırak ve bekle.","Takılmaya karşı yedek kurşun ve iğne getir."],
+ find:["Kaya ile kumun birleştiği yer, sahanlıklar, dipte küçük basamaklar, kaya yığınları, resif kenarları ve kayalık diplerini ara.","Batık ve mendirekte önce çevresine ve açık kenarlarına bak, en yoğun yapıya sonra geç.","Ekoda balık kemeri değil, engebeli dip ve kısa derinlik değişimlerini ara. Düz kum üzerinden geçiyorsan yer değiştir.","Kıyıdan yapının dibine kısa ve isabetli atış, uzun atıştan iyidir. Şafak, akşam ve gece iyi.","Dikenleri ölü balıkta bile batar. Balığı alçakta ve sabit tut, parmaklarını sırt yüzgecinden uzak tut, uzun burun pens kullan."],
  bait:"Kalamar, karides, küçük balık parçası.",
  rig:"Dip takımı; kayalık ve resif üstünde kurşun kaybı olur.",
  tips:["Kayalıkta takım sık takılır.","Çorba ve kızartma için makbuldür."],
@@ -594,6 +599,7 @@ const SP=[
  when:"Yaz ve sonbahar. Alacakaranlık ve gece, ışıklı iskele çevresi. Sürü halinde gelir.",
  where:"Açık sularda yüzeye yakın, liman ağzı ve iskele ışığı altı. 2–45 m su üstü.",
  how:["Sabikayla 4–6 iğneli takım at, yavaş çek.","Işıklı iskelede küçük kaşıkla veya ışık altında yem balığını izle.","Sürüyü bulunca aynı noktada kal, balık sık gelir."],
+ find:["Liman, marina, mendirek ve iskele uçları, özellikle akıntı başlarken. Derin suya bakan kaya çıkıntıları. Akşam sakin koylarda kaya kenarında yem balığını sıkıştırırlar.","Şafak ve gün batımı en iyi. Gün batımından önceki saat çoğu zaman en verimli.","Fırtınadan sonra sürü küçük gruplara bölünüp dibe yakın durur. Sakin havada orta derinlikten yüzeye kadar çıkar.","Akşam yem balığını kıyıya sürdüğünü görürsen sürü orada. Kaynak İngiltere için, sezon tarihlerini kendi günlüğünle doğrula."],
  bait:"Sabika (renkli tüylü iğne), küçük sardalya, karides parçası.",
  rig:"Sabika takımı, 0,25–0,30 misina, hafif kurşun.",
  tips:["Balık kokar, çabuk soğutup buza koy.","Işık ve ay durumu iştahı etkiler."]},
@@ -608,6 +614,7 @@ const SP=[
  when:"İlkbahar ile sonbahar arası. Sabah erken ve akşam üzeri.",
  where:"Kıyıya yakın kayalık, mendirek dibi ve otlu yatak. 1–20 m.",
  how:["Çok ince takımla yemi kayalık kenarına indir.","Dokunuşlar hafif gelir; ince şamandırayla izle.","Küçük balıktır, hafif takım keyif verir."],
+ find:["Çipura gibi sparid balıkları için yazılmış kaynaklardan uyarlandı: kum ile kaya geçişleri, deniz çayırı kenarı, kabuklu zemin, liman ve mendirek kenarları.","Yapının dibinden başla, sonra biraz açığa geç. Şafak, akşam ve gece sığ yerlerde iyi."],
  bait:"Karides parçası, midye, kurt, hamur.",
  rig:"İnce şamandıralı veya çok hafif dip takımı, 0,18–0,22 misina, küçük iğne.",
  tips:["Yem atarak çevrede topla.","Küçük balıkları sağ bırakmayı düşün."]},
@@ -615,6 +622,7 @@ const SP=[
  when:"Sonbahar en iyi. Dalgalı ve hafif bulanık denizde kıyıya sokulur.",
  where:"Köpüklü kayalık, mendirek dışı ve dalga kırılma çizgisi. 1–15 m.",
  how:["Yemi kayanın dibine bırak ve dokunuşu bekle.","Midye veya yengeç gibi sert yemler iyi iş görür.","Dalgada takım sık takılır, kurşunu hafif tut."],
+ find:["Çipura gibi sparid balıkları için yazılmış kaynaklardan uyarlandı: kum ile kaya geçişleri, deniz çayırı kenarı, kabuklu zemin, liman ve mendirek kenarları.","Yapının dibinden başla, sonra biraz açığa geç. Şafak, akşam ve gece sığ yerlerde iyi."],
  bait:"Midye, kaya yengeci, karides.",
  rig:"Dip veya hafif şamandıralı takım, 0,25–0,30 misina.",
  tips:["Kabarmış denizde dikkatli ol."]},
@@ -636,6 +644,7 @@ const SP=[
  when:"Nisan–Mayıs ve Haziran başı kıyıya gelir. Gündüz, sakin denizde yüzeyde.",
  where:"Kıyı yüzeyi, mendirek ve iskele çevresi.",
  how:["Şamandıralı canlı yem veya küçük kaşıkla yüzeyde çek.","Dokunuşta bekle, balık yemi yutup çeker.","Zıplayan balığa dikkat."],
+ find:["Baharın başında ilk gelenlerdendir, yaz sonuna kadar kıyıda kalır.","Limanlarda yüzeyde görünür. Kaynağa göre mendirek ya da iskele yüksekliğinden gözle seçilebilir, teknenin arkasında yüzeyde sıçrar.","Kaynak İngiltere için, gelişini ve gidişini kendi günlüğünle doğrula."],
  bait:"Küçük sardalya, balık parçası, ince kaşık.",
  rig:"Uzun şamandıralı takım, çelik veya sert florokarbon lider.",
  tips:["Kemikleri yeşildir, normaldir."],
@@ -644,6 +653,7 @@ const SP=[
  when:"Eylül–Ekim en iyisi. Gün doğumu ve gün batımı, yem balığı sürüsünü kovalarken.",
  where:"Kıyıya yakın yem balığı sürüsü, mendirek ve kayalık kenar.",
  how:["Suni yemle (popper, minnow, silikon) sürünün kenarına at.","Hızlı ve çekiştirmeli çek.","Atağa sakin kal, balık kaçarken takımı sıkı tut."],
+ find:["Dere ağızları ve tatlı suyun denizle karıştığı renk kenarları, kum bankları arasındaki yarıklar, liman girişleri ve lagün kanalları.","Kum ile kaya geçişleri: avcıların devriye gezdiği kenarlar. Misina sürtünür, liderini kontrol et.","Köpük, çöp ve renk değişimi çizgileri yemi sıkıştırır.","Belirtiler: kaçan kefal ya da huzursuz yem balığı, yüzeyde küçük balık sıçraması, tek tek boğulma ve ani kuş hareketi.","Şafak ve akşam. Akdeniz'de geç ilkbahardan sonbahara. Aktivite görünce yüzeyde yürüyen yem ya da popper dene. Takip edip almıyorsa uzun minnow ve yumuşak shad'a geç."],
  bait:"Yüzey kaşığı, popper, minnow; canlı istavrit.",
  rig:"Spin takımı 15–40 g, 0,35 lider.",
  tips:["Sürüyü kuşlar ve su yüzeyindeki kıpırtı ele verir."]},
@@ -651,6 +661,7 @@ const SP=[
  when:"Soğuk aylar, kış başında en bol. Sürü halinde, soğuk suda.",
  where:"Açık ve derin sular, 15–70 m. Tekneyle sabika ile.",
  how:["Sabika takımı indir, farklı derinlikleri dene.","Sürüyü bulunca derinliği sabitle.","Kolay bozulur, hemen soğut."],
+ find:["Liman, marina, mendirek ve iskele uçları, özellikle akıntı başlarken. Derin suya bakan kaya çıkıntıları. Akşam sakin koylarda kaya kenarında yem balığını sıkıştırırlar.","Şafak ve gün batımı en iyi. Gün batımından önceki saat çoğu zaman en verimli.","Fırtınadan sonra sürü küçük gruplara bölünüp dibe yakın durur. Sakin havada orta derinlikten yüzeye kadar çıkar.","Akşam yem balığını kıyıya sürdüğünü görürsen sürü orada. Kaynak İngiltere için, sezon tarihlerini kendi günlüğünle doğrula."],
  bait:"Sabika, küçük sardalya parçası.",
  rig:"Çok iğneli sabika, 0,30 misina, 100–200 g kurşun.",
  tips:["Aynı derinlikte toplu gelir."]}
@@ -681,7 +692,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="1 Oca 15:10 (rüzgâr ızgarası, renkli akış)";
+const APP_VER="1 Oca 16:20 (günlükte hava, model seçici, daha çok bulma ipucu)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1173,14 +1184,15 @@ function initMt(){
   txt();ui();
 }
 /* ---------- Puan ek etkenleri: rüzgâr/dalga, kırma, kendi avların ---------- */
-const WX={};let WXOK=false;
+const WX={};let WXOK=false;let WXMODEL="";try{WXMODEL=localStorage.getItem("dipdefteri:wxmodel")||""}catch(e){}
+const wxMq=()=>WXMODEL?"&models="+WXMODEL:"";
 const PELAGIC=new Set(["lufer","palamut","istavrit","kolyoz","akya","uskumru","hamsi"]);
 const dirTxt=d=>d==null?"":["K","KKD","KD","DKD","D","DGD","GD","GGD","G","GGB","GB","BGB","B","BKB","KB","KKB"][Math.round(d/22.5)%16];
 async function wxFetch(){
   if(window.top!==window.self)return;
   const la=40.45,lo=29.05,tz="&timezone=Europe%2FIstanbul";
   try{
-    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+la+"&longitude="+lo+"&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,pressure_msl,precipitation,cloud_cover&wind_speed_unit=kn&past_days=1&forecast_days=8"+tz);
+    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+la+"&longitude="+lo+"&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,pressure_msl,precipitation,cloud_cover&wind_speed_unit=kn&past_days=1&forecast_days=8"+tz+wxMq());
     if(!r.ok)throw new Error("wx");const j=await r.json(),h=j.hourly;
     h.time.forEach((t,i)=>{WX[t.slice(0,13)]={w:h.wind_speed_10m[i],g:h.wind_gusts_10m[i],d:h.wind_direction_10m[i],t:h.temperature_2m&&h.temperature_2m[i],p:h.pressure_msl&&h.pressure_msl[i],pr:h.precipitation&&h.precipitation[i],c:h.cloud_cover&&h.cloud_cover[i]}});WXOK=true;
   }catch(e){}
@@ -1226,7 +1238,7 @@ async function wgFetch(){
   const la=[],lo=[];
   for(let j=0;j<WG.ny;j++)for(let i=0;i<WG.nx;i++){la.push((WG.la0+(WG.la1-WG.la0)*j/(WG.ny-1)).toFixed(3));lo.push((WG.lo0+(WG.lo1-WG.lo0)*i/(WG.nx-1)).toFixed(3))}
   try{
-    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+la.join(",")+"&longitude="+lo.join(",")+"&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kn&past_days=1&forecast_days=8&timezone=Europe%2FIstanbul");
+    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+la.join(",")+"&longitude="+lo.join(",")+"&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kn&past_days=1&forecast_days=8&timezone=Europe%2FIstanbul"+wxMq());
     if(!r.ok)throw 0;let j=await r.json();if(!Array.isArray(j))j=[j];
     if(j.length!==la.length)throw 0;
     j[0].hourly.time.forEach((t,k)=>{
@@ -1358,6 +1370,12 @@ function wxSet(on){
   }else if(wxCv){try{wxLegend()}catch(e){}wxCv.hidden=true;wxCt.clearRect(0,0,wxCv.width,wxCv.height);if(wxRaf){cancelAnimationFrame(wxRaf);wxRaf=0}}
 }
 function initWxAnim(){
+  const ms=$("#wxmodel");if(ms){ms.value=WXMODEL;ms.addEventListener("change",()=>{
+    WXMODEL=ms.value;try{localStorage.setItem("dipdefteri:wxmodel",WXMODEL)}catch(e){}
+    Object.keys(WX).forEach(k=>delete WX[k]);WG.data={};WXOK=false;WG.ok=false;
+    try{renderWx();wxAnimSync()}catch(e){}
+    setStatus("Hava modeli: "+(ms.options[ms.selectedIndex].text)+". Veri yeniden alınıyor.");
+    wxFetch();wgFetch()})}
   const b=$("#wxbtn");if(!b)return;
   let on=false;try{on=localStorage.getItem("dipdefteri:wxanim")==="1"}catch(e){}
   const ui=()=>b.setAttribute("aria-pressed",wxAn);
@@ -2201,6 +2219,8 @@ function initLog(){
     const fish=$("#lf").value,cnt=fish==="Hiç tutmadım"?0:Math.max(0,Math.round(+$("#lc").value||0));
     const o={id:"l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:"log",lat:+S.sel.lat.toFixed(5),lon:+S.sel.lon.toFixed(5),depth:Math.round(S.sel.depth),bottom:S.sel.bottom,
       fish,count:cnt,bait:$("#lb").value.trim(),note:$("#ln").value.trim(),name:"Av · "+fish,created:when.toISOString()};
+    try{const x=wxAt(when,when.getHours(),0),x3=wxAt(when,when.getHours(),-3);
+      if(x&&x.w!=null){const w={};["p","w","g","d","t","sst","pr","h"].forEach(k=>{if(x[k]!=null)w[k]=Math.round(x[k]*10)/10});if(x.p!=null&&x3&&x3.p!=null)w.dp=Math.round((x.p-x3.p)*10)/10;o.wx=w}}catch(e){}
     if(AIS.list&&AIS.list.length&&Math.abs(when-Date.now())<72e5){
       const near=AIS.list.map(v=>({v,d:Math.hypot((v.lon-o.lon)*KX,(v.lat-o.lat)*KY)})).filter(x=>x.d<2).sort((a,b)=>a.d-b.d).slice(0,3);
       if(near.length){const gm="Yakında gemi: "+near.map(x=>(x.v.name||("MMSI "+x.v.mmsi))+" "+fmt1(x.d)+" km"+(x.v.sog!=null&&x.v.sog<.5?" (duruyor)":"")).join(", ");o.ships=gm;o.note=o.note?o.note+" · "+gm:gm}
@@ -2216,6 +2236,27 @@ function logStats(list){
   const bh=hrs.indexOf(Math.max(...hrs));
   return {tot,top,hour:tot?bh:null};
 }
+function wxLogTxt(l){
+  const w=l&&l.wx;if(!w)return "";
+  const a=[];
+  if(w.p!=null)a.push(Math.round(w.p)+" hPa"+(w.dp!=null?(Math.abs(w.dp)<.7?" sabit":w.dp<0?" ↓":" ↑"):""));
+  if(w.w!=null)a.push(Math.round(w.w)+" kn "+dirTxt(w.d));
+  if(w.h!=null)a.push("dalga "+f1(w.h)+" m");
+  if(w.sst!=null)a.push("deniz "+f1(w.sst)+" °C");
+  if(w.pr!=null&&w.pr>=.05)a.push("yağış "+f1(w.pr)+" mm/sa");
+  return a.join(" · ");
+}
+function wxLogInsight(L){
+  const c=L.filter(l=>l.count>0&&l.wx&&l.wx.p!=null),e=L.filter(l=>l.count===0&&l.wx&&l.wx.p!=null);
+  if(c.length<5)return "";
+  const avg=(A,k)=>{const v=A.map(l=>l.wx[k]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+  const fall=A=>{const v=A.filter(l=>l.wx.dp!=null);return v.length?Math.round(v.filter(l=>l.wx.dp<=-.7).length/v.length*100):null};
+  let t=" Balık tuttuğun "+c.length+" kayıtta ortalama basınç "+Math.round(avg(c,"p"))+" hPa, rüzgâr "+Math.round(avg(c,"w")||0)+" kn";
+  const fc=fall(c);if(fc!=null)t+=", basıncın düşüyor olduğu kayıtlar %"+fc;
+  t+=".";
+  if(e.length>=3){const fe=fall(e);t+=" Boş kayıtlarda basınç "+Math.round(avg(e,"p"))+" hPa"+(fe!=null?", düşüş oranı %"+fe:"")+"."}
+  return t+" Bu sayılar az kayıtla kesin bir sonuç vermez.";
+}
 function renderLogSum(){
   const el=$("#logSum");if(!el)return;
   const L=S.spots.filter(isLog);
@@ -2226,6 +2267,7 @@ function renderLogSum(){
     if(nb.length){const b=logStats(nb);t+=" Seçili noktaya 500 m içinde "+nb.length+" av, "+b.tot+" balık"+(b.top?" ("+b.top+")":"")+"."}
     else t+=" Seçili noktaya 500 m içinde kayıt yok."
   }
+  try{t+=wxLogInsight(L)}catch(e){}
   el.textContent=t;
 }
 function renderLogs(){
@@ -2236,6 +2278,7 @@ function renderLogs(){
     const li=document.createElement("li"),h=document.createElement("div");h.className="h";
     const n=document.createElement("strong");n.textContent=(l.count?l.fish+" ×"+l.count:"Boş av");const d=document.createElement("span");d.className="m";d.textContent=fmtWhen(l.created);h.append(n,d);
     const m=document.createElement("div");m.className="m";m.textContent=Math.round(l.depth)+" m · "+(BOT[l.bottom]?BOT[l.bottom].n:"")+(l.bait?" · "+l.bait:"")+(l.note?" · "+l.note:"");
+    const wt=wxLogTxt(l);if(wt){const w2=document.createElement("div");w2.className="m";w2.textContent="Hava: "+wt;m.append(w2)}
     const a=document.createElement("div");a.className="a";
     const go=document.createElement("button");go.type="button";go.className="btn sm";go.textContent="Haritada";go.addEventListener("click",()=>{select(l.lon,l.lat,{center:true,name:"Av yeri"});$("#sheet").classList.remove("open");$("#peek").setAttribute("aria-expanded","false");resize()});
     const del=document.createElement("button");del.type="button";del.className="btn sm";del.textContent="Sil";let armed=false;
