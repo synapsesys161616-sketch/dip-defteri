@@ -135,7 +135,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
 .go{display:flex;gap:6px}
 .go input{flex:1}
 .mtools{position:absolute;left:8px;right:60px;top:56px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.fishfig{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.fishimg{display:block;width:100%;max-width:360px;margin:0 auto}.fishfig .fine{margin:4px 0 0;text-align:center}.gen{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}.gen summary{cursor:pointer;font-weight:600;padding:4px 0}.gen ul{margin:8px 0 6px;padding-left:18px;display:grid;gap:6px}.gen h4{margin:10px 0 2px;font-size:.95rem}.gen a{color:var(--accent)}.plbox{margin-top:8px}.plbox input{flex:1 1 140px;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.fishfig{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.fishphoto{display:block;width:100%;max-width:360px;margin:0 auto;border-radius:8px}.fishimg{display:block;width:100%;max-width:360px;margin:0 auto}.fishfig .fine{margin:4px 0 0;text-align:center}.gen{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}.gen summary{cursor:pointer;font-weight:600;padding:4px 0}.gen ul{margin:8px 0 6px;padding-left:18px;display:grid;gap:6px}.gen h4{margin:10px 0 2px;font-size:.95rem}.gen a{color:var(--accent)}.plbox{margin-top:8px}.plbox input{flex:1 1 140px;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .mtwrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.7}.mtwrap[hidden]{display:none}.mtwrap.touch{pointer-events:auto;mix-blend-mode:normal;z-index:1}.mtwrap.touch iframe{pointer-events:auto!important}
 .lyrp{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px}.lyrp[hidden]{display:none}.ofs{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem;color:var(--ink)}.ofs .m{color:var(--muted)}
 .mtools .btn,.fishsel{background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -680,7 +680,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="1 Oca 12:00 (balık çizimleri)";
+const APP_VER="1 Oca 13:00 (balık fotoğrafları)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1735,6 +1735,24 @@ function fishFig(id,name){
   return svg;
 }
 
+const SCI={levrek:"Dicentrarchus labrax",cipura:"Sparus aurata",lufer:"Pomatomus saltatrix",palamut:"Sarda sarda",istavrit:"Trachurus mediterraneus",hamsi:"Engraulis encrasicolus",kalamar:"Loligo vulgaris",mezgit:"Merlangius merlangus",barbun:"Mullus barbatus",karagoz:"Diplodus vulgaris",kefal:"Mugil cephalus",iskorpit:"Scorpaena porcus",mercan:"Pagellus erythrinus",sinarit:"Dentex dentex",kolyoz:"Scomber colias",izmarit:"Spicara smaris",ispari:"Diplodus annularis",sargoz:"Diplodus sargus",mirmir:"Lithognathus mormyrus",sarpa:"Sarpa salpa",zargana:"Belone belone",akya:"Lichia amia",uskumru:"Scomber scombrus"};
+function fishPhoto(id,name,fw,svg,note){
+  const sci=SCI[id];if(!sci||!window.fetch)return;
+  let cache={};try{cache=JSON.parse(localStorage.getItem("dipdefteri:foto")||"{}")}catch(e){}
+  const show=o=>{
+    const im=new Image();im.className="fishphoto";im.alt=name+" fotoğrafı";im.referrerPolicy="no-referrer";
+    im.onload=()=>{if(!fw.isConnected||!svg.isConnected)return;svg.replaceWith(im);note.textContent="Fotoğraf: "+o.a+(o.l?" ("+String(o.l).toUpperCase()+")":"")+" · iNaturalist. Aynı türün tipik bir örneği, senin yakaladığına benzemeyebilir."};
+    im.src=o.u;
+  };
+  if(cache[id]&&cache[id].u){show(cache[id]);return}
+  fetch("https://api.inaturalist.org/v1/taxa?q="+encodeURIComponent(sci)+"&rank=species&per_page=5").then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+    const t=(j.results||[]).find(x=>x.name===sci),p=t&&t.default_photo;
+    const u=p&&(p.medium_url||p.url);if(!u||!/^https:\/\//.test(u))return;
+    const o={u,a:String(p.attribution||"iNaturalist").slice(0,160),l:p.license_code||""};
+    try{cache[id]=o;localStorage.setItem("dipdefteri:foto",JSON.stringify(cache))}catch(e){}
+    show(o);
+  }).catch(()=>{});
+}
 function renderDetail(){
   const box=$("#detail");box.innerHTML="";box.hidden=false;
   const sp=SP.find(x=>x.id===S.sp)||SP[0];
@@ -1744,7 +1762,7 @@ function renderDetail(){
   SP.forEach(s=>{const o=mk("option",null,s.n);o.value=s.id;o.selected=s.id===sp.id;sel.append(o)});
   sel.addEventListener("change",()=>{S.sp=sel.value;fishKey="";fishRefresh();renderRank();renderDetail()});
   head.append(sel);box.append(head);
-  {const fi=fishFig(sp.id,sp.n);if(fi){const fw=mk("div","fishfig");fw.append(fi,mk("p","fine","Çizim, türün genel görünümüdür. Fotoğraf değildir, renkler kişiden kişiye ve mevsimden mevsime değişir."));box.append(fw)}}
+  {const fi=fishFig(sp.id,sp.n);if(fi){const fw=mk("div","fishfig"),fn=mk("p","fine","Çizim, türün genel görünümüdür. Fotoğraf değildir, renkler kişiden kişiye ve mevsimden mevsime değişir.");fw.append(fi,fn);box.append(fw);fishPhoto(sp.id,sp.n,fw,fi,fn)}}
   if(r){
     box.append(mk("p","fine","Seçili noktada ("+fmtH(S.hour)+"):"));
     const facs=mk("div","facs");
