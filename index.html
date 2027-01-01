@@ -135,7 +135,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
 .go{display:flex;gap:6px}
 .go input{flex:1}
 .mtools{position:absolute;left:8px;right:60px;top:56px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.fishfig{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.fishphoto{display:block;width:100%;max-width:360px;margin:0 auto;border-radius:8px}.fishimg{display:block;width:100%;max-width:360px;margin:0 auto}.fishfig .fine{margin:4px 0 0;text-align:center}.gen{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}.gen summary{cursor:pointer;font-weight:600;padding:4px 0}.gen ul{margin:8px 0 6px;padding-left:18px;display:grid;gap:6px}.gen h4{margin:10px 0 2px;font-size:.95rem}.gen a{color:var(--accent)}.plbox{margin-top:8px}.plbox input{flex:1 1 140px;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.fishfig{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.spark{display:block;width:100%;height:46px;color:var(--accent);margin:2px 0}#wxcv[hidden]{display:none}.fishphoto{display:block;width:100%;max-width:360px;margin:0 auto;border-radius:8px}.fishimg{display:block;width:100%;max-width:360px;margin:0 auto}.fishfig .fine{margin:4px 0 0;text-align:center}.gen{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}.gen summary{cursor:pointer;font-weight:600;padding:4px 0}.gen ul{margin:8px 0 6px;padding-left:18px;display:grid;gap:6px}.gen h4{margin:10px 0 2px;font-size:.95rem}.gen a{color:var(--accent)}.plbox{margin-top:8px}.plbox input{flex:1 1 140px;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .mtwrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.7}.mtwrap[hidden]{display:none}.mtwrap.touch{pointer-events:auto;mix-blend-mode:normal;z-index:1}.mtwrap.touch iframe{pointer-events:auto!important}
 .lyrp{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px}.lyrp[hidden]{display:none}.ofs{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem;color:var(--ink)}.ofs .m{color:var(--muted)}
 .mtools .btn,.fishsel{background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -198,7 +198,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <button type="button" data-v="fish" aria-pressed="false">Balık</button>
           <button type="button" data-v="migr" aria-pressed="false">Göç</button>
         </div>
-        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><button type="button" class="btn sm" id="lyrbtn" aria-expanded="false" aria-controls="lyrPanel">Katmanlar ▾</button><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select><div class="lyrp" id="lyrPanel" hidden><button type="button" class="btn sm" id="aisbtn" aria-pressed="false" style="display:none!important">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false" style="display:none!important">Deniz işaretleri</button><button type="button" class="btn sm" id="krmbtn" aria-pressed="false">Kırma çizgileri</button><button type="button" class="btn sm" id="ownbtn" aria-pressed="false">Avlarım</button><button type="button" class="btn sm" id="mtbtn" aria-pressed="false">MarineTraffic bindir (deneysel)</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><div class="ofs" id="mtrow" hidden><span>Bindirme</span><label class="satop">Görünürlük<input type="range" id="mtop" min="20" max="100" value="70" aria-label="MarineTraffic bindirme görünürlüğü"></label><button type="button" class="btn sm" id="mtMinus" aria-label="Ölçeği küçült">Ölçek −</button><button type="button" class="btn sm" id="mtPlus" aria-label="Ölçeği büyüt">Ölçek +</button><button type="button" class="btn sm" id="mtTouch" aria-pressed="false" style="display:none!important">Gemiye dokun</button><span id="mtTxt" class="m"></span></div><div class="ofs"><span class="m">Sürüm <span id="ver2"></span></span><button type="button" class="btn sm" id="upd2">Güncellemeyi zorla</button></div><div class="ofs" id="ofsRow"><span>Kıyı ayarı</span><button type="button" class="btn sm" data-o="W" aria-label="Batıya 50 metre">◀</button><button type="button" class="btn sm" data-o="E" aria-label="Doğuya 50 metre">▶</button><button type="button" class="btn sm" data-o="N" aria-label="Kuzeye 50 metre">▲</button><button type="button" class="btn sm" data-o="S" aria-label="Güneye 50 metre">▼</button><button type="button" class="btn sm" data-o="0">Sıfırla</button><span id="ofsTxt" class="m"></span></div></div></div>
+        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><button type="button" class="btn sm" id="lyrbtn" aria-expanded="false" aria-controls="lyrPanel">Katmanlar ▾</button><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select><div class="lyrp" id="lyrPanel" hidden><button type="button" class="btn sm" id="aisbtn" aria-pressed="false" style="display:none!important">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false" style="display:none!important">Deniz işaretleri</button><button type="button" class="btn sm" id="krmbtn" aria-pressed="false">Kırma çizgileri</button><button type="button" class="btn sm" id="ownbtn" aria-pressed="false">Avlarım</button><button type="button" class="btn sm" id="wxbtn" aria-pressed="false">Hava animasyonu</button><button type="button" class="btn sm" id="mtbtn" aria-pressed="false">MarineTraffic bindir (deneysel)</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><div class="ofs" id="mtrow" hidden><span>Bindirme</span><label class="satop">Görünürlük<input type="range" id="mtop" min="20" max="100" value="70" aria-label="MarineTraffic bindirme görünürlüğü"></label><button type="button" class="btn sm" id="mtMinus" aria-label="Ölçeği küçült">Ölçek −</button><button type="button" class="btn sm" id="mtPlus" aria-label="Ölçeği büyüt">Ölçek +</button><button type="button" class="btn sm" id="mtTouch" aria-pressed="false" style="display:none!important">Gemiye dokun</button><span id="mtTxt" class="m"></span></div><div class="ofs"><span class="m">Sürüm <span id="ver2"></span></span><button type="button" class="btn sm" id="upd2">Güncellemeyi zorla</button></div><div class="ofs" id="ofsRow"><span>Kıyı ayarı</span><button type="button" class="btn sm" data-o="W" aria-label="Batıya 50 metre">◀</button><button type="button" class="btn sm" data-o="E" aria-label="Doğuya 50 metre">▶</button><button type="button" class="btn sm" data-o="N" aria-label="Kuzeye 50 metre">▲</button><button type="button" class="btn sm" data-o="S" aria-label="Güneye 50 metre">▼</button><button type="button" class="btn sm" data-o="0">Sıfırla</button><span id="ofsTxt" class="m"></span></div></div></div>
         <div class="readout" id="readout" hidden></div>
         <div class="pane" id="pane" hidden role="dialog" aria-label="Harita penceresi"><div class="phead"><strong id="pTitle"></strong><span class="grow"></span><a class="btn sm" id="pExt" target="_blank" rel="noopener noreferrer">Dışarıda aç ↗</a><button type="button" class="btn sm" id="pClose">Kapat</button></div><iframe id="pFrame" title="Harita" referrerpolicy="no-referrer"></iframe><p class="pnote" id="pNote"></p></div>
         <div class="shippop" id="shipPop" hidden role="dialog" aria-label="Gemi bilgisi"><div class="sph"><strong id="spName"></strong><button type="button" class="btn sm" id="spClose" aria-label="Kapat">Kapat</button></div><dl class="spl" id="spBody"></dl><div class="mrow"><button type="button" class="btn sm" id="spSel">Buraya bak</button><button type="button" class="btn sm" id="spLog">Gemi yanında av kaydet</button></div></div>
@@ -261,6 +261,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <p class="fine" id="plStat" aria-live="polite"></p>
         </details>
       </section>
+      <section class="card" id="wxCard" hidden aria-live="polite"></section>
       <section class="card" id="scoreCard">
         <h2>Av puanı</h2>
         <label class="scl" for="asSp">Tür<select id="asSp"></select></label>
@@ -680,7 +681,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="1 Oca 13:00 (balık fotoğrafları)";
+const APP_VER="1 Oca 14:30 (hava kartı ve animasyon)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -772,7 +773,8 @@ function renderLinks(){
     a.append(t);const sm=document.createElement("small");sm.textContent=d;a.append(sm);li.append(a);ul.append(li);
   });
 }
-function onTime(){renderInfo();renderRank();renderDetail();renderSky();renderScore()}
+function onTime(){try{renderWx();wxAnimSync();if(wxAn&&wxRM)wxStatic()}catch(e){}
+renderInfo();renderRank();renderDetail();renderSky();renderScore()}
 
 
 /* ---------- Harita boyama ---------- */
@@ -1178,15 +1180,15 @@ async function wxFetch(){
   if(window.top!==window.self)return;
   const la=40.45,lo=29.05,tz="&timezone=Europe%2FIstanbul";
   try{
-    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+la+"&longitude="+lo+"&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m&wind_speed_unit=kn&past_days=1&forecast_days=8"+tz);
+    const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+la+"&longitude="+lo+"&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m,pressure_msl,precipitation,cloud_cover&wind_speed_unit=kn&past_days=1&forecast_days=8"+tz);
     if(!r.ok)throw new Error("wx");const j=await r.json(),h=j.hourly;
-    h.time.forEach((t,i)=>{WX[t.slice(0,13)]={w:h.wind_speed_10m[i],g:h.wind_gusts_10m[i],d:h.wind_direction_10m[i]}});WXOK=true;
+    h.time.forEach((t,i)=>{WX[t.slice(0,13)]={w:h.wind_speed_10m[i],g:h.wind_gusts_10m[i],d:h.wind_direction_10m[i],t:h.temperature_2m&&h.temperature_2m[i],p:h.pressure_msl&&h.pressure_msl[i],pr:h.precipitation&&h.precipitation[i],c:h.cloud_cover&&h.cloud_cover[i]}});WXOK=true;
   }catch(e){}
   try{
-    const r=await fetch("https://marine-api.open-meteo.com/v1/marine?latitude="+la+"&longitude="+lo+"&hourly=wave_height&past_days=1&forecast_days=8"+tz);
-    if(r.ok){const j=await r.json(),h=j.hourly;h.time.forEach((t,i)=>{const k=t.slice(0,13);if(WX[k]&&h.wave_height[i]!=null)WX[k].h=h.wave_height[i]})}
+    const r=await fetch("https://marine-api.open-meteo.com/v1/marine?latitude="+la+"&longitude="+lo+"&hourly=wave_height,sea_surface_temperature&past_days=1&forecast_days=8"+tz);
+    if(r.ok){const j=await r.json(),h=j.hourly;h.time.forEach((t,i)=>{const k=t.slice(0,13);if(!WX[k])return;if(h.wave_height[i]!=null)WX[k].h=h.wave_height[i];if(h.sea_surface_temperature&&h.sea_surface_temperature[i]!=null)WX[k].sst=h.sea_surface_temperature[i]})}
   }catch(e){}
-  if(WXOK){fishKey="";try{fishRefresh();renderScore();renderRank();renderDetail()}catch(e){}}
+  if(WXOK){fishKey="";try{fishRefresh();renderScore();renderRank();renderDetail()}catch(e){}try{renderWx();wxAnimSync()}catch(e){}}
 }
 function wxInfo(date,hour,mode){
   const x=WX[ymd(date)+"T"+pad(Math.floor(hour)%24)];if(!x||x.w==null)return null;
@@ -1214,7 +1216,109 @@ function initLayers2(){
   b.addEventListener("click",()=>{ownOn=!ownOn;try{localStorage.setItem("dipdefteri:avlarim",ownOn?"1":"0")}catch(e){}
     if(ownOn)setStatus(S.spots.some(l=>l.kind==="log")?"Avlarım: günlükteki kayıtlar, turuncu leke yoğunlukları. Aynı balığa 500 m içindeki kayıtlar puana küçük bir bonus verir.":"Henüz av kaydın yok. Av günlüğüne kayıt ekleyince burada görünür.");
     ui();drawOv()});
-  ui();wxFetch();
+  ui();wxFetch();initWxAnim();
+}
+
+/* ---------- Hava kartı ve animasyonu ---------- */
+function wxAt(date,hour,off){const d=new Date(date);d.setHours(Math.floor(hour)+(off||0),0,0,0);return WX[ymd(d)+"T"+pad(d.getHours())]}
+const f1=v=>(Math.round(v*10)/10).toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1});
+function sparkSvg(vals,mark,unit,fmt){
+  const NS="http://www.w3.org/2000/svg",w=300,h=46,pd=4;
+  const ok=vals.filter(v=>v!=null);if(ok.length<4)return null;
+  const mn=Math.min(...ok),mx=Math.max(...ok),rg=Math.max(mx-mn,unit||1);
+  const X=i=>pd+i/(vals.length-1)*(w-2*pd),Y=v=>h-pd-(v-mn)/rg*(h-2*pd);
+  const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.setAttribute("class","spark");svg.setAttribute("role","img");
+  let d="";vals.forEach((v,i)=>{if(v==null)return;d+=(d?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)});
+  const pa=document.createElementNS(NS,"path");pa.setAttribute("d",d);pa.setAttribute("fill","none");pa.setAttribute("stroke","currentColor");pa.setAttribute("stroke-width","2");svg.append(pa);
+  const ln=document.createElementNS(NS,"line");ln.setAttribute("x1",X(mark));ln.setAttribute("x2",X(mark));ln.setAttribute("y1",2);ln.setAttribute("y2",h-2);ln.setAttribute("stroke","currentColor");ln.setAttribute("stroke-dasharray","3 3");ln.setAttribute("opacity",".5");svg.append(ln);
+  if(vals[mark]!=null){const c=document.createElementNS(NS,"circle");c.setAttribute("cx",X(mark));c.setAttribute("cy",Y(vals[mark]));c.setAttribute("r",3.5);c.setAttribute("fill","currentColor");svg.append(c)}
+  svg.setAttribute("aria-label","En düşük "+fmt(mn)+", en yüksek "+fmt(mx));
+  return {svg,mn,mx};
+}
+function renderWx(){
+  const card=$("#wxCard");if(!card)return;
+  const c=ctx(),x=wxAt(c.date,S.hour,0);
+  if(!WXOK||!x||x.w==null){card.hidden=true;return}
+  card.hidden=false;card.textContent="";
+  card.append(mk("h2",null,"Hava ve deniz"));
+  card.append(mk("p","fine","Seçili zaman: "+c.date.toLocaleDateString("tr-TR",{day:"numeric",month:"long"})+" "+fmtH(S.hour)+". Kaynak: Open-Meteo tahmini, körfezin ortası için."));
+  const dl=mk("dl","kv"),row=(k,v)=>{if(v==null||v==="")return;dl.append(mk("dt",null,k),mk("dd",null,v))};
+  row("Rüzgâr",Math.round(x.w)+" kn "+dirTxt(x.d)+" yönünden"+(x.g!=null?", hamle "+Math.round(x.g)+" kn":""));
+  row("Dalga",x.h!=null?f1(x.h)+" m":null);
+  row("Hava sıcaklığı",x.t!=null?f1(x.t)+" °C":null);
+  row("Deniz suyu sıcaklığı",x.sst!=null?f1(x.sst)+" °C":null);
+  const p3=wxAt(c.date,S.hour,-3);let tr="";
+  if(x.p!=null&&p3&&p3.p!=null){const dp=x.p-p3.p;tr=Math.abs(dp)<.7?"sabit":dp<=-2?"hızlı düşüyor":dp<0?"düşüyor":dp>=2?"hızlı yükseliyor":"yükseliyor";tr=" · son 3 saatte "+(dp>0?"+":"")+f1(dp)+" hPa, "+tr}
+  row("Basınç",x.p!=null?Math.round(x.p)+" hPa"+tr:null);
+  row("Yağış",x.pr!=null?(x.pr<.05?"yok":f1(x.pr)+" mm/sa"):null);
+  row("Bulutluluk",x.c!=null?"%"+Math.round(x.c):null);
+  card.append(dl);
+  const pv=[],wv=[];for(let o=-12;o<=24;o+=1){const y=wxAt(c.date,S.hour,o);pv.push(y&&y.p!=null?y.p:null);wv.push(y&&y.w!=null?y.w:null)}
+  const a=sparkSvg(pv,12,2,v=>Math.round(v)+" hPa"),b=sparkSvg(wv,12,4,v=>Math.round(v)+" kn");
+  if(a){card.append(mk("h3",null,"Basınç (12 saat öncesi, 24 saat sonrası)"),a.svg,mk("p","fine",Math.round(a.mn)+"–"+Math.round(a.mx)+" hPa. Kesikli çizgi seçili saat."))}
+  if(b){card.append(mk("h3",null,"Rüzgâr hızı"),b.svg,mk("p","fine",Math.round(b.mn)+"–"+Math.round(b.mx)+" kn."))}
+  card.append(mk("p","fine","Rüzgâr ve dalga av puanına giriyor. Basınç, sıcaklık ve yağışı puana katmadım: bunların ısırmayla ilişkisi için güvenilir bir kaynak bulamadım. Balıkçılar basınç değişimini izler, ama bunu kendi günlüğünle sına."));
+}
+let wxAn=false,wxCv=null,wxCt=null,wxRaf=0,wxPart=[],wxState={w:0,d:0,pr:0,t:0};
+const wxRM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function wxAnimSync(){
+  const c=ctx(),x=wxAt(c.date,S.hour,0);
+  wxState.w=x&&x.w!=null?x.w:0;wxState.d=x&&x.d!=null?x.d:0;wxState.pr=x&&x.pr!=null?x.pr:0;wxState.ok=!!x;
+}
+function wxSize(){
+  const dpr=Math.min(window.devicePixelRatio||1,2),W2=Math.round(cw*dpr),H2=Math.round(ch*dpr);
+  if(wxCv.width!==W2||wxCv.height!==H2){wxCv.width=W2;wxCv.height=H2;wxCt.setTransform(dpr,0,0,dpr,0,0);wxCt.clearRect(0,0,cw,ch)}
+}
+function wxSpawn(p){p.x=Math.random()*cw;p.y=Math.random()*ch;p.a=0;p.l=40+Math.random()*80;p.px=p.x;p.py=p.y}
+function wxStatic(){
+  wxSize();wxCt.clearRect(0,0,cw,ch);if(!wxState.ok)return;
+  const to=(wxState.d+180)*Math.PI/180,dx=Math.sin(to),dy=-Math.cos(to),len=10+Math.min(wxState.w,30)*.8;
+  wxCt.strokeStyle="rgba(200,235,255,.8)";wxCt.fillStyle="rgba(200,235,255,.8)";wxCt.lineWidth=1.6;
+  for(let x=50;x<cw;x+=100)for(let y=60;y<ch-PADB;y+=100){
+    wxCt.beginPath();wxCt.moveTo(x-dx*len/2,y-dy*len/2);wxCt.lineTo(x+dx*len/2,y+dy*len/2);wxCt.stroke();
+    wxCt.beginPath();wxCt.moveTo(x+dx*len/2,y+dy*len/2);wxCt.lineTo(x+dx*len/2-dx*5-dy*3,y+dy*len/2-dy*5+dx*3);wxCt.lineTo(x+dx*len/2-dx*5+dy*3,y+dy*len/2-dy*5-dx*3);wxCt.closePath();wxCt.fill()}
+}
+function wxFrame(){
+  wxRaf=0;if(!wxAn||!wxCv)return;
+  if(document.hidden){wxRaf=requestAnimationFrame(wxFrame);return}
+  wxSize();
+  wxCt.globalCompositeOperation="destination-out";wxCt.fillStyle="rgba(0,0,0,.12)";wxCt.fillRect(0,0,cw,ch);wxCt.globalCompositeOperation="source-over";
+  if(wxState.ok){
+    const n=Math.min(200,Math.round(cw*ch/7000));
+    while(wxPart.length<n)wxPart.push({});
+    wxPart.length=n;
+    const to=(wxState.d+180)*Math.PI/180,sp=.5+Math.min(wxState.w,35)*.16,vx=Math.sin(to)*sp,vy=-Math.cos(to)*sp;
+    wxCt.lineWidth=1.5;wxCt.lineCap="round";
+    wxPart.forEach(p=>{
+      if(p.l==null||p.a>=p.l||p.x<-10||p.y<-10||p.x>cw+10||p.y>ch+10)wxSpawn(p);
+      p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy;p.a++;
+      const al=Math.min(1,p.a/10)*Math.min(1,(p.l-p.a)/10)*.7;
+      wxCt.strokeStyle="rgba(205,238,255,"+al.toFixed(2)+")";wxCt.beginPath();wxCt.moveTo(p.px,p.py);wxCt.lineTo(p.x,p.y);wxCt.stroke();
+    });
+    if(wxState.pr>=.05){
+      const nd=Math.min(260,Math.round(30+wxState.pr*90)),sx=vx*2.5,sy=12+Math.min(wxState.pr,6);
+      wxCt.strokeStyle="rgba(160,195,255,.6)";wxCt.lineWidth=1.1;
+      for(let i=0;i<nd;i++){const x=Math.random()*(cw+60)-30,y=Math.random()*ch;wxCt.beginPath();wxCt.moveTo(x,y);wxCt.lineTo(x+sx,y+sy);wxCt.stroke()}
+    }
+  }
+  wxRaf=requestAnimationFrame(wxFrame);
+}
+function wxSet(on){
+  wxAn=on;
+  if(on){
+    if(!wxCv){wxCv=document.createElement("canvas");wxCv.id="wxcv";wxCv.setAttribute("aria-hidden","true");wxCv.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1";$("#ov").after(wxCv);wxCt=wxCv.getContext("2d")}
+    wxCv.hidden=false;wxAnimSync();
+    if(!WXOK)setStatus("Hava verisi alınamadı. İnternet bağlantısını kontrol et.");
+    else setStatus("Hava animasyonu: rüzgârın gittiği yönde akan çizgiler"+(wxState.pr>=.05?", yağış damlaları":"")+". Saat çubuğunu oynatınca değişir.");
+    if(wxRM)wxStatic();else if(!wxRaf)wxRaf=requestAnimationFrame(wxFrame);
+  }else if(wxCv){wxCv.hidden=true;wxCt.clearRect(0,0,wxCv.width,wxCv.height);if(wxRaf){cancelAnimationFrame(wxRaf);wxRaf=0}}
+}
+function initWxAnim(){
+  const b=$("#wxbtn");if(!b)return;
+  let on=false;try{on=localStorage.getItem("dipdefteri:wxanim")==="1"}catch(e){}
+  const ui=()=>b.setAttribute("aria-pressed",wxAn);
+  b.addEventListener("click",()=>{wxSet(!wxAn);try{localStorage.setItem("dipdefteri:wxanim",wxAn?"1":"0")}catch(e){}ui()});
+  if(on){wxSet(true)}ui();
 }
 let ownOn=false;
 function drawOwn(){
@@ -1548,6 +1652,7 @@ function barRow(el,vals,labels,sel,onPick,titles){
     const i=document.createElement("i");i.style.height=Math.max(3,v/mx*100*.8)+"%";const sm=document.createElement("small");sm.textContent=labels[k];b.append(i,sm);b.addEventListener("click",()=>onPick(k));el.append(b)});
 }
 function renderScore(){
+  try{renderWx()}catch(e){}
   const card=$("#scoreCard");if(!card)return;
   const sp=SP.find(x=>x.id===S.sp)||SP[0],q=$("#asSp");if(q.value!==sp.id)q.value=sp.id;
   const main=$("#scMain"),area=$("#scArea"),best=$("#scBest");
