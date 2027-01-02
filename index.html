@@ -184,6 +184,43 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
   .zoomc{bottom:20px}
 }
 @media (prefers-reduced-motion:no-preference){.rank .tr i{transition:width .25s}}
+
+/* ---- Görünüm düzeni ---- */
+:root{--sh:0 1px 2px rgba(16,34,43,.06),0 6px 18px rgba(16,34,43,.07)}
+.mtools .btn{border-radius:999px;padding:6px 13px;font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.layers.seg{border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.layers.seg button{padding:8px 13px;font-weight:600;font-size:.88rem}
+.lyrp{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:10px;border-radius:14px;box-shadow:var(--sh)}
+.lyrp[hidden]{display:none!important}
+.lyrp>.btn{display:block;box-sizing:border-box;width:100%;text-align:center;border-radius:10px;padding:9px 8px;font-weight:600;line-height:1.2;white-space:normal}
+.lyrp>.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lyrp>label.satop,.lyrp>.ofs,.lyrp>#mtbtn{grid-column:1/-1}
+.lyrp>.ofs{padding-top:4px;border-top:1px solid var(--line)}
+.toast{top:auto;bottom:calc(var(--peek,76px) + 14px);border-radius:999px;padding:9px 16px;box-shadow:0 4px 16px rgba(0,0,0,.28);background:color-mix(in srgb,var(--ink) 94%,transparent)}
+.sheet{border-radius:20px 20px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.22)}
+.peek b{font-size:1.2rem;letter-spacing:.02em}
+.sbody{height:68vh;height:68dvh;gap:12px}
+.top{align-items:center;gap:6px 14px}
+h1{font-size:1.05rem;letter-spacing:.14em}
+.sub{display:none}
+.sky{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}.sky::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font:500 .78rem var(--f-b);font-variant-numeric:tabular-nums;border-radius:999px;padding:5px 11px;background:var(--panel)}
+.chip b{font-weight:500}
+.bar{border-radius:14px;box-shadow:var(--sh);padding:12px 14px;gap:12px 20px}
+.card{border-radius:14px;box-shadow:var(--sh);padding:16px;gap:12px}
+.card>h2,.ghead h2{font:600 1.02rem var(--f-b);text-transform:none;letter-spacing:0;color:var(--ink)}
+.card h3{font:600 .8rem var(--f-b);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.stabs{gap:6px;padding:6px 0 8px;margin:-2px 0 -2px}
+.stabs button{padding:8px 15px;font-size:.88rem;font-weight:600;border-radius:999px;background:var(--panel)}
+.stabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn{border-radius:9px}
+.btn.pri{border-radius:9px;padding:9px 14px}
+input,select,textarea{border-radius:9px}
+.fine{font-size:.8rem;color:var(--muted);line-height:1.45}
+.sky{flex:0 0 auto;margin-left:auto}.sky .chip:nth-child(-n+3){display:none}
+.bar{align-items:flex-start}
+.stabs button{padding:8px 9px;font-size:.82rem;flex:1 1 auto;text-align:center}
+.stabs{gap:5px}
 </style>
 
 <div class="app">
@@ -215,6 +252,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
   <section class="sheet" id="sheet" aria-label="Bilgi paneli">
     <button type="button" class="peek" id="peek" aria-expanded="false" aria-controls="sbody"><i class="grab"></i><span class="pk"><b id="peekT">Haritada bir noktaya dokun</b><small id="peekS">Derinlik, dip ve balık bilgisi için paneli aç</small></span><span class="chev" aria-hidden="true">⌃</span></button>
     <div class="sbody" id="sbody">
+  <nav class="stabs" id="stabs" role="tablist" aria-label="Bölümler"><button type="button" role="tab" data-t="nokta">Nokta</button><button type="button" role="tab" data-t="puan">Puan</button><button type="button" role="tab" data-t="balik">Balık</button><button type="button" role="tab" data-t="dugum">Düğüm</button><button type="button" role="tab" data-t="gunluk">Günlük</button><button type="button" role="tab" data-t="harita">Harita</button></nav>
   <header class="top">
     <div>
       <h1>Dip defteri</h1>
@@ -232,7 +270,6 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
     <div class="ctl"><label for="hour">Saat</label>
       <div class="hour"><input type="range" id="hour" min="0" max="23.5" step="0.5" value="6"><output id="hourOut" for="hour">06:00</output><button type="button" class="btn sm" id="now">Şimdi</button><button type="button" class="btn sm" id="play" aria-pressed="false">Oynat</button></div><div class="daybar" id="daybar" aria-hidden="true"><i id="dbm"></i></div><div class="dbl" id="dbl"></div></div>
   </section>
-  <nav class="stabs" id="stabs" role="tablist" aria-label="Bölümler"><button type="button" role="tab" data-t="nokta">Nokta</button><button type="button" role="tab" data-t="puan">Puan</button><button type="button" role="tab" data-t="balik">Balık</button><button type="button" role="tab" data-t="dugum">Düğüm</button><button type="button" role="tab" data-t="gunluk">Günlük</button><button type="button" role="tab" data-t="harita">Harita</button></nav>
       <section class="card" data-tab="harita" aria-label="Harita ve konum"><h2>Harita ve konum</h2>
       <div class="legend" id="legend"></div>
       <p class="status" id="status" aria-live="polite"></p>
@@ -694,7 +731,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="2 Oca 19:40 (sekmeler, düğüm videoları)";
+const APP_VER="2 Oca 20:20 (görünüm düzeni)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1867,7 +1904,7 @@ function drawOv(){
 }
 
 /* ---------- Panel çizimi ---------- */
-function setStatus(t){$("#status").textContent=t;const e=$("#toast");e.textContent=t;e.hidden=!t;clearTimeout(setStatus.t);if(t)setStatus.t=setTimeout(()=>{e.hidden=true},4500)}
+function setStatus(t){$("#status").textContent=t;const e=$("#toast");e.textContent=t;e.hidden=!t;try{const mr=$("#mapwrap").getBoundingClientRect(),sr=$("#sheet").getBoundingClientRect();e.style.bottom=Math.max(12,mr.bottom-sr.top+12)+"px"}catch(x){}clearTimeout(setStatus.t);if(t)setStatus.t=setTimeout(()=>{e.hidden=true},4500)}
 function renderSky(){
   const c=ctx(),m=c.moon;
   $("#sky").innerHTML="";
@@ -2711,7 +2748,7 @@ function renderLegend(){
 
 /* ---------- Açılış ---------- */
 function resize(){measure();if(!inited&&cw>0){inited=true;startView()}paintBase();drawOv();drawChart()}
-$("#peek").addEventListener("click",()=>{const o=$("#sheet").classList.toggle("open");$("#peek").setAttribute("aria-expanded",o);resize()});
+$("#peek").addEventListener("click",()=>{const o=$("#sheet").classList.toggle("open");try{$("#toast").hidden=true}catch(e){}$("#peek").setAttribute("aria-expanded",o);resize()});
 new ResizeObserver(resize).observe($("#mapwrap"));
 new ResizeObserver(()=>drawChart()).observe(chartCv);
 function themeChanged(){recolor();drawOv();drawChart();renderInfo()}
