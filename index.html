@@ -151,7 +151,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
 .bars button i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--muted);min-height:2px}
 .bars button.hi i{background:var(--ok)}.bars button.mid i{background:var(--warn)}
 .bars button[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
-.bars button small{font-size:.62rem;color:var(--muted);height:10px;line-height:10px;white-space:nowrap}
+.winbox{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}.winbox .winl{font-size:.72rem;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}.winbox b{font-size:1.25rem;font-variant-numeric:tabular-nums}.winbox .winn{font-size:.82rem;color:var(--muted)}.bars button.win{background:color-mix(in srgb,var(--accent) 14%,transparent)}.bars button.win small{color:var(--accent);font-weight:700}.knotsvg{width:100%;height:auto;max-height:110px;color:var(--ink)}.knotsteps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:5px}.bars button small{font-size:.62rem;color:var(--muted);height:10px;line-height:10px;white-space:nowrap}
 .pane{position:fixed;inset:0;z-index:60;background:var(--panel);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 .pane .phead{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}.pane .grow{flex:1}
 .pane iframe{flex:1;width:100%;border:0;background:var(--panel-2)}
@@ -271,7 +271,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
         <p class="fine" id="scArea"></p>
         <div class="mrow"><button type="button" class="btn sm" id="scBest" hidden>Bölgenin en iyi yerine git</button></div>
         <h3>Saat saat</h3>
-        <div class="bars" id="scHours"></div><p class="fine" id="scHrTxt"></p>
+        <div class="winbox" id="scWin" hidden></div><div class="bars" id="scHours"></div><p class="fine" id="scHrTxt"></p>
         <h3>Gün gün</h3>
         <div class="bars" id="scDays"></div><p class="fine" id="scDayTxt"></p>
         <p class="fine">Rüzgâr ve dalga Open-Meteo verisinden gelir. Puan; mevsim, derinlik, dip, saat, ay ve kıyı/tekne seçimine göre hesaplanan tahmindir. Bir çubuğa dokununca o saat veya gün seçilir.</p>
@@ -288,6 +288,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
         <ul class="rank" id="rank"></ul>
       </section>
       <section class="card" id="detail"></section>
+      <section class="card" id="knotCard"><h2>Düğüm rehberi</h2><label class="scl" for="knotSel">Düğüm<select id="knotSel"></select></label><div id="knotBox"></div></section>
       <section class="card">
         <h2>Genel pratik bilgiler</h2>
         <ul class="tipl">
@@ -692,7 +693,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="2 Oca 14:10 (akıntı, oynat, gün ışığı)";
+const APP_VER="2 Oca 17:40 (en iyi pencere, düğümler)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1228,7 +1229,7 @@ function initLayers2(){
   b.addEventListener("click",()=>{ownOn=!ownOn;try{localStorage.setItem("dipdefteri:avlarim",ownOn?"1":"0")}catch(e){}
     if(ownOn)setStatus(S.spots.some(l=>l.kind==="log")?"Avlarım: günlükteki kayıtlar, turuncu leke yoğunlukları. Aynı balığa 500 m içindeki kayıtlar puana küçük bir bonus verir.":"Henüz av kaydın yok. Av günlüğüne kayıt ekleyince burada görünür.");
     ui();drawOv()});
-  ui();wxFetch();wgFetch();initWxAnim();initPlay();initCur();try{renderDay()}catch(e){}
+  ui();wxFetch();wgFetch();initWxAnim();initPlay();initCur();try{renderDay()}catch(e){}try{initKnot()}catch(e){}
 }
 
 /* ---------- Hava kartı ve animasyonu ---------- */
@@ -1509,6 +1510,73 @@ function initCur(){
   b.addEventListener("click",()=>{curSet(!curOn);try{localStorage.setItem("dipdefteri:cur",curOn?"1":"0")}catch(e){}ui()});
   if(on)curSet(true);ui();
 }
+/* ---------- Düğüm rehberi ---------- */
+const KNOTS=[
+{id:"palomar",n:"Palomar",fig:"palomar",use:"Misinayı kanca, zoka veya jig gözüne bağlar. Örgü misinada da kullanılır, çoğu balıkçının ilk seçimidir.",
+ steps:["Misinayı ikiye katla ve yaklaşık 15 cm'lik bir ilmek yap. İlmeği kancanın veya zokanın gözünden geçir.","Katlı misinayla, kancanın üstünde gevşek bir basit düğüm at. İki misinayı birbirine dolama.","İlmeği kancanın veya zokanın tamamının üstünden geçirip düğümün arkasına indir.","Düğümü ıslat. Hem ana misinayı hem kuyruğu çekerek sık.","Kuyruğu 2-3 mm bırakıp kes."],
+ tip:"İlmek tüm kancayı aşmazsa düğüm yanlış oturur. Büyük zoka ve jiglerde ilmeği uzun tut."},
+{id:"clinch",n:"Improved clinch",fig:"coil",use:"Mono ve florokarbon misinayı kanca, zoka veya klipse bağlamak için. Örgü misinada kayabilir.",
+ steps:["Misinayı kanca gözünden geçir, 10-15 cm kuyruk bırak.","Kuyruğu ana misinanın çevresine 5-7 kez sar. İnce misinada daha çok, kalın misinada daha az sar.","Kuyruğu gözün yanındaki küçük ilmekten geçir.","Sonra oluşan büyük ilmekten de geçir.","Islat ve ana misinayı çekerek sık. Kuyruğu 2-3 mm bırakıp kes."],
+ tip:"Sıkarken düğümün kat kat düzgün yatmasına dikkat et. Üst üste binen sarımlar düğümü zayıflatır."},
+{id:"uni",n:"Uni düğümü",fig:"coil",use:"Kanca, zoka ve halka bağlamak için. Hem mono hem örgü misinada iş görür, sıkılığını ayarlamak kolaydır.",
+ steps:["Misinayı gözden geçir, yaklaşık 15 cm kuyruk bırak ve kuyruğu ana misinanın yanına yatır.","Kuyrukla, iki misinanın üstünde göze doğru kapalı bir ilmek oluştur.","Kuyruğu ilmeğin içinden geçirerek iki misinanın çevresine 5-6 sarım yap. Örgü misinada daha çok sarım yap.","Islat. Kuyruğu çekerek sarımları sık.","Ana misinayı çekerek düğümü göze kadar kaydır. Fazla kuyruğu kes."],
+ tip:"Uni düğümü göze kaydırılmadan önce sıkılırsa kayma yapar. Islatıp yavaş çek."},
+{id:"double-uni",n:"Çift uni (misina birleştirme)",fig:"double",use:"Ana misinayı lidere veya iki misinayı birbirine eklemek için.",
+ steps:["İki misinayı 15-20 cm boyunca üst üste getir.","Bir misinanın ucuyla diğerinin çevresinde 4-5 sarımlı bir uni düğümü at ve sık.","Diğer misinanın ucuyla aynı düğümü ilk misinanın çevresinde at ve sık.","Islat. Ana misinaları zıt yönlere çekerek iki düğümü birbirine kaydır.","Fazla uçları kes."],
+ tip:"Düğümler birbirine tam yaslanmalı. Aralarında boşluk kalırsa bağlantı zayıftır."},
+{id:"surgeon",n:"Cerrah düğümü",fig:"surgeon",use:"Farklı kalınlıktaki misinaları ve lideri hızlıca eklemek için. Çapari takımında da kullanılır.",
+ steps:["Misina ile lideri 15 cm kadar üst üste getir.","İkisini tek misina gibi tutup basit bir düğüm at, ucunu bırakma. Aynı yoldan bir kez daha geçir (çift sarım).","Düğümü ıslat. Dört ucu da çekerek sık.","Fazla uçları kes."],
+ tip:"Çok farklı kalınlıkta misinalarda kalın olanı daha çok sar."},
+{id:"dropper",n:"Çapari ilmeği (dropper loop)",fig:"dropper",use:"Ana misinanın ortasında yana çıkan bir ilmek yapar. Çapariyi veya ikinci kancayı bu ilmeğe takarsın.",
+ steps:["Misinada bir ilmek yap.","İlmeğin tepesini tutup kendi etrafında 5-6 kez bük.","Bükümlerin ortasında bir boşluk aç ve ilmeğin tepesini bu boşluktan geçir.","İlmeği parmağınla veya dişinle tut. İki misina ucunu yavaşça çek.","Islat ve sık. İlmek misinaya dik olarak dışarı çıkar."],
+ tip:"İlmeği elinde tutmadan sıkarsan düğüm dağılır. Sıkarken ilmeği tutmaya devam et."},
+{id:"arbor",n:"Arbor düğümü (makaraya bağlama)",fig:"arbor",use:"Misinanın ucunu makara milüne bağlar.",
+ steps:["Misinayı makara milinin çevresine dola.","Kuyrukla ana misinanın çevresine basit bir düğüm at.","Kuyruğun ucuna ikinci bir basit düğüm daha at. Bu düğüm durdurucu olur.","Ana misinayı çek. İlk düğüm mile kayıp sıkışır.","Fazla kuyruğu kes."],
+ tip:"Makaraya az misina kalırsa misina mil üstünde kaymasın diye bu düğümü kullan."}
+];
+function knotSvg(kind){
+  const ns="http://www.w3.org/2000/svg",s=document.createElementNS(ns,"svg");
+  s.setAttribute("viewBox","0 0 300 100");s.setAttribute("role","img");s.setAttribute("aria-label","Düğümün şematik çizimi");s.classList.add("knotsvg");
+  const add=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);s.append(e);return e};
+  const ln=(d,c,w)=>add("path",{d,fill:"none",stroke:c||"currentColor","stroke-width":w||2.2,"stroke-linecap":"round","stroke-linejoin":"round"});
+  const ring=(x,y,r)=>add("circle",{cx:x,cy:y,r,fill:"none",stroke:"var(--muted)","stroke-width":3});
+  const coils=(x0,n)=>{for(let i=0;i<n;i++){const x=x0+i*7;ln("M"+x+" 38 L"+(x+5)+" 62","var(--accent)",2.4)}};
+  if(kind==="coil"){
+    ln("M8 42 L244 42");ring(258,50,12);ln("M244 42 Q252 38 262 40 M262 60 Q252 62 244 58 L120 58");
+    ln("M120 58 L112 64","currentColor",2.2);coils(140,8);
+  }else if(kind==="double"){
+    ln("M8 34 L200 34");ln("M100 66 L292 66");coils(120,4);coils(172,4);
+  }else if(kind==="palomar"){
+    ring(244,50,13);ln("M8 43 L230 43");ln("M8 57 L230 57");add("circle",{cx:160,cy:50,r:9,fill:"var(--accent)",opacity:.85});
+    add("ellipse",{cx:250,cy:50,rx:30,ry:22,fill:"none",stroke:"var(--accent)","stroke-width":2.2,"stroke-dasharray":"4 4"});
+  }else if(kind==="surgeon"){
+    ln("M8 38 L190 38 Q215 38 240 60 L292 60");ln("M8 62 Q60 62 90 50 L292 50 M90 50 Q120 40 170 44","currentColor",2.2);
+    add("circle",{cx:150,cy:46,r:10,fill:"var(--accent)",opacity:.85});
+  }else if(kind==="dropper"){
+    ln("M8 70 L292 70");ln("M150 70 C150 40 120 20 120 20 C120 8 180 8 180 20 C180 20 150 40 150 70","var(--accent)",2.4);
+    add("circle",{cx:150,cy:66,r:6,fill:"var(--accent)",opacity:.85});
+  }else if(kind==="arbor"){
+    add("circle",{cx:80,cy:50,r:26,fill:"none",stroke:"var(--muted)","stroke-width":3});
+    ln("M106 50 L292 50");ln("M80 24 Q150 10 190 50");add("circle",{cx:190,cy:50,r:8,fill:"var(--accent)",opacity:.85});
+    add("circle",{cx:212,cy:50,r:6,fill:"var(--accent)",opacity:.85});
+  }
+  return s;
+}
+function renderKnot(){
+  const box=$("#knotBox");if(!box)return;box.textContent="";
+  const k=KNOTS.find(x=>x.id===$("#knotSel").value)||KNOTS[0];
+  const fw=mk("div","fishfig");fw.append(knotSvg(k.fig),mk("p","fine","Şematik çizim, gerçek düğümün yaklaşık görünümüdür. Asıl tarif aşağıdaki adımlardır."));
+  box.append(fw,mk("p",null,k.use));
+  const ol=mk("ol","knotsteps");k.steps.forEach(t=>ol.append(mk("li",null,t)));box.append(ol);
+  box.append(mk("p","fine","İpucu: "+k.tip));
+  box.append(mk("p","fine","Her düğümde sıkmadan önce ıslat ve sonra bir kez sert çek. Kayıyorsa bir sarım fazla yap. Düğümleri balığa çıkmadan önce ip parçasında dene."));
+}
+function initKnot(){
+  const sel=$("#knotSel");if(!sel)return;
+  KNOTS.forEach(k=>{const o=mk("option",null,k.n);o.value=k.id;sel.append(o)});
+  sel.addEventListener("change",renderKnot);renderKnot();
+}
+
 let ownOn=false;
 function drawOwn(){
   if(!ownOn||!S.spots)return;
@@ -1867,6 +1935,7 @@ function renderScore(){
   // saat saat
   const hv=[],hl=[],ht=[];for(let h=0;h<24;h++){const v=scoreOf(factors(sp,S.sel,c,h));hv.push(v);hl.push(h%6===0?pad(h):"");ht.push(pad(h)+":00 · puan "+v)}
   barRow($("#scHours"),hv,hl,Math.floor(S.hour)%24,k=>{S.hour=k;$("#hour").value=k;$("#hourOut").textContent=fmtH(k);onTime()},ht);
+  try{bestWindow(sp,c,hv)}catch(e){}
   const mxh=Math.max(...hv),top=hv.map((v,h)=>[v,h]).filter(a=>a[0]>=mxh-3).map(a=>pad(a[1])+":00");
   $("#scHrTxt").textContent=mxh<20?"Bu gün bu tür için bütün saatler zayıf.":"En iyi saatler: "+top.slice(0,4).join(", ")+" (puan "+mxh+").";
   // gün gün
@@ -1875,6 +1944,31 @@ function renderScore(){
   barRow($("#scDays"),dv,dl,0,k=>{dateEl.value=ymd(days[k]);renderAll()},dtt);
   const mxd=Math.max(...dv),bd=dv.indexOf(mxd);
   $("#scDayTxt").textContent="Seçili tarihten sonraki 7 gün, saat "+fmtH(S.hour)+" için. En iyi gün: "+days[bd].toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})+" (puan "+mxd+").";
+}
+function bestWindow(sp,c,hv){
+  const box=$("#scWin");if(!box)return;
+  const step=.5,v=[];for(let i=0;i<48;i++)v.push(scoreOf(factors(sp,S.sel,c,i*step)));
+  const mx=Math.max(...v);
+  if(mx<20){box.hidden=true;return}
+  const pk=v.indexOf(mx),lim=Math.max(mx-8,mx*.85);
+  let a=pk,b=pk,len=1;while(len<47&&v[(a+47)%48]>=lim){a=(a+47)%48;len++}while(len<47&&v[(b+1)%48]>=lim){b=(b+1)%48;len++}
+  const t0=a*step,t1=((a+len)%48)*step;const inW=h=>len>=48||(((h-t0)%24+24)%24)<len*step;
+  box.hidden=false;box.textContent="";
+  const big=mk("b",null,fmtH(t0)+" - "+fmtH(t1));
+  box.append(mk("span","winl","En iyi zaman penceresi"),big);
+  const bits=["en yüksek puan "+mx+" ("+fmtH(pk*step)+")"];
+  const r=c.sun&&c.sun.rise,st=c.sun&&c.sun.set;
+  const mid=(t0+len*step/2)%24,cd=x=>{const q=Math.abs(mid-x)%24;return Math.min(q,24-q)};
+  if(r!=null&&cd(r)<=1.5)bits.push("gün doğumu çevresi");
+  else if(st!=null&&cd(st)<=1.5)bits.push("gün batımı çevresi");
+  const top=SP.map(x=>[x,scoreOf(factors(x,S.sel,c,pk*step))]).sort((p,q)=>q[1]-p[1])[0];
+  if(top&&top[0].id!==sp.id&&top[1]>mx)bits.push("bu saatte en yüksek tür "+top[0].n+" ("+top[1]+")");
+  const today=(dateEl.value||ymd(new Date()))===ymd(new Date());
+  if(today){const n=new Date(),h=n.getHours()+n.getMinutes()/60;
+    if(inW(h))bits.push("şu an pencerenin içindesin");
+    else{let d=(t0-h+24)%24;bits.push("pencereye "+(d<1?Math.round(d*60)+" dk":fmt1(d)+" sa")+" var")}}
+  box.append(mk("span","winn",bits.join(" · ")));
+  const bt=$("#scHours").children;for(let h=0;h<24;h++){if(bt[h])bt[h].classList.toggle("win",inW(h+.5))}
 }
 function initScore(){
   const q=$("#asSp");SP.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=x.n;q.append(o)});
