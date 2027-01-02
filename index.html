@@ -135,7 +135,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
 .go{display:flex;gap:6px}
 .go input{flex:1}
 .mtools{position:absolute;left:8px;right:60px;top:56px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.fishfig{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.wxleg{position:absolute;left:10px;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;padding:5px 9px;border-radius:10px;background:rgba(10,24,34,.82);color:#eaf3f8;font-size:.68rem;line-height:1.25;max-width:calc(100% - 80px);pointer-events:none;white-space:nowrap}.wxleg i{display:inline-block;width:14px;height:4px;border-radius:2px}.wxleg .wxr{flex-basis:100%}.spark{display:block;width:100%;height:46px;color:var(--accent);margin:2px 0}#wxcv[hidden]{display:none}.fishphoto{display:block;width:100%;max-width:360px;margin:0 auto;border-radius:8px}.fishimg{display:block;width:100%;max-width:360px;margin:0 auto}.fishfig .fine{margin:4px 0 0;text-align:center}.gen{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}.gen summary{cursor:pointer;font-weight:600;padding:4px 0}.gen ul{margin:8px 0 6px;padding-left:18px;display:grid;gap:6px}.gen h4{margin:10px 0 2px;font-size:.95rem}.gen a{color:var(--accent)}.plbox{margin-top:8px}.plbox input{flex:1 1 140px;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.fishfig{margin:8px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}.wxleg{position:absolute;left:10px;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;padding:5px 9px;border-radius:10px;background:rgba(10,24,34,.82);color:#eaf3f8;font-size:.68rem;line-height:1.25;max-width:calc(100% - 80px);pointer-events:none;white-space:nowrap}.wxleg i{display:inline-block;width:14px;height:4px;border-radius:2px}.wxleg .wxr{flex-basis:100%}.playchip{position:absolute;right:76px;z-index:3;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,24,34,.88);color:#eaf3f8;font:inherit;font-size:.8rem;font-variant-numeric:tabular-nums}.playchip[hidden]{display:none}.daybar{position:relative;height:8px;border-radius:4px;margin:8px 2px 2px;border:1px solid var(--line)}.daybar i{position:absolute;top:-4px;width:3px;height:16px;margin-left:-1.5px;border-radius:2px;background:var(--fg,#fff);box-shadow:0 0 0 2px rgba(0,0,0,.35);transition:left .25s ease}.dbl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:.78rem;opacity:.85;margin:4px 2px 0}.dbmoon{display:inline-flex;align-items:center;gap:4px}.moonsvg{display:inline-block;vertical-align:-3px}#curcv[hidden]{display:none}.spark{display:block;width:100%;height:46px;color:var(--accent);margin:2px 0}#wxcv[hidden]{display:none}.fishphoto{display:block;width:100%;max-width:360px;margin:0 auto;border-radius:8px}.fishimg{display:block;width:100%;max-width:360px;margin:0 auto}.fishfig .fine{margin:4px 0 0;text-align:center}.gen{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel)}.gen summary{cursor:pointer;font-weight:600;padding:4px 0}.gen ul{margin:8px 0 6px;padding-left:18px;display:grid;gap:6px}.gen h4{margin:10px 0 2px;font-size:.95rem}.gen a{color:var(--accent)}.plbox{margin-top:8px}.plbox input{flex:1 1 140px;min-width:0;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .mtwrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;mix-blend-mode:screen;opacity:.7}.mtwrap[hidden]{display:none}.mtwrap.touch{pointer-events:auto;mix-blend-mode:normal;z-index:1}.mtwrap.touch iframe{pointer-events:auto!important}
 .lyrp{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:10px;padding:8px}.lyrp[hidden]{display:none}.ofs{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.78rem;color:var(--ink)}.ofs .m{color:var(--muted)}
 .mtools .btn,.fishsel{background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--ink);text-decoration:none;white-space:nowrap}
@@ -198,7 +198,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <button type="button" data-v="fish" aria-pressed="false">Balık</button>
           <button type="button" data-v="migr" aria-pressed="false">Göç</button>
         </div>
-        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><button type="button" class="btn sm" id="lyrbtn" aria-expanded="false" aria-controls="lyrPanel">Katmanlar ▾</button><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select><div class="lyrp" id="lyrPanel" hidden><button type="button" class="btn sm" id="aisbtn" aria-pressed="false" style="display:none!important">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false" style="display:none!important">Deniz işaretleri</button><button type="button" class="btn sm" id="krmbtn" aria-pressed="false">Kırma çizgileri</button><button type="button" class="btn sm" id="ownbtn" aria-pressed="false">Avlarım</button><button type="button" class="btn sm" id="wxbtn" aria-pressed="false">Hava animasyonu</button><label class="satop" id="wxmw">Hava modeli<select id="wxmodel" aria-label="Hava modeli"><option value="">Otomatik</option><option value="ecmwf_ifs025">ECMWF</option><option value="icon_seamless">ICON</option><option value="gfs_seamless">GFS</option></select></label><button type="button" class="btn sm" id="mtbtn" aria-pressed="false">MarineTraffic bindir (deneysel)</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><div class="ofs" id="mtrow" hidden><span>Bindirme</span><label class="satop">Görünürlük<input type="range" id="mtop" min="20" max="100" value="70" aria-label="MarineTraffic bindirme görünürlüğü"></label><button type="button" class="btn sm" id="mtMinus" aria-label="Ölçeği küçült">Ölçek −</button><button type="button" class="btn sm" id="mtPlus" aria-label="Ölçeği büyüt">Ölçek +</button><button type="button" class="btn sm" id="mtTouch" aria-pressed="false" style="display:none!important">Gemiye dokun</button><span id="mtTxt" class="m"></span></div><div class="ofs"><span class="m">Sürüm <span id="ver2"></span></span><button type="button" class="btn sm" id="upd2">Güncellemeyi zorla</button></div><div class="ofs" id="ofsRow"><span>Kıyı ayarı</span><button type="button" class="btn sm" data-o="W" aria-label="Batıya 50 metre">◀</button><button type="button" class="btn sm" data-o="E" aria-label="Doğuya 50 metre">▶</button><button type="button" class="btn sm" data-o="N" aria-label="Kuzeye 50 metre">▲</button><button type="button" class="btn sm" data-o="S" aria-label="Güneye 50 metre">▼</button><button type="button" class="btn sm" data-o="0">Sıfırla</button><span id="ofsTxt" class="m"></span></div></div></div>
+        <div class="mtools"><a class="btn sm" id="satlink" href="#" target="_blank" rel="noopener noreferrer">Google uydu ↗</a><a class="btn sm" id="shiplink" href="#" target="_blank" rel="noopener noreferrer">Gemiler ↗</a><button type="button" class="btn sm" id="lyrbtn" aria-expanded="false" aria-controls="lyrPanel">Katmanlar ▾</button><select id="fishSel" class="fishsel" aria-label="Balık türü" hidden></select><div class="lyrp" id="lyrPanel" hidden><button type="button" class="btn sm" id="aisbtn" aria-pressed="false" style="display:none!important">AIS gemiler</button><button type="button" class="btn sm" id="satbtn" aria-pressed="false">Uydu zemini</button><button type="button" class="btn sm" id="smbtn" aria-pressed="false" style="display:none!important">Deniz işaretleri</button><button type="button" class="btn sm" id="krmbtn" aria-pressed="false">Kırma çizgileri</button><button type="button" class="btn sm" id="ownbtn" aria-pressed="false">Avlarım</button><button type="button" class="btn sm" id="wxbtn" aria-pressed="false">Hava animasyonu</button><button type="button" class="btn sm" id="curbtn" aria-pressed="false">Akıntı animasyonu</button><label class="satop" id="wxmw">Hava modeli<select id="wxmodel" aria-label="Hava modeli"><option value="">Otomatik</option><option value="ecmwf_ifs025">ECMWF</option><option value="icon_seamless">ICON</option><option value="gfs_seamless">GFS</option></select></label><button type="button" class="btn sm" id="mtbtn" aria-pressed="false">MarineTraffic bindir (deneysel)</button><label class="satop" id="satopw" hidden>Katman<input type="range" id="satop" min="10" max="100" value="45" aria-label="Derinlik katmanı opaklığı"></label><div class="ofs" id="mtrow" hidden><span>Bindirme</span><label class="satop">Görünürlük<input type="range" id="mtop" min="20" max="100" value="70" aria-label="MarineTraffic bindirme görünürlüğü"></label><button type="button" class="btn sm" id="mtMinus" aria-label="Ölçeği küçült">Ölçek −</button><button type="button" class="btn sm" id="mtPlus" aria-label="Ölçeği büyüt">Ölçek +</button><button type="button" class="btn sm" id="mtTouch" aria-pressed="false" style="display:none!important">Gemiye dokun</button><span id="mtTxt" class="m"></span></div><div class="ofs"><span class="m">Sürüm <span id="ver2"></span></span><button type="button" class="btn sm" id="upd2">Güncellemeyi zorla</button></div><div class="ofs" id="ofsRow"><span>Kıyı ayarı</span><button type="button" class="btn sm" data-o="W" aria-label="Batıya 50 metre">◀</button><button type="button" class="btn sm" data-o="E" aria-label="Doğuya 50 metre">▶</button><button type="button" class="btn sm" data-o="N" aria-label="Kuzeye 50 metre">▲</button><button type="button" class="btn sm" data-o="S" aria-label="Güneye 50 metre">▼</button><button type="button" class="btn sm" data-o="0">Sıfırla</button><span id="ofsTxt" class="m"></span></div></div></div>
         <div class="readout" id="readout" hidden></div>
         <div class="pane" id="pane" hidden role="dialog" aria-label="Harita penceresi"><div class="phead"><strong id="pTitle"></strong><span class="grow"></span><a class="btn sm" id="pExt" target="_blank" rel="noopener noreferrer">Dışarıda aç ↗</a><button type="button" class="btn sm" id="pClose">Kapat</button></div><iframe id="pFrame" title="Harita" referrerpolicy="no-referrer"></iframe><p class="pnote" id="pNote"></p></div>
         <div class="shippop" id="shipPop" hidden role="dialog" aria-label="Gemi bilgisi"><div class="sph"><strong id="spName"></strong><button type="button" class="btn sm" id="spClose" aria-label="Kapat">Kapat</button></div><dl class="spl" id="spBody"></dl><div class="mrow"><button type="button" class="btn sm" id="spSel">Buraya bak</button><button type="button" class="btn sm" id="spLog">Gemi yanında av kaydet</button></div></div>
@@ -230,7 +230,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
       </div></div>
     <div class="ctl"><label for="date">Gün</label><input type="date" id="date"></div>
     <div class="ctl"><label for="hour">Saat</label>
-      <div class="hour"><input type="range" id="hour" min="0" max="23.5" step="0.5" value="6"><output id="hourOut" for="hour">06:00</output><button type="button" class="btn sm" id="now">Şimdi</button></div></div>
+      <div class="hour"><input type="range" id="hour" min="0" max="23.5" step="0.5" value="6"><output id="hourOut" for="hour">06:00</output><button type="button" class="btn sm" id="now">Şimdi</button><button type="button" class="btn sm" id="play" aria-pressed="false">Oynat</button></div><div class="daybar" id="daybar" aria-hidden="true"><i id="dbm"></i></div><div class="dbl" id="dbl"></div></div>
   </section>
       <section class="card" aria-label="Harita ve konum"><h2>Harita ve konum</h2>
       <div class="legend" id="legend"></div>
@@ -692,7 +692,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="2 Oca 10:20 (çapari yazımı)";
+const APP_VER="2 Oca 14:10 (akıntı, oynat, gün ışığı)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -784,7 +784,7 @@ function renderLinks(){
     a.append(t);const sm=document.createElement("small");sm.textContent=d;a.append(sm);li.append(a);ul.append(li);
   });
 }
-function onTime(){try{renderWx();wxAnimSync();if(wxAn&&wxRM)wxStatic()}catch(e){}
+function onTime(){try{renderWx();wxAnimSync();curSync();renderDay();if(wxAn&&wxRM)wxStatic()}catch(e){}
 renderInfo();renderRank();renderDetail();renderSky();renderScore()}
 
 
@@ -1228,7 +1228,7 @@ function initLayers2(){
   b.addEventListener("click",()=>{ownOn=!ownOn;try{localStorage.setItem("dipdefteri:avlarim",ownOn?"1":"0")}catch(e){}
     if(ownOn)setStatus(S.spots.some(l=>l.kind==="log")?"Avlarım: günlükteki kayıtlar, turuncu leke yoğunlukları. Aynı balığa 500 m içindeki kayıtlar puana küçük bir bonus verir.":"Henüz av kaydın yok. Av günlüğüne kayıt ekleyince burada görünür.");
     ui();drawOv()});
-  ui();wxFetch();wgFetch();initWxAnim();
+  ui();wxFetch();wgFetch();initWxAnim();initPlay();initCur();try{renderDay()}catch(e){}
 }
 
 /* ---------- Hava kartı ve animasyonu ---------- */
@@ -1275,6 +1275,7 @@ function renderWx(){
   const dl=mk("dl","kv"),row=(k,v)=>{if(v==null||v==="")return;dl.append(mk("dt",null,k),mk("dd",null,v))};
   row("Rüzgâr",Math.round(x.w)+" kn ("+Math.round(x.w*1.852)+" km/sa) "+dirTxt(x.d)+" yönünden"+(x.g!=null?", hamle "+Math.round(x.g)+" kn ("+Math.round(x.g*1.852)+" km/sa)":""));
   row("Dalga",x.h!=null?f1(x.h)+" m":null);
+  try{const cv=cgAt(cgCur(),29.05,40.45);if(cv){const sp=Math.hypot(cv[0],cv[1]),dr=(Math.atan2(cv[0],cv[1])*180/Math.PI+360)%360;row("Akıntı (model tahmini)",sp<.05?"durgun":f1(sp)+" km/sa ("+f1(sp/1.852)+" kn), "+dirTxt(dr)+" yönüne")}}catch(e){}
   row("Hava sıcaklığı",x.t!=null?f1(x.t)+" °C":null);
   row("Deniz suyu sıcaklığı",x.sst!=null?f1(x.sst)+" °C":null);
   const p3=wxAt(c.date,S.hour,-3);let tr="";
@@ -1381,6 +1382,132 @@ function initWxAnim(){
   const ui=()=>b.setAttribute("aria-pressed",wxAn);
   b.addEventListener("click",()=>{wxSet(!wxAn);try{localStorage.setItem("dipdefteri:wxanim",wxAn?"1":"0")}catch(e){}ui()});
   if(on){wxSet(true)}ui();
+}
+
+/* ---------- Gün ışığı şeridi, ay, oynat ---------- */
+function moonSvg(ph,sz){
+  const NS="http://www.w3.org/2000/svg",r=sz/2-1,c=sz/2,k=Math.cos(2*Math.PI*ph),rx=r*Math.abs(k),wax=ph<.5;
+  const svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+sz+" "+sz);svg.setAttribute("width",sz);svg.setAttribute("height",sz);svg.setAttribute("class","moonsvg");svg.setAttribute("aria-hidden","true");
+  const d=document.createElementNS(NS,"circle");d.setAttribute("cx",c);d.setAttribute("cy",c);d.setAttribute("r",r);d.setAttribute("fill","#1d2b3b");d.setAttribute("stroke","#8fa3b5");d.setAttribute("stroke-width","1");svg.append(d);
+  const s1=wax?1:0,s2=wax?(k>0?0:1):(k>0?1:0);
+  const l=document.createElementNS(NS,"path");l.setAttribute("d","M"+c+","+(c-r)+" A"+r+","+r+" 0 0 "+s1+" "+c+","+(c+r)+" A"+rx.toFixed(2)+","+r+" 0 0 "+s2+" "+c+","+(c-r)+" Z");l.setAttribute("fill","#f3eecf");svg.append(l);
+  return svg;
+}
+function renderDay(){
+  const bar=$("#daybar"),lb=$("#dbl");if(!bar||!lb)return;
+  const c=ctx(),rise=c.sun.rise,set=c.sun.set;
+  const pc=h=>Math.max(0,Math.min(100,h/24*100)).toFixed(2)+"%";
+  const N="#0e1d30",D="#e58a57",G="#7cc4ea";
+  bar.style.background="linear-gradient(90deg,"+N+" 0,"+N+" "+pc(rise-1.2)+","+D+" "+pc(rise)+","+G+" "+pc(rise+1.2)+","+G+" "+pc(set-1.2)+","+D+" "+pc(set)+","+N+" "+pc(set+1.2)+","+N+" 100%)";
+  $("#dbm").style.left=(S.hour/24*100)+"%";
+  lb.textContent="";
+  lb.append(mk("span",null,"Gün doğumu "+fmtH(rise)+" · batımı "+fmtH(set)));
+  const m=c.moon,mw=mk("span","dbmoon");mw.append(moonSvg(m.ph,16),document.createTextNode(" %"+Math.round(m.illum*100)+" "+m.name.toLowerCase()));lb.append(mw);
+}
+let playT=0;
+function playSet(on){
+  const b=$("#play");if(!b)return;
+  if(playT){clearInterval(playT);playT=0}
+  b.setAttribute("aria-pressed",on);b.textContent=on?"Durdur":"Oynat";
+  let chip=document.getElementById("playchip");
+  if(!on){if(chip)chip.hidden=true;return}
+  if(!chip){chip=document.createElement("button");chip.type="button";chip.id="playchip";chip.className="playchip";chip.addEventListener("click",()=>playSet(false));$("#mapwrap").append(chip)}
+  chip.hidden=false;chip.style.bottom=(PADB+34)+"px";
+  playT=setInterval(()=>{
+    S.hour=(S.hour+.5)%24;$("#hour").value=S.hour;$("#hourOut").textContent=fmtH(S.hour);onTime();
+    const ch2=document.getElementById("playchip");if(ch2)ch2.textContent="Durdur · "+fmtH(S.hour);
+  },420);
+}
+function initPlay(){
+  const b=$("#play");if(!b)return;
+  b.addEventListener("click",()=>playSet(b.getAttribute("aria-pressed")!=="true"));
+  ["pointerdown","keydown"].forEach(ev=>$("#hour").addEventListener(ev,()=>playSet(false)));
+  dateEl.addEventListener("change",()=>playSet(false));
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)playSet(false)});
+}
+/* ---------- Akıntı animasyonu ---------- */
+const CG={nx:5,ny:4,lo0:28.55,lo1:29.41,la0:40.2,la1:40.68,data:{},ok:false,tried:false};
+async function cgFetch(){
+  if(window.top!==window.self)return;
+  const la=[],lo=[];
+  for(let j=0;j<CG.ny;j++)for(let i=0;i<CG.nx;i++){la.push((CG.la0+(CG.la1-CG.la0)*j/(CG.ny-1)).toFixed(3));lo.push((CG.lo0+(CG.lo1-CG.lo0)*i/(CG.nx-1)).toFixed(3))}
+  try{
+    const r=await fetch("https://marine-api.open-meteo.com/v1/marine?latitude="+la.join(",")+"&longitude="+lo.join(",")+"&hourly=ocean_current_velocity,ocean_current_direction&past_days=1&forecast_days=8&timezone=Europe%2FIstanbul");
+    if(!r.ok)throw 0;let j=await r.json();if(!Array.isArray(j))j=[j];
+    if(j.length!==la.length)throw 0;
+    let any=false;
+    j[0].hourly.time.forEach((t,k)=>{
+      const e=new Float32Array(j.length),n=new Float32Array(j.length);
+      j.forEach((o,q)=>{const v=o.hourly.ocean_current_velocity&&o.hourly.ocean_current_velocity[k],d=o.hourly.ocean_current_direction&&o.hourly.ocean_current_direction[k];
+        if(v==null||d==null){e[q]=NaN;n[q]=NaN;return}any=true;const a=d*Math.PI/180;e[q]=v*Math.sin(a);n[q]=v*Math.cos(a)});
+      CG.data[t.slice(0,13)]={e,n};
+    });
+    CG.ok=any;
+  }catch(e){}
+  CG.tried=true;
+  try{renderWx();curSync()}catch(e){}
+}
+function cgCur(){const c=ctx(),d=new Date(c.date);d.setHours(Math.floor(S.hour)%24,0,0,0);return CG.data[ymd(d)+"T"+pad(d.getHours())]||null}
+function cgAt(cur,lon,lat){
+  if(!cur)return null;
+  let fx=(lon-CG.lo0)/(CG.lo1-CG.lo0)*(CG.nx-1),fy=(lat-CG.la0)/(CG.la1-CG.la0)*(CG.ny-1);
+  fx=Math.max(0,Math.min(CG.nx-1.001,fx));fy=Math.max(0,Math.min(CG.ny-1.001,fy));
+  const i=Math.floor(fx),j=Math.floor(fy),tx=fx-i,ty=fy-j,q=j*CG.nx+i,e=cur.e,n=cur.n;
+  const a=(1-tx)*(1-ty),b=tx*(1-ty),c=(1-tx)*ty,d=tx*ty;
+  const E=e[q]*a+e[q+1]*b+e[q+CG.nx]*c+e[q+CG.nx+1]*d,N=n[q]*a+n[q+1]*b+n[q+CG.nx]*c+n[q+CG.nx+1]*d;
+  return (isNaN(E)||isNaN(N))?null:[E,N];
+}
+let curOn=false,curCv=null,curCt=null,curRaf=0,curPart=[];
+function curCol(v,al){let c;if(v<1)c=[120,195,255];else if(v<2)c=[70,225,235];else c=[255,255,255];return "rgba("+c[0]+","+c[1]+","+c[2]+","+al.toFixed(2)+")"}
+function curLegend(){
+  let L=document.getElementById("curleg");
+  if(!curOn){if(L)L.hidden=true;return}
+  if(!L){L=document.createElement("div");L.id="curleg";L.className="wxleg";L.setAttribute("aria-live","polite");$("#mapwrap").append(L)}
+  const w=document.getElementById("wxleg"),off=(wxAn&&w&&!w.hidden)?w.offsetHeight+6:0;
+  L.hidden=false;L.style.bottom=(PADB+34+off)+"px";L.textContent="";
+  L.append(mk("b",null,"Akıntı · "+fmtH(S.hour)));
+  [["#78c3ff","0"],["#46e1eb","1+"],["#ffffff","2+"]].forEach(([col,t])=>{const sw=mk("i");sw.style.background=col;L.append(sw,mk("span",null,t))});
+  L.append(mk("span",null,"km/sa"));
+  L.append(mk("div","wxr",CG.ok?"Model tahmini, yaklaşık 8 km çözünürlük":(CG.tried?"Bu bölge için akıntı verisi yok":"Veri alınıyor")));
+}
+function curSync(){try{curLegend()}catch(e){}}
+function curFrame(){
+  curRaf=0;if(!curOn||!curCv)return;
+  if(document.hidden){curRaf=requestAnimationFrame(curFrame);return}
+  const dpr=Math.min(window.devicePixelRatio||1,2),W2=Math.round(cw*dpr),H2=Math.round(ch*dpr);
+  if(curCv.width!==W2||curCv.height!==H2){curCv.width=W2;curCv.height=H2;curCt.setTransform(dpr,0,0,dpr,0,0)}
+  curCt.globalCompositeOperation="destination-out";curCt.fillStyle="rgba(0,0,0,.08)";curCt.fillRect(0,0,cw,ch);curCt.globalCompositeOperation="source-over";
+  if(CG.ok){
+    const cur=cgCur(),n=Math.min(500,Math.round(cw*ch/1800));
+    while(curPart.length<n)curPart.push({});curPart.length=n;
+    curCt.lineWidth=2;curCt.lineCap="round";
+    curPart.forEach(p=>{
+      if(p.l==null||p.a>=p.l||p.x<-10||p.y<-10||p.x>cw+10||p.y>ch+10){p.x=Math.random()*cw;p.y=Math.random()*ch;p.a=0;p.l=70+Math.random()*90}
+      const ll=unproj(p.x,p.y),v=cgAt(cur,ll[0],ll[1]);
+      const sp=v?Math.hypot(v[0],v[1]):0,k=sp?(.25+Math.min(sp,4)*.9)/sp:0;
+      const px=p.x,py=p.y;p.x+=v?v[0]*k:0;p.y-=v?v[1]*k:0;p.a++;
+      const al=Math.min(1,p.a/12)*Math.min(1,(p.l-p.a)/14)*.85;
+      curCt.strokeStyle=curCol(sp,al);curCt.beginPath();curCt.moveTo(px,py);curCt.lineTo(p.x,p.y);curCt.stroke();
+    });
+  }
+  curRaf=requestAnimationFrame(curFrame);
+}
+function curSet(on){
+  curOn=on;
+  if(on){
+    if(!curCv){curCv=document.createElement("canvas");curCv.id="curcv";curCv.setAttribute("aria-hidden","true");curCv.style.cssText="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1";$("#ov").after(curCv);curCt=curCv.getContext("2d")}
+    curCv.hidden=false;if(!CG.tried)cgFetch();
+    setStatus("Akıntı animasyonu: model tahmini, körfezdeki yerel akıntıyı tam göstermeyebilir. Kıyı seyrüseferi için kullanma.");
+    if(!curRaf)curRaf=requestAnimationFrame(curFrame);
+  }else if(curCv){curCv.hidden=true;curCt.clearRect(0,0,curCv.width,curCv.height);if(curRaf){cancelAnimationFrame(curRaf);curRaf=0}}
+  curSync();
+}
+function initCur(){
+  const b=$("#curbtn");if(!b)return;
+  let on=false;try{on=localStorage.getItem("dipdefteri:cur")==="1"}catch(e){}
+  const ui=()=>b.setAttribute("aria-pressed",curOn);
+  b.addEventListener("click",()=>{curSet(!curOn);try{localStorage.setItem("dipdefteri:cur",curOn?"1":"0")}catch(e){}ui()});
+  if(on)curSet(true);ui();
 }
 let ownOn=false;
 function drawOwn(){
@@ -2497,6 +2624,5 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
   setStatus("Başlangıç noktası: Narlı açıkları. Haritada başka bir yere dokun.");
 })();
 })();
-</script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+</script><script>if("serviceWorker" in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 </body></html>
