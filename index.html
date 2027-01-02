@@ -151,7 +151,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
 .bars button i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--muted);min-height:2px}
 .bars button.hi i{background:var(--ok)}.bars button.mid i{background:var(--warn)}
 .bars button[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
-.winbox{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}.winbox .winl{font-size:.72rem;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}.winbox b{font-size:1.25rem;font-variant-numeric:tabular-nums}.winbox .winn{font-size:.82rem;color:var(--muted)}.bars button.win{background:color-mix(in srgb,var(--accent) 14%,transparent)}.bars button.win small{color:var(--accent);font-weight:700}.knotsvg{width:100%;height:auto;max-height:110px;color:var(--ink)}.knotsteps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:5px}.bars button small{font-size:.62rem;color:var(--muted);height:10px;line-height:10px;white-space:nowrap}
+.stabs{flex:none;position:sticky;top:-12px;z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:-4px 0;background:var(--bg);scrollbar-width:none}.stabs::-webkit-scrollbar{display:none}.stabs button{all:unset;cursor:pointer;flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:.9rem;font-weight:600}.stabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.stabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.tabhide{display:none!important}.knotlinks{display:flex;flex-wrap:wrap;gap:8px}.knotlinks a{display:inline-block;text-decoration:none}.winbox{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2)}.winbox .winl{font-size:.72rem;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}.winbox b{font-size:1.25rem;font-variant-numeric:tabular-nums}.winbox .winn{font-size:.82rem;color:var(--muted)}.bars button.win{background:color-mix(in srgb,var(--accent) 14%,transparent)}.bars button.win small{color:var(--accent);font-weight:700}.knotsvg{width:100%;height:auto;max-height:110px;color:var(--ink)}.knotsteps{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:5px}.bars button small{font-size:.62rem;color:var(--muted);height:10px;line-height:10px;white-space:nowrap}
 .pane{position:fixed;inset:0;z-index:60;background:var(--panel);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 .pane .phead{display:flex;gap:8px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line)}.pane .grow{flex:1}
 .pane iframe{flex:1;width:100%;border:0;background:var(--panel-2)}
@@ -232,7 +232,8 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
     <div class="ctl"><label for="hour">Saat</label>
       <div class="hour"><input type="range" id="hour" min="0" max="23.5" step="0.5" value="6"><output id="hourOut" for="hour">06:00</output><button type="button" class="btn sm" id="now">Şimdi</button><button type="button" class="btn sm" id="play" aria-pressed="false">Oynat</button></div><div class="daybar" id="daybar" aria-hidden="true"><i id="dbm"></i></div><div class="dbl" id="dbl"></div></div>
   </section>
-      <section class="card" aria-label="Harita ve konum"><h2>Harita ve konum</h2>
+  <nav class="stabs" id="stabs" role="tablist" aria-label="Bölümler"><button type="button" role="tab" data-t="nokta">Nokta</button><button type="button" role="tab" data-t="puan">Puan</button><button type="button" role="tab" data-t="balik">Balık</button><button type="button" role="tab" data-t="dugum">Düğüm</button><button type="button" role="tab" data-t="gunluk">Günlük</button><button type="button" role="tab" data-t="harita">Harita</button></nav>
+      <section class="card" data-tab="harita" aria-label="Harita ve konum"><h2>Harita ve konum</h2>
       <div class="legend" id="legend"></div>
       <p class="status" id="status" aria-live="polite"></p>
       <div class="locrow" id="locrow" hidden>
@@ -244,12 +245,12 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
       <p class="fine" id="verRow">Sürüm <span id="ver"></span> <button type="button" class="btn sm" id="upd">Güncellemeyi zorla</button></p>
 </section>
     <aside class="side">
-      <section class="card" id="topCard" hidden><h2>Bu balığın en iyi noktaları</h2><p class="fine" id="topNote"></p><ol class="tops" id="topList"></ol></section>
-      <section class="card" aria-live="polite">
+      <section class="card" data-tab="nokta" id="topCard" hidden><h2>Bu balığın en iyi noktaları</h2><p class="fine" id="topNote"></p><ol class="tops" id="topList"></ol></section>
+      <section class="card" data-tab="nokta" aria-live="polite">
         <h2>Seçili nokta</h2>
         <div id="info"></div>
       </section>
-      <section class="card" id="aisCard" hidden>
+      <section class="card" data-tab="harita" id="aisCard" hidden>
         <h2>Gemiler (AIS)</h2>
         <label class="scl" for="aisAge">Son duyulma<select id="aisAge"><option value="30m">30 dakika</option><option value="2h">2 saat</option><option value="6h">6 saat</option><option value="24h">24 saat</option></select></label>
         <p class="fine" id="aisStat" aria-live="polite"></p>
@@ -261,8 +262,8 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <p class="fine" id="plStat" aria-live="polite"></p>
         </details>
       </section>
-      <section class="card" id="wxCard" hidden aria-live="polite"></section>
-      <section class="card" id="scoreCard">
+      <section class="card" data-tab="puan" id="wxCard" hidden aria-live="polite"></section>
+      <section class="card" data-tab="puan" id="scoreCard">
         <h2>Av puanı</h2>
         <label class="scl" for="asSp">Tür<select id="asSp"></select></label>
         <div id="scMain" class="scmain" aria-live="polite"></div>
@@ -276,20 +277,20 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
         <div class="bars" id="scDays"></div><p class="fine" id="scDayTxt"></p>
         <p class="fine">Rüzgâr ve dalga Open-Meteo verisinden gelir. Puan; mevsim, derinlik, dip, saat, ay ve kıyı/tekne seçimine göre hesaplanan tahmindir. Bir çubuğa dokununca o saat veya gün seçilir.</p>
       </section>
-      <section class="card">
+      <section class="card" data-tab="puan">
         <h2>Hava ve dalga için bağlantılar</h2>
         <p class="fine">Bağlantılar seçili noktanın koordinatıyla açılır.</p>
         <ul class="links" id="links"></ul>
         <p class="fine">Marmara'da gelgit birkaç santimetredir, o yüzden ayrı gelgit tablosu vermedim. Su seviyesi esas olarak rüzgâr ve basınçla değişir.</p>
       </section>
-      <section class="card">
+      <section class="card" data-tab="balik">
         <h2 id="rankH">Bu saatte balık</h2>
         <p class="fine" id="rankNote"></p>
         <ul class="rank" id="rank"></ul>
       </section>
-      <section class="card" id="detail"></section>
-      <section class="card" id="knotCard"><h2>Düğüm rehberi</h2><label class="scl" for="knotSel">Düğüm<select id="knotSel"></select></label><div id="knotBox"></div></section>
-      <section class="card">
+      <section class="card" data-tab="balik" id="detail"></section>
+      <section class="card" data-tab="dugum" id="knotCard"><h2>Düğüm rehberi</h2><label class="scl" for="knotSel">Düğüm<select id="knotSel"></select></label><div id="knotBox"></div></section>
+      <section class="card" data-tab="balik">
         <h2>Genel pratik bilgiler</h2>
         <ul class="tipl">
           <li>Çıkmadan önce rüzgâr ve dalgaya bak (yukarıdaki bağlantılar). Tekneyle çıkıyorsan can yeleği ve dolu bir telefon şart.</li>
@@ -300,7 +301,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <li>Avı hemen soğut: buzlu kap veya ıslak bez. Dikenli balıklarda eldiven ve pens kullan.</li>
         </ul>
       </section>
-      <section class="card">
+      <section class="card" data-tab="nokta">
         <h2>Mera olarak kaydet</h2>
         <form class="form" id="form">
           <label for="sn">Ad<input id="sn" maxlength="60" autocomplete="off"></label>
@@ -310,14 +311,14 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
           <button type="submit" class="btn pri">Meraya ekle</button>
         </form>
       </section>
-      <section class="card" id="profCard">
+      <section class="card" data-tab="nokta" id="profCard">
         <h2>Derinlik profili</h2>
         <p class="fine">İki nokta arasındaki deniz tabanının kesiti. Haritadan bir nokta seç, A veya B yap.</p>
         <div class="mrow"><button type="button" class="btn sm" id="pA">A = seçili nokta</button><button type="button" class="btn sm" id="pB">B = seçili nokta</button><button type="button" class="btn sm" id="pMe">A = konumum</button><button type="button" class="btn sm" id="pRt">Rota çizgisi</button><button type="button" class="btn sm" id="pClr">Temizle</button></div>
         <canvas id="profCv" class="profcv" height="170" aria-label="Derinlik profili"></canvas>
         <p class="fine" id="profTxt" aria-live="polite"></p>
       </section>
-      <section class="card" id="logCard">
+      <section class="card" data-tab="gunluk" id="logCard">
         <h2>Av günlüğü</h2>
         <p class="fine">Seçili noktada ne tuttuğunu yaz. Zamanla hangi dipte, hangi saatte, ne tuttuğun görünür.</p>
         <form class="form" id="logForm">
@@ -331,7 +332,7 @@ input[type=range]{padding:0;width:220px;max-width:100%;accent-color:var(--accent
         <p class="fine" id="logSum" aria-live="polite"></p>
         <ul class="spots" id="logs"></ul>
       </section>
-      <section class="card">
+      <section class="card" data-tab="gunluk">
         <h2>Meralarım</h2>
         <p class="fine" id="spotStat"></p>
         <ul class="spots" id="spots"></ul>
@@ -693,7 +694,7 @@ function scoreOf(f){return Math.round(100*Math.pow(clamp(f.season*f.depth*f.bot*
 const grade=s=>s>=70?["Çok iyi","g-hi"]:s>=50?["İyi","g-hi"]:s>=30?["Orta","g-mid"]:["Zayıf","g-lo"];
 
 /* ---------- Durum ---------- */
-const APP_VER="2 Oca 17:40 (en iyi pencere, düğümler)";
+const APP_VER="2 Oca 19:40 (sekmeler, düğüm videoları)";
 const S={route:null,sel:null,mode:"boat",me:null,hour:6,layer:"depth",sp:null,spots:[],hover:null,nameDirty:false};
 const dateEl=$("#date");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -1049,7 +1050,7 @@ function initShipPop(){
     const sh=$("#sheet");if(!sh.classList.contains("open"))$("#peek").click();
     $("#ln").value="Gemi yanı: "+(shipSel.name||"MMSI "+shipSel.mmsi)+(shipSel.sog!=null?" ("+(shipSel.sog<.5?"duruyor":fmt1(shipSel.sog)+" knot")+")":"");
     $("#shipPop").hidden=true;
-    setTimeout(()=>{$("#logCard").scrollIntoView({block:"start",behavior:"smooth"});$("#lf").focus({preventScroll:true})},350);
+    showTab("gunluk",true);setTimeout(()=>{$("#logCard").scrollIntoView({block:"start",behavior:"smooth"});$("#lf").focus({preventScroll:true})},350);
     setStatus("Gemi konumu seçildi. Not hazır, türü ve adedi girip kaydet.");
   });
 }
@@ -1229,7 +1230,7 @@ function initLayers2(){
   b.addEventListener("click",()=>{ownOn=!ownOn;try{localStorage.setItem("dipdefteri:avlarim",ownOn?"1":"0")}catch(e){}
     if(ownOn)setStatus(S.spots.some(l=>l.kind==="log")?"Avlarım: günlükteki kayıtlar, turuncu leke yoğunlukları. Aynı balığa 500 m içindeki kayıtlar puana küçük bir bonus verir.":"Henüz av kaydın yok. Av günlüğüne kayıt ekleyince burada görünür.");
     ui();drawOv()});
-  ui();wxFetch();wgFetch();initWxAnim();initPlay();initCur();try{renderDay()}catch(e){}try{initKnot()}catch(e){}
+  ui();wxFetch();wgFetch();initWxAnim();initPlay();initCur();try{renderDay()}catch(e){}try{initKnot()}catch(e){}try{initTabs()}catch(e){}
 }
 
 /* ---------- Hava kartı ve animasyonu ---------- */
@@ -1510,27 +1511,45 @@ function initCur(){
   b.addEventListener("click",()=>{curSet(!curOn);try{localStorage.setItem("dipdefteri:cur",curOn?"1":"0")}catch(e){}ui()});
   if(on)curSet(true);ui();
 }
+/* ---------- Sekmeler ---------- */
+let curTab="nokta";
+function showTab(t,keep){
+  const tabs=["nokta","puan","balik","dugum","gunluk","harita"];if(!tabs.includes(t))t="nokta";curTab=t;
+  document.querySelectorAll("[data-tab]").forEach(e=>e.classList.toggle("tabhide",e.dataset.tab!==t));
+  document.querySelectorAll("#stabs button").forEach(b=>{const on=b.dataset.t===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on&&!keep)try{b.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}});
+  try{localStorage.setItem("dipdefteri:tab",t)}catch(e){}
+  if(!keep){const sb=$("#sbody"),nv=$("#stabs");if(sb&&nv&&sb.scrollTop>nv.offsetTop-12)sb.scrollTop=Math.max(0,nv.offsetTop-12)}
+  try{if(t==="puan")renderScore();if(t==="nokta")renderProf()}catch(e){}
+}
+function initTabs(){
+  const nv=$("#stabs");if(!nv)return;
+  nv.addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b)showTab(b.dataset.t)});
+  nv.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const bs=[...nv.querySelectorAll("button")],i=bs.findIndex(b=>b.getAttribute("aria-selected")==="true"),n=bs[(i+(e.key==="ArrowRight"?1:bs.length-1))%bs.length];showTab(n.dataset.t);n.focus();e.preventDefault()});
+  let t="nokta";try{t=localStorage.getItem("dipdefteri:tab")||"nokta"}catch(e){}
+  showTab(t,true);
+}
+
 /* ---------- Düğüm rehberi ---------- */
 const KNOTS=[
-{id:"palomar",n:"Palomar",fig:"palomar",use:"Misinayı kanca, zoka veya jig gözüne bağlar. Örgü misinada da kullanılır, çoğu balıkçının ilk seçimidir.",
+{id:"palomar",anim:"https://www.animatedknots.com/palomar-knot",yt:"palomar düğümü nasıl atılır",n:"Palomar",fig:"palomar",use:"Misinayı kanca, zoka veya jig gözüne bağlar. Örgü misinada da kullanılır, çoğu balıkçının ilk seçimidir.",
  steps:["Misinayı ikiye katla ve yaklaşık 15 cm'lik bir ilmek yap. İlmeği kancanın veya zokanın gözünden geçir.","Katlı misinayla, kancanın üstünde gevşek bir basit düğüm at. İki misinayı birbirine dolama.","İlmeği kancanın veya zokanın tamamının üstünden geçirip düğümün arkasına indir.","Düğümü ıslat. Hem ana misinayı hem kuyruğu çekerek sık.","Kuyruğu 2-3 mm bırakıp kes."],
  tip:"İlmek tüm kancayı aşmazsa düğüm yanlış oturur. Büyük zoka ve jiglerde ilmeği uzun tut."},
-{id:"clinch",n:"Improved clinch",fig:"coil",use:"Mono ve florokarbon misinayı kanca, zoka veya klipse bağlamak için. Örgü misinada kayabilir.",
+{id:"clinch",anim:"https://www.animatedknots.com/improved-clinch-knot",yt:"improved clinch düğümü nasıl atılır",n:"Improved clinch",fig:"coil",use:"Mono ve florokarbon misinayı kanca, zoka veya klipse bağlamak için. Örgü misinada kayabilir.",
  steps:["Misinayı kanca gözünden geçir, 10-15 cm kuyruk bırak.","Kuyruğu ana misinanın çevresine 5-7 kez sar. İnce misinada daha çok, kalın misinada daha az sar.","Kuyruğu gözün yanındaki küçük ilmekten geçir.","Sonra oluşan büyük ilmekten de geçir.","Islat ve ana misinayı çekerek sık. Kuyruğu 2-3 mm bırakıp kes."],
  tip:"Sıkarken düğümün kat kat düzgün yatmasına dikkat et. Üst üste binen sarımlar düğümü zayıflatır."},
-{id:"uni",n:"Uni düğümü",fig:"coil",use:"Kanca, zoka ve halka bağlamak için. Hem mono hem örgü misinada iş görür, sıkılığını ayarlamak kolaydır.",
+{id:"uni",anim:"https://www.animatedknots.com/uni-knot",yt:"uni düğümü nasıl atılır",n:"Uni düğümü",fig:"coil",use:"Kanca, zoka ve halka bağlamak için. Hem mono hem örgü misinada iş görür, sıkılığını ayarlamak kolaydır.",
  steps:["Misinayı gözden geçir, yaklaşık 15 cm kuyruk bırak ve kuyruğu ana misinanın yanına yatır.","Kuyrukla, iki misinanın üstünde göze doğru kapalı bir ilmek oluştur.","Kuyruğu ilmeğin içinden geçirerek iki misinanın çevresine 5-6 sarım yap. Örgü misinada daha çok sarım yap.","Islat. Kuyruğu çekerek sarımları sık.","Ana misinayı çekerek düğümü göze kadar kaydır. Fazla kuyruğu kes."],
  tip:"Uni düğümü göze kaydırılmadan önce sıkılırsa kayma yapar. Islatıp yavaş çek."},
-{id:"double-uni",n:"Çift uni (misina birleştirme)",fig:"double",use:"Ana misinayı lidere veya iki misinayı birbirine eklemek için.",
+{id:"double-uni",anim:null,yt:"çift uni düğümü misina ekleme nasıl yapılır",n:"Çift uni (misina birleştirme)",fig:"double",use:"Ana misinayı lidere veya iki misinayı birbirine eklemek için.",
  steps:["İki misinayı 15-20 cm boyunca üst üste getir.","Bir misinanın ucuyla diğerinin çevresinde 4-5 sarımlı bir uni düğümü at ve sık.","Diğer misinanın ucuyla aynı düğümü ilk misinanın çevresinde at ve sık.","Islat. Ana misinaları zıt yönlere çekerek iki düğümü birbirine kaydır.","Fazla uçları kes."],
  tip:"Düğümler birbirine tam yaslanmalı. Aralarında boşluk kalırsa bağlantı zayıftır."},
-{id:"surgeon",n:"Cerrah düğümü",fig:"surgeon",use:"Farklı kalınlıktaki misinaları ve lideri hızlıca eklemek için. Çapari takımında da kullanılır.",
+{id:"surgeon",anim:"https://www.animatedknots.com/surgeons-join-knot",yt:"cerrah düğümü misina ekleme nasıl atılır",n:"Cerrah düğümü",fig:"surgeon",use:"Farklı kalınlıktaki misinaları ve lideri hızlıca eklemek için. Çapari takımında da kullanılır.",
  steps:["Misina ile lideri 15 cm kadar üst üste getir.","İkisini tek misina gibi tutup basit bir düğüm at, ucunu bırakma. Aynı yoldan bir kez daha geçir (çift sarım).","Düğümü ıslat. Dört ucu da çekerek sık.","Fazla uçları kes."],
  tip:"Çok farklı kalınlıkta misinalarda kalın olanı daha çok sar."},
-{id:"dropper",n:"Çapari ilmeği (dropper loop)",fig:"dropper",use:"Ana misinanın ortasında yana çıkan bir ilmek yapar. Çapariyi veya ikinci kancayı bu ilmeğe takarsın.",
+{id:"dropper",anim:"https://www.animatedknots.com/dropper-loop-knot",yt:"dropper loop çapari ilmeği nasıl yapılır",n:"Çapari ilmeği (dropper loop)",fig:"dropper",use:"Ana misinanın ortasında yana çıkan bir ilmek yapar. Çapariyi veya ikinci kancayı bu ilmeğe takarsın.",
  steps:["Misinada bir ilmek yap.","İlmeğin tepesini tutup kendi etrafında 5-6 kez bük.","Bükümlerin ortasında bir boşluk aç ve ilmeğin tepesini bu boşluktan geçir.","İlmeği parmağınla veya dişinle tut. İki misina ucunu yavaşça çek.","Islat ve sık. İlmek misinaya dik olarak dışarı çıkar."],
  tip:"İlmeği elinde tutmadan sıkarsan düğüm dağılır. Sıkarken ilmeği tutmaya devam et."},
-{id:"arbor",n:"Arbor düğümü (makaraya bağlama)",fig:"arbor",use:"Misinanın ucunu makara milüne bağlar.",
+{id:"arbor",anim:"https://www.animatedknots.com/arbor-knot",yt:"arbor düğümü makaraya misina bağlama",n:"Arbor düğümü (makaraya bağlama)",fig:"arbor",use:"Misinanın ucunu makara milüne bağlar.",
  steps:["Misinayı makara milinin çevresine dola.","Kuyrukla ana misinanın çevresine basit bir düğüm at.","Kuyruğun ucuna ikinci bir basit düğüm daha at. Bu düğüm durdurucu olur.","Ana misinayı çek. İlk düğüm mile kayıp sıkışır.","Fazla kuyruğu kes."],
  tip:"Makaraya az misina kalırsa misina mil üstünde kaymasın diye bu düğümü kullan."}
 ];
@@ -1569,6 +1588,10 @@ function renderKnot(){
   box.append(fw,mk("p",null,k.use));
   const ol=mk("ol","knotsteps");k.steps.forEach(t=>ol.append(mk("li",null,t)));box.append(ol);
   box.append(mk("p","fine","İpucu: "+k.tip));
+  const lk=mk("div","knotlinks");
+  if(k.anim){const a=mk("a","btn sm","Adım adım animasyon (Animated Knots, İngilizce)");a.href=k.anim;a.target="_blank";a.rel="noopener noreferrer";lk.append(a)}
+  {const a=mk("a","btn sm","Videolar (YouTube arama)");a.href="https://www.youtube.com/results?search_query="+encodeURIComponent(k.yt);a.target="_blank";a.rel="noopener noreferrer";lk.append(a)}
+  box.append(lk,mk("p","fine","Animasyon ve videolar dış sitelerdedir, açılması için internet gerekir. Yukarıdaki çizimi bilerek sade bıraktım: düğümün hareketini en doğru bu sitelerdeki gibi gerçek görüntüler gösterir."));
   box.append(mk("p","fine","Her düğümde sıkmadan önce ıslat ve sonra bir kez sert çek. Kayıyorsa bir sarım fazla yap. Düğümleri balığa çıkmadan önce ip parçasında dene."));
 }
 function initKnot(){
@@ -2637,7 +2660,7 @@ $("#locMera").addEventListener("click",()=>{
 $("#locAv").addEventListener("click",()=>{
   if(!meSelect())return;
   const sh=$("#sheet");if(!sh.classList.contains("open"))$("#peek").click();
-  setTimeout(()=>{$("#logCard").scrollIntoView({block:"start",behavior:"smooth"});$("#lf").focus({preventScroll:true})},350);
+  showTab("gunluk",true);setTimeout(()=>{$("#logCard").scrollIntoView({block:"start",behavior:"smooth"});$("#lf").focus({preventScroll:true})},350);
   setStatus("Konumun seçildi. Av bilgisini doldurup kaydet.");
 });
 $("#locOff").addEventListener("click",()=>{locStop();setStatus("Konum kapatıldı.")});
